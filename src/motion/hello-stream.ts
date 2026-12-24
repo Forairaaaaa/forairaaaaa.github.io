@@ -50,6 +50,7 @@ export async function helloStream(page: HTMLElement) {
   const intro = prepare(bio)
   const projects = Array.from(sheet.querySelectorAll<HTMLElement>('[data-project]'), item => ({
     name:item.dataset.project!, image:item.querySelector('img')!, copy:prepare(item.querySelector('p')!),
+    sway:new Spring(0), lift:new Spring(0),
   }))
   const brush = paperBrush()
   let lines: PrintedPiece[] = []
@@ -232,9 +233,14 @@ export async function helloStream(page: HTMLElement) {
   }
 
   let moving = false
-  const leave = brush.leave
+  let brushed: Element | null = null
+  function leave() {
+    brushed = null
+    brush.leave()
+  }
   page.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || reduced.matches || e.buttons) return leave()
+    brushed = (e.target as Element).closest('.stream-line')
     brush.point((e.clientX-sheet.offsetLeft)/em,(e.clientY+window.scrollY-origin)/em)
     if (!moving) {
       moving = true
@@ -242,16 +248,19 @@ export async function helloStream(page: HTMLElement) {
     }
   })
   page.addEventListener('pointerleave',leave)
+  page.addEventListener('pointerdown',leave)
   window.addEventListener('scroll',leave)
   window.addEventListener('blur',leave)
 
   function tick(_time: number, delta: number) {
     const dt = Math.min(delta,40) / 1000
     if (reduced.matches) return stop()
-    brush.advance(dt)
+    const pull = brush.advance(dt)
+    let offset = 0
     moving = false
     for (const line of lines) {
       const {dx,angle} = brush.bend(line,dt)
+      if (line.node === brushed) offset = Math.tanh(dx)
       if (Math.abs(dx) < .001 && Math.abs(angle) < .0001) {
         if (line.node.style.transform) line.node.style.transform = ''
         continue
@@ -260,6 +269,17 @@ export async function helloStream(page: HTMLElement) {
       line.node.style.transform = `translateX(${.84*Math.tanh(dx)}em) rotate(${angle}rad)`
       moving = true
     }
+    // Carry the current line's bend and vertical stroke into its drawing.
+    // The image moves inside the floating artwork, leaving the hit area still.
+    for (const {copy,image,sway,lift} of projects) {
+      const linked = copy.node === brushed?.parentElement
+      if (!linked && !sway.value && !lift.value) continue
+      const x = sway.advance(dt,linked ? .55*offset : 0,linked ? 20 : 11)
+      const y = lift.advance(dt,linked ? .46*pull : 0,linked ? 17 : 11)
+      image.style.translate = x || y ? `${x}em ${y}em` : ''
+      image.style.rotate = x || y ? `${.048*y - .018*x}rad` : ''
+      if (x || y) moving = true
+    }
     if (!moving) gsap.ticker.remove(tick)
   }
 
@@ -267,6 +287,11 @@ export async function helloStream(page: HTMLElement) {
     gsap.ticker.remove(tick)
     moving = false
     leave()
+    for (const project of projects) {
+      project.image.style.translate = project.image.style.rotate = ''
+      project.sway = new Spring(0)
+      project.lift = new Spring(0)
+    }
     for (const part of lines) {
       part.node.style.transform = ''
       part.push = new Spring(0)

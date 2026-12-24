@@ -7,6 +7,14 @@ export function GitHubIcon() {
   )
 }
 
+export function OSHWHubIcon() {
+  return (
+    <svg class="oshwhub" width="18" height="18" viewBox="0 0 268 306" fill="currentColor" aria-hidden="true">
+      <path d="M134,0L1.5,76.5v153L134,306l132.5-76.5v-153L134,0z M134,297.3L9,225.2V80.8L59,52v144.3l50,28.9V178h50v104.9L134,297.3z M259,225.2L209,254V109.7l-50-28.9V128h-50V23.1l25-14.4l125,72.2V225.2z"/>
+    </svg>
+  )
+}
+
 export function BilibiliIcon() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"

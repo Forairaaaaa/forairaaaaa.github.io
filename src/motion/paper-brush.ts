@@ -22,6 +22,7 @@ export function paperBrush() {
     leave() { cursor = undefined },
     advance(dt: number) {
       pull = cursor ? Math.tanh((cursor.y - cursor.trail.advance(dt,cursor.y,12)) / 4) : 0
+      return pull
     },
     bend({y,left = 0,edge,height = 0,push,turn}: PrintedPiece, dt: number) {
       const d = cursor ? (y - cursor.y) / (4.4 + height*.35) : 0

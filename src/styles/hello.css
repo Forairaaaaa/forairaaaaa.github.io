@@ -1,5 +1,9 @@
-#hello {
+:root {
+  --spread-width: min(100vw, 144rem);
+  --type: max(.625rem, calc(.00977 * var(--spread-width)));
   --tint: var(--stack-red);
+}
+#hello {
   --grain: url('./paper-fade.png?inline');
 }
 #hello .spread {
@@ -8,11 +12,10 @@
   container-type: inline-size;
   margin: var(--spread-top) auto 0;
   display: block;
-  width: min(100%, 144rem);
+  width: var(--spread-width);
   min-height: 0;
   padding: 0;
   color: #444;
-  --type: max(.625rem, .977cqw);
 }
 #hello .display {
   position: absolute;
@@ -104,17 +107,49 @@
 .profile-bilibili { left: 17.05%; top: 30.28cqw }
 
 /* A normal reading order survives without the typesetter. */
-.project-stream, .bio {
+.project-stream, .bio, .leaf {
   font: var(--type)/1.34 var(--reading);
   text-rendering: geometricPrecision;
+  color: #444;
+}
+.project-stream, .bio {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-#hello em { color: var(--tint); font-weight: 700 }
+#hello em, .leaf em { color: var(--tint); font-weight: 700 }
 [data-project] p { margin: 0 }
-.drawing { display: block; z-index: 1 }
+[data-project] .stream-line { cursor: pointer }
+.drawing {
+  display: block;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  appearance: none;
+}
+.drawing:disabled { cursor: default }
+.drawing:focus-visible { outline-color: var(--tint) }
 .drawing .illustration { pointer-events: none }
+.hint-rays {
+  position: absolute;
+  pointer-events: none;
+  color: #444;
+  translate: -100% -50%;
+  transform-origin: 100% 50%;
+}
+/* As on the Showcase cover, the long stroke leads the two short ones. */
+.hint-rays path {
+  stroke-dasharray: .5;
+  animation: hit-marks .34s ease-out 32ms both;
+}
+.hint-rays path:nth-child(2) { animation-delay: 66ms }
+.hint-rays path:nth-child(3) { animation-delay: 96ms }
+@keyframes hit-marks {
+  from { opacity: 0; stroke-dashoffset: .5 }
+  22% { opacity: 1; stroke-dashoffset: .12 }
+  72% { opacity: 1 }
+  to { opacity: 0; stroke-dashoffset: -.5 }
+}
 .spread:not([data-flow]) {
   & > :is(.project-stream,.bio) { max-width: min(84%, 48ch); margin: 1em auto 2em; font-size: 1rem }
   & [data-project] { display: flow-root; margin-bottom: 2em }
@@ -136,7 +171,8 @@
   .profile .name-note { top: .45em }
 }
 @media (width < 64rem) {
-  #hello .spread { --type: max(.8rem, 1.62cqw); --spread-top: 2rem }
+  :root { --type: max(.8rem, 1.62vw) }
+  #hello .spread { --spread-top: 2rem }
   #hello .display { --title-size: 19cqw }
   .profile { height: 55cqw; --note-size: min(1.88cqw, var(--type)) }
   .portrait { left: 14.5%; width: 25% }
@@ -154,7 +190,8 @@
   .profile-bilibili { left: 7%; top: 39.5cqw }
 }
 @media (width < 30rem), (width < 36rem) and (height >= 30rem) {
-  #hello .spread { --type: max(.9rem, 3.15cqw); --spread-top: 4.25rem }
+  :root { --type: max(.9rem, 3.15vw) }
+  #hello .spread { --spread-top: 4.25rem }
   #hello .display { --title-size: 22cqw }
   .profile { height: 87cqw; --note-size: clamp(2.8cqw, .75rem, 3.6cqw) }
   .portrait { left: 9%; top: 10.1cqw; width: 34% }

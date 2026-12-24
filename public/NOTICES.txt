@@ -6,6 +6,20 @@ https://github.com/Forairaaaaa
 The drawings use the case models and board files from the projects linked in src/projects.json.
 The screens are static examples of the corresponding software.
 
+Ruby's front view was projected from the original STEP assembly.
+https://github.com/Forairaaaaa/Ruby-Robot-Dog/blob/09647afe9cb745bb354e19b7ba81cce0fa08ec6f/%E6%9C%BA%E6%A2%B0/%E6%80%BB%E4%BD%93%E7%BB%84%E8%A3%85.stp
+Lucy and RidgeDash use two projections of each application's window drawing.
+
+Project sheets
+
+The photos, renders and screenshots come from Forairaaaaa’s project repositories,
+OSHWHub project pages and BiliBili video covers. The original URLs are stored in
+the image metadata. Source, hardware and video links accompany each project
+where available.
+
+The OSHWHub link uses the symbol from the platform's logo.
+https://static.oshwhub.com/web-assets/oshwhub/images/icon-logo.svg
+
 RidgeDash
 
 The window drawing shows the 742 m night run from the RidgeDash README.

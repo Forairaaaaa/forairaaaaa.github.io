@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { imageSize } from 'image-size'
 import type { ComponentChildren } from 'preact'
-import { BilibiliIcon, GitHubIcon } from './SocialIcons.tsx'
+import { BilibiliIcon, GitHubIcon, OSHWHubIcon } from './SocialIcons.tsx'
 import catalogue from './projects.json' with { type: 'json' }
 
 const projects = catalogue.map(({name, copy, drawing}) => {
@@ -40,17 +40,112 @@ function CrossFrame() {
   )
 }
 
+function HitMarks() {
+  return (
+    <template id="hit-marks">
+      <svg class="hint-rays" viewBox="0 0 32 32" aria-hidden="true" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path pathLength=".5" d="M22 16H6"/>
+        <path pathLength=".5" d="M24 9l-11 -6"/>
+        <path pathLength=".5" d="M24 22l-9 6"/>
+      </svg>
+    </template>
+  )
+}
+
+function ProjectCopy({name,copy,titleId}: {name:string,copy:string,titleId?:string}) {
+  return <p><em id={titleId}>{name}</em>{copy.slice(name.length)}</p>
+}
+
 function Project({name, copy, src, width, height}: typeof projects[number]) {
   return (
     <li data-project={name}>
-      <span class="drawing">
+      <button class="drawing" type="button" aria-haspopup="dialog" aria-controls="project-sheet"
+        aria-label={'View ' + name} disabled>
         <span class="illustration" style={{aspectRatio: width + ' / ' + height}}>
           <CrossFrame/>
           <img src={src} width={width} height={height} alt="" loading="lazy"/>
         </span>
-      </span>
-      <p><em>{name}</em>{copy.slice(name.length)}</p>
+      </button>
+      <ProjectCopy name={name} copy={copy}/>
     </li>
+  )
+}
+
+function album({name, photos, drawing, front}: typeof catalogue[number]) {
+  // A flat software window uses its original drawing for both projections.
+  return [
+    ...photos.map(({file,alt}) => ({file:'src/photos/' + file, alt, view:'photo'})),
+    {file:'src/artwork/' + drawing, alt:name + ', axonometric view', view:front ? 'axonometric' : 'window'},
+    {file:'src/artwork/' + (front ?? drawing), alt:name + ', front view', view:'front'},
+  ].map(({file,...rest}) => {
+    const {width,height} = imageSize(readFileSync(file))
+    return {...rest, src:'/' + file, width, height}
+  })
+}
+
+function ProjectSheet() {
+  return (
+    <>
+      <dialog id="project-sheet" aria-labelledby="sheet-title">
+        <svg class="leaf-filter" width="0" height="0" aria-hidden="true">
+          <filter id="paper-bend" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feImage preserveAspectRatio="none" result="bend"/>
+            <feDisplacementMap in="SourceGraphic" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </svg>
+        <article class="leaf" tabIndex={-1} autoFocus>
+          <div class="leaf-content"/>
+        </article>
+      </dialog>
+      {/* Template images stay off the network until their project is opened. */}
+      {catalogue.map(project => <ProjectTemplate {...project}/>)}
+    </>
+  )
+}
+
+function ProjectTemplate(project: typeof catalogue[number]) {
+  const {name, copy, url, hardware, video} = project
+  const images = album(project)
+  return (
+    <template id={'sheet-' + name}>
+      <figure style={{aspectRatio: images[0].width + ' / ' + images[0].height}}>
+        <div class="photo-view">
+          {images.map(({view, src, alt, width, height}, i) => (
+            <img src={src} alt={alt} data-view={view} width={width} height={height}
+              hidden={i > 0} draggable={false} decoding="async" fetchpriority={i ? 'low' : 'high'}/>
+          ))}
+          <button class="photo-zoom" type="button" aria-label="Enlarge image" aria-haspopup="dialog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path d="M10 7v6"/>
+            </svg>
+          </button>
+          <button class="photo-edge" type="button" aria-label="Previous image" tabIndex={-1} data-step="-1"><PhotoArrow/></button>
+          <button class="photo-edge" type="button" aria-label="Next image" tabIndex={-1} data-step="1"><PhotoArrow/></button>
+        </div>
+      </figure>
+      <div class="leaf-caption" style={{'--letters':name.length}}>
+        <div class="photo-nav">
+          <button type="button" aria-label="Previous photo" data-step="-1"><PhotoArrow/></button>
+          <span aria-live="polite" aria-atomic="true">1 / {images.length}</span>
+          <button type="button" aria-label="Next photo" data-step="1"><PhotoArrow/></button>
+        </div>
+        <ProjectCopy name={name} copy={copy} titleId="sheet-title"/>
+      </div>
+      <footer>
+        {video && <a href={video} aria-label="BiliBili video" target="_blank" rel="noopener noreferrer"><BilibiliIcon/>BiliBili</a>}
+        <a href={url} target="_blank" rel="noopener noreferrer"><GitHubIcon/>GitHub</a>
+        {hardware && <a href={hardware} target="_blank" rel="noopener noreferrer"><OSHWHubIcon/>OSHWHub</a>}
+      </footer>
+    </template>
+  )
+}
+
+function PhotoArrow() {
+  return (
+    <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">
+      <path d="m2 2 6 6-6 6"/>
+    </svg>
   )
 }
 
@@ -120,6 +215,8 @@ export function Home() {
           </ol>
         </div>
       </main>
+      <HitMarks/>
+      <ProjectSheet/>
     </>
   )
 }

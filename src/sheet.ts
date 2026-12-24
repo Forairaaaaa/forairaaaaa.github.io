@@ -1,0 +1,52 @@
+import { reduced } from './motion/preferences'
+import { paperMotion } from './motion/paper'
+import { gallery } from './gallery'
+
+export function projectSheet(page: HTMLElement) {
+  const dialog = document.querySelector<HTMLDialogElement>('#project-sheet')!
+  const leaf = dialog.querySelector<HTMLElement>('.leaf')!
+  const content = leaf.querySelector<HTMLElement>('.leaf-content')!
+  const lift = paperMotion(leaf)
+  let turn: ((step: number) => void) | undefined
+
+  function open(drawing: HTMLButtonElement, name: string) {
+    const rect = drawing.getBoundingClientRect()
+    const x = (rect.left + rect.width/2) / innerWidth
+    const template = document.getElementById('sheet-' + name) as HTMLTemplateElement
+    content.replaceChildren(template.content.cloneNode(true))
+    turn = gallery(content,drawing)
+    leaf.style.setProperty('--centre', 11 + x * 78 + '%')
+    lift.prepare(x < .5 ? 1 : -1)
+    dialog.showModal()
+    leaf.scrollTop = 0
+    void lift.move(true)
+  }
+
+  async function close() {
+    if (!dialog.hasAttribute('data-raised')) return
+    // The outside click belongs to the paper until its last corner leaves.
+    await lift.move(false)
+    dialog.close()
+    turn = undefined
+    content.replaceChildren()
+  }
+
+  for (const item of page.querySelectorAll<HTMLElement>('[data-project]')) {
+    const drawing = item.querySelector<HTMLButtonElement>('.drawing')!
+    drawing.disabled = false
+    drawing.onclick = () => open(drawing, item.dataset.project!)
+    item.querySelector('p')!.addEventListener('click', () => {
+      if (reduced.matches) drawing.animate({opacity:[1,.6,1]}, {duration:230, easing:'ease-in-out'})
+    })
+  }
+
+  dialog.onclick = event => { if (event.target === dialog) void close() }
+  dialog.oncancel = event => {
+    event.preventDefault()
+    void close()
+  }
+  dialog.onkeydown = event => {
+    if (event.key === 'ArrowLeft') turn?.(-1)
+    if (event.key === 'ArrowRight') turn?.(1)
+  }
+}

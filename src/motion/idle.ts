@@ -1,5 +1,6 @@
 import { gsap } from 'gsap'
 import { createMotion, Spring } from './float'
+import { hitMarks } from './hit-marks'
 import { reduced } from './preferences'
 
 // Tilt the ink inside a stationary hit area, so crossing an edge cannot
@@ -40,15 +41,16 @@ function pointerTilt(target: HTMLElement, surface: HTMLElement) {
   }
 }
 
-// Move ahead on the portrait's own drift. Blending to one sample keeps a
+// Move ahead on the artwork's own drift. Blending to one sample keeps a
 // quick click from replaying every turn of the path at high speed.
-function portraitMotion(name: HTMLButtonElement) {
+function responsiveMotion(trigger: HTMLElement, frame: HTMLElement) {
   const drift = createMotion()
   let current: ReturnType<typeof drift> = null
   let from: ReturnType<typeof drift> = null
   let elapsed = 0
-  name.disabled = false
-  name.onclick = () => {
+  if (trigger instanceof HTMLButtonElement) trigger.disabled = false
+  trigger.onclick = () => {
+    hitMarks(frame)
     from = current
     elapsed = 0
     // Skip nearly stationary samples, keeping the same percentage bounds.
@@ -71,11 +73,11 @@ function portraitMotion(name: HTMLButtonElement) {
   }
 }
 
-function floatMark(frame: HTMLElement, image: HTMLElement, name?: HTMLButtonElement) {
+function floatMark(frame: HTMLElement, image: HTMLElement, trigger?: HTMLElement) {
   // Only keep artwork on its own layer while it is in or near the viewport.
   if (frame.matches('.portrait, .drawing')) image.style.willChange = 'transform'
   const tilt = pointerTilt(frame,image)
-  const motion = name ? portraitMotion(name) : createMotion()
+  const motion = trigger ? responsiveMotion(trigger,frame) : createMotion()
   const scale = new Spring(1)
   return {
     tick(dt: number) {
@@ -88,9 +90,10 @@ function floatMark(frame: HTMLElement, image: HTMLElement, name?: HTMLButtonElem
     },
     stop() {
       tilt.stop()
-      if (name) {
-        name.onclick = null
-        name.disabled = true
+      if (trigger) {
+        frame.querySelector('.hint-rays')?.remove()
+        trigger.onclick = null
+        if (trigger instanceof HTMLButtonElement) trigger.disabled = true
       }
       image.style.willChange = image.style.translate = image.style.rotate = image.style.scale = ''
     },
@@ -106,7 +109,9 @@ function floatIllustrations(root: HTMLElement) {
       const frame = target as HTMLElement
       if (isIntersecting) {
         const mark = frame.firstElementChild as HTMLElement
-        visible.set(frame,floatMark(frame,mark,frame.matches('.portrait') ? name : undefined))
+        const trigger = frame.matches('.portrait') ? name :
+          frame.matches('.drawing') ? frame.parentElement!.querySelector('p')! : undefined
+        visible.set(frame,floatMark(frame,mark,trigger))
       } else {
         visible.get(frame)?.stop()
         visible.delete(frame)

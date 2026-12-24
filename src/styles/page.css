@@ -17,6 +17,7 @@
 body, h1 { margin: 0 }
 body { overflow-x: clip; -webkit-user-select: none; user-select: none }
 img, header a { -webkit-user-drag: none }
+img { -webkit-user-select: none; user-select: none }
 button, a, summary { color: inherit; touch-action: manipulation; cursor: pointer }
 button {
   font: inherit;
