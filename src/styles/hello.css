@@ -6,7 +6,7 @@
   position: relative;
   isolation: isolate;
   container-type: inline-size;
-  margin-inline: auto;
+  margin: var(--spread-top) auto 0;
   display: block;
   width: min(100%, 144rem);
   min-height: 0;
@@ -131,12 +131,12 @@
 }
 
 @media (width >= 64rem) {
-  #hello .spread { margin-top: max(-1.5vw, -2rem) }
+  #hello .spread { --spread-top: max(-1.5vw, -2rem) }
   #hello .display { top: max(3.6cqw, var(--edge)) }
   .profile .name-note { top: .45em }
 }
 @media (width < 64rem) {
-  #hello .spread { --type: max(.8rem, 1.62cqw); margin-top: 2rem }
+  #hello .spread { --type: max(.8rem, 1.62cqw); --spread-top: 2rem }
   #hello .display { --title-size: 19cqw }
   .profile { height: 55cqw; --note-size: min(1.88cqw, var(--type)) }
   .portrait { left: 14.5%; width: 25% }
@@ -147,14 +147,14 @@
   .profile-bilibili { left: 8%; top: 46cqw }
 }
 @media (30rem <= width < 64rem) and (height < 30rem) {
-  #hello .spread { margin-top: 1.5rem }
+  #hello .spread { --spread-top: 1.5rem }
   .portrait { top: 7.2cqw; width: 21% }
   .byline { top: 28.86cqw }
   .profile-github { left: 31%; top: 38.6cqw }
   .profile-bilibili { left: 7%; top: 39.5cqw }
 }
 @media (width < 30rem), (width < 36rem) and (height >= 30rem) {
-  #hello .spread { --type: max(.9rem, 3.15cqw); margin-top: 4.25rem }
+  #hello .spread { --type: max(.9rem, 3.15cqw); --spread-top: 4.25rem }
   #hello .display { --title-size: 22cqw }
   .profile { height: 87cqw; --note-size: clamp(2.8cqw, .75rem, 3.6cqw) }
   .portrait { left: 9%; top: 10.1cqw; width: 34% }

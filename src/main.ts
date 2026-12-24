@@ -1,3 +1,4 @@
+import { boot } from './motion/boot'
 import { helloStream } from './motion/hello-stream'
 import { idle } from './motion/idle'
 import { printInk } from './motion/print-ink'
@@ -27,6 +28,7 @@ function loadDrawings() {
 async function start() {
   try {
     await helloStream(page)
+    boot(page)
   } finally {
     document.documentElement.classList.remove('typesetting')
   }

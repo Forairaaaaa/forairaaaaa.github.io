@@ -13,6 +13,13 @@
     <link rel="preload" as="font" href="/node_modules/@fontsource/lora/files/lora-latin-700-italic.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/src/styles/index.css">
     <script>
+      // Start a reload at the cover. Keep history navigation native.
+      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        history.scrollRestoration = 'manual'
+        addEventListener('pageshow', () => {
+          requestAnimationFrame(() => { history.scrollRestoration = 'auto' })
+        }, {once: true})
+      }
       // Show the printed layout even if the interactive module never loads.
       document.documentElement.classList.add('typesetting')
       setTimeout(() => document.documentElement.classList.remove('typesetting'), 1200)

@@ -283,6 +283,9 @@ export async function helloStream(page: HTMLElement) {
     stop()
     typeset()
   }
+  // Preserve the browser's history offset while the first measured lines
+  // replace the static layout. typeset() then sets the final height.
+  if (window.scrollY) sheet.style.height = sheet.offsetHeight + 'px'
   sheet.dataset.flow = ''
   let frame = 0
   const resize = new ResizeObserver(() => {

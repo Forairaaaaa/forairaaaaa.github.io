@@ -89,6 +89,7 @@ test('the portrait credit opens the official character profile',async ({page,con
 test('the name advances the portrait within its normal drift without shifting the layout',async ({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('./')
+  await page.locator('.spread[data-flow]:not([data-boot])').waitFor()
   const name = page.getByRole('button',{name:/Forairaaaaa/})
   const art = page.locator('.portrait-mark')
   await expect(name).toBeEnabled()
@@ -123,6 +124,7 @@ test('the name advances the portrait within its normal drift without shifting th
 test('the portrait lifts, tilts and shows the paper grain even at its centre',async ({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('./')
+  await page.locator('.spread[data-flow]:not([data-boot])').waitFor()
   const frame = page.locator('.portrait')
   const img = frame.locator('.portrait-mark')
   await expect(img).not.toHaveCSS('translate','none')
@@ -156,7 +158,7 @@ test('the portrait lifts, tilts and shows the paper grain even at its centre',as
 test('profile icons and letters share the brush and return to rest',async ({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('./')
-  await page.waitForSelector('.spread[data-flow] .profile')
+  await page.locator('.spread[data-flow]:not([data-boot])').waitFor()
   for (const frame of await page.locator('#hello .display > span, .byline, .social').all()) {
     const before = await frame.boundingBox()
     await frame.hover()
@@ -190,7 +192,7 @@ test('a fast sweep lets the previous letters and icons settle across different s
   const start = Date.now()
   await page.clock.install({time:new Date(start)})
   await page.goto('./')
-  await page.waitForSelector('#hello .stream-line')
+  await page.locator('.spread[data-flow]:not([data-boot])').waitFor()
   await page.clock.pauseAt(new Date(start+60000))
   const hello = page.locator('#hello')
   const point = async (selector:string)=>{
@@ -322,6 +324,7 @@ test('Lucy and RidgeDash keep the window when the screen is hidden',async ({page
 test('artwork floats and tilts while type rests until brushed',async ({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('./')
+  await page.locator('.spread[data-flow]:not([data-boot])').waitFor()
   const hello = page.locator('#hello')
   const row = hello.locator('[data-project="Rachel"] .stream-line').first()
   await expect(row).toBeVisible()

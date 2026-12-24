@@ -1,0 +1,73 @@
+/* The title, portrait, signature and two social links share one entrance.
+   Their parents keep the existing drift and tilt. */
+[data-boot] {
+  --enter-time: 1080ms;
+  --stagger: 60ms;
+  --enter-ease: cubic-bezier(.34, .46, .28, 1);
+}
+[data-boot] :is(.display span, .portrait-mark img, .portrait-mark .cross-frame,
+                .signature, .profile-label) {
+  animation: lead-enter var(--enter-time) var(--enter-ease) backwards;
+}
+/* Crop at the baselines. The social icons extend a little below the type. */
+[data-boot] :is(.display span, .signature) { --ink-bottom: 84%; --ink-top: 7% }
+[data-boot] .profile-label { --ink-bottom: 88% }
+[data-boot] [data-ready] :is(img, .cross-frame) { transition: none }
+
+@keyframes lead-enter {
+  from { translate: 0 -20%; clip-path: inset(var(--ink-bottom, 100%) -.15em 0) }
+  to { translate: 0 0; clip-path: inset(var(--ink-top, 0%) -.15em 0) }
+}
+
+/* The four small captions and their arrows follow in the next beat. */
+[data-boot] .profile small {
+  animation: note-enter var(--enter-time) var(--enter-ease) 130ms backwards;
+}
+@keyframes note-enter {
+  from { clip-path: inset(100% -2em 0) }
+  to { clip-path: inset(-1.6em -2em) }
+}
+
+/* A non-inherited length keeps each moving edge local to its passage
+   and avoids compositing a full-page mask for every project. */
+@property --cut-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Each paragraph and its frame share a cut. Alternate the starts across
+   the spread so the text fills in around the portrait and title. */
+[data-boot] :is([data-project], .bio) {
+  --start: calc(180ms + var(--beat, 0) * var(--stagger));
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  clip-path: inset(var(--cut-top) -1em 0);
+  animation: stream-enter var(--enter-time) var(--enter-ease) var(--start) backwards;
+}
+[data-boot] .bio { --start: 150ms }
+[data-boot] [data-project]:nth-child(4n + 2) { --beat: 2 }
+[data-boot] [data-project]:nth-child(4n + 3) { --beat: 1 }
+[data-boot] [data-project]:nth-child(4n) { --beat: 3 }
+[data-boot] :is(.drawing, .stream-line) { pointer-events: auto }
+@keyframes stream-enter {
+  from { --cut-top: calc(100dvh - var(--spread-top)) }
+  to { --cut-top: 0px }
+}
+
+/* Keep the cross in the opening cut. The underlying ready state supplies
+   the last keyframe, so a slow drawing keeps its frame until it decodes. */
+[data-boot] .illustration {
+  & .cross-frame { animation: frame-exit .16s ease-out var(--ink-time) backwards }
+  & img { animation: ink-enter .4s cubic-bezier(.25, .5, .22, 1) var(--ink-time) backwards }
+}
+@keyframes frame-exit { from { opacity: .56 } }
+@keyframes ink-enter { from { opacity: 0; transform: scale(.92) } }
+
+/* Consecutive paragraphs meet much sooner in a single column. */
+@media (width < 36rem) {
+  [data-boot] { --stagger: 22ms }
+}

@@ -72,6 +72,8 @@ function portraitMotion(name: HTMLButtonElement) {
 }
 
 function floatMark(frame: HTMLElement, image: HTMLElement, name?: HTMLButtonElement) {
+  // Only keep artwork on its own layer while it is in or near the viewport.
+  if (frame.matches('.portrait, .drawing')) image.style.willChange = 'transform'
   const tilt = pointerTilt(frame,image)
   const motion = name ? portraitMotion(name) : createMotion()
   const scale = new Spring(1)
@@ -90,7 +92,7 @@ function floatMark(frame: HTMLElement, image: HTMLElement, name?: HTMLButtonElem
         name.onclick = null
         name.disabled = true
       }
-      image.style.translate = image.style.rotate = image.style.scale = ''
+      image.style.willChange = image.style.translate = image.style.rotate = image.style.scale = ''
     },
   }
 }
@@ -127,6 +129,7 @@ function floatIllustrations(root: HTMLElement) {
 export function idle(root: HTMLElement) {
   let effect: ReturnType<typeof floatIllustrations> | undefined
   function tick(_time: number, delta: number) {
+    if (reduced.matches) return sync()
     effect?.tick(Math.min(delta, 40) / 1000)
   }
   function sync() {
