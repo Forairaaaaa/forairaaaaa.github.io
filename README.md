@@ -18,8 +18,8 @@ Open [localhost on port 4322](http://127.0.0.1:4322/).
 ## Editing
 
 - [Project catalogue](src/projects.json) supplies the names, order, descriptions and drawings. The spread and its sheets use the same `copy`. Each sheet also uses `photos` and `url`. Add `hardware` and `video` when project links are available.
-- Store originals prepared for the web in [photos](src/photos). The first image sets the frame for the album. Each file carries its source URL in its metadata.
-- Each album ends with the axonometric and front views from [artwork](src/artwork). Hardware uses `drawing` and `front`. Lucy and RidgeDash use a projection of the original window drawing followed by the flat view.
+- Store originals prepared for the web in [photos](src/photos). The first image sets the frame for the album. Set `fit` to `contain` on a photo to show it without cropping. Source details are embedded in the files.
+- Hardware albums end with the axonometric `drawing` and the `front` view from [artwork](src/artwork). Lucy and RidgeDash end with a single flat window drawing.
 - [Home](src/Home.tsx) renders the static HTML, masthead, portrait and social links.
 - [Layout](src/motion/hello-stream.ts) wraps lines around the artwork. [Styles](src/styles/hello.css) place the title and profile.
 - [Project sheets](src/sheet.ts) open from the spread. The [gallery](src/gallery.ts) handles image changes and enlargement. [Paper motion](src/motion/paper.ts) and [sheet styles](src/styles/sheet.css) control how each sheet lifts and slides away.

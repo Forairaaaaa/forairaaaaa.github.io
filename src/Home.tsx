@@ -73,11 +73,13 @@ function Project({name, copy, src, width, height}: typeof projects[number]) {
 }
 
 function album({name, photos, drawing, front}: typeof catalogue[number]) {
-  // A flat software window uses its original drawing for both projections.
+  const illustration = (file: string, view: 'axonometric' | 'front') => ({
+    file:'src/artwork/' + file, alt:name + ', ' + view + ' view', view, fit:'contain',
+  })
   return [
-    ...photos.map(({file,alt}) => ({file:'src/photos/' + file, alt, view:'photo'})),
-    {file:'src/artwork/' + drawing, alt:name + ', axonometric view', view:front ? 'axonometric' : 'window'},
-    {file:'src/artwork/' + (front ?? drawing), alt:name + ', front view', view:'front'},
+    ...photos.map(({file,alt,...options}) => ({file:'src/photos/' + file, alt, view:'photo', fit:'cover', ...options})),
+    ...(front ? [illustration(drawing,'axonometric')] : []),
+    illustration(front ?? drawing,'front'),
   ].map(({file,...rest}) => {
     const {width,height} = imageSize(readFileSync(file))
     return {...rest, src:'/' + file, width, height}
@@ -111,8 +113,8 @@ function ProjectTemplate(project: typeof catalogue[number]) {
     <template id={'sheet-' + name}>
       <figure style={{aspectRatio: images[0].width + ' / ' + images[0].height}}>
         <div class="photo-view">
-          {images.map(({view, src, alt, width, height}, i) => (
-            <img src={src} alt={alt} data-view={view} width={width} height={height}
+          {images.map(({view, fit, src, alt, width, height}, i) => (
+            <img src={src} alt={alt} data-view={view} data-fit={fit} width={width} height={height}
               hidden={i > 0} draggable={false} decoding="async" fetchpriority={i ? 'low' : 'high'}/>
           ))}
           <button class="photo-zoom" type="button" aria-label="Enlarge image" aria-haspopup="dialog">

@@ -5,38 +5,40 @@ import { reduced } from './preferences'
 
 // Tilt the ink inside a stationary hit area, so crossing an edge cannot
 // alternate between pointerleave and pointerenter.
-function pointerTilt(target: HTMLElement, surface: HTMLElement) {
+function pointerTilt(target: HTMLElement, paper: boolean) {
   const pitch = new Spring(0), yaw = new Spring(0)
+  const range = paper ? 6 : 16
   let x = 0, y = 0, hovering = false
 
   function move(e: PointerEvent) {
     if (e.pointerType !== 'mouse' || e.buttons) return
     // Keep the hit area independent of perspective and the artwork's angle.
-    const r = target.getBoundingClientRect()
+    // The sheet is positioned directly in the full-viewport dialog.
+    const r = paper ? {
+      left:target.offsetLeft, top:target.offsetTop, width:target.offsetWidth, height:target.offsetHeight,
+    } : target.getBoundingClientRect()
     hovering = true
-    x = ((e.clientX - r.left) / r.width - .5) * 16
-    y = (.5 - (e.clientY - r.top) / r.height) * 16
+    x = ((e.clientX - r.left) / r.width - .5) * range
+    y = (.5 - (e.clientY - r.top) / r.height) * range
   }
   function leave() { hovering = false }
   target.addEventListener('pointermove',move)
   target.addEventListener('pointerleave',leave)
-  target.addEventListener('pointerdown',leave)
+  if (!paper) target.addEventListener('pointerdown',leave)
   window.addEventListener('blur',leave)
   return {
     tick(dt: number) {
-      if (!hovering && !pitch.value && !yaw.value) return false
+      if (!hovering && !pitch.value && !yaw.value) return {hovering,rx:0,ry:0}
       const rate = hovering ? 27 : 11
       const rx = pitch.advance(dt,hovering ? y : 0,rate)
       const ry = yaw.advance(dt,hovering ? x : 0,rate)
-      surface.style.transform = rx || ry ? `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)` : ''
-      return hovering
+      return {hovering,rx,ry}
     },
     stop() {
       target.removeEventListener('pointermove',move)
       target.removeEventListener('pointerleave',leave)
       target.removeEventListener('pointerdown',leave)
       window.removeEventListener('blur',leave)
-      surface.style.transform = ''
     },
   }
 }
@@ -73,20 +75,19 @@ function responsiveMotion(trigger: HTMLElement, frame: HTMLElement) {
   }
 }
 
-function floatMark(frame: HTMLElement, image: HTMLElement, trigger?: HTMLElement) {
-  // Only keep artwork on its own layer while it is in or near the viewport.
-  if (frame.matches('.portrait, .drawing')) image.style.willChange = 'transform'
-  const tilt = pointerTilt(frame,image)
+function floatPose(frame: HTMLElement, strength: number, trigger?: HTMLElement) {
+  const tilt = pointerTilt(frame,frame.matches('.leaf'))
   const motion = trigger ? responsiveMotion(trigger,frame) : createMotion()
   const scale = new Spring(1)
   return {
     tick(dt: number) {
-      const hovering = tilt.tick(dt)
+      const {hovering,rx,ry} = tilt.tick(dt)
       const pose = motion(dt,hovering)
-      const zoom = scale.advance(dt,hovering ? 1.045 : 1,hovering ? 20 : 13)
-      image.style.scale = zoom === 1 ? '' : String(zoom)
-      image.style.translate = pose ? `${pose.x}% ${pose.y}%` : ''
-      image.style.rotate = pose ? `${pose.roll}deg` : ''
+      const zoom = scale.advance(dt,hovering ? 1 + .045 * strength : 1,hovering ? 20 : 13)
+      const translate = pose ? `${pose.x * strength}% ${pose.y * strength}%` : ''
+      const roll = pose ? pose.roll * strength : 0
+      const turn = rx || ry ? `perspective(900px) rotateX(${rx * strength}deg) rotateY(${ry * strength}deg)` : ''
+      return {translate,roll,turn,zoom}
     },
     stop() {
       tilt.stop()
@@ -95,7 +96,25 @@ function floatMark(frame: HTMLElement, image: HTMLElement, trigger?: HTMLElement
         trigger.onclick = null
         if (trigger instanceof HTMLButtonElement) trigger.disabled = true
       }
-      image.style.willChange = image.style.translate = image.style.rotate = image.style.scale = ''
+    },
+  }
+}
+
+function floatMark(frame: HTMLElement, image: HTMLElement, trigger?: HTMLElement) {
+  // Only keep artwork on its own layer while it is in or near the viewport.
+  if (frame.matches('.portrait, .drawing')) image.style.willChange = 'transform'
+  const pose = floatPose(frame,1,trigger)
+  return {
+    tick(dt: number) {
+      const {translate,roll,turn,zoom} = pose.tick(dt)
+      image.style.transform = turn
+      image.style.scale = zoom === 1 ? '' : String(zoom)
+      image.style.translate = translate
+      image.style.rotate = roll ? `${roll}deg` : ''
+    },
+    stop() {
+      pose.stop()
+      image.style.transform = image.style.willChange = image.style.translate = image.style.rotate = image.style.scale = ''
     },
   }
 }
@@ -131,8 +150,8 @@ function floatIllustrations(root: HTMLElement) {
   }
 }
 
-export function idle(root: HTMLElement) {
-  let effect: ReturnType<typeof floatIllustrations> | undefined
+function whileVisible(start: () => {tick(dt: number): void, stop(): void}) {
+  let effect: ReturnType<typeof start> | undefined
   function tick(_time: number, delta: number) {
     if (reduced.matches) return sync()
     effect?.tick(Math.min(delta, 40) / 1000)
@@ -143,11 +162,46 @@ export function idle(root: HTMLElement) {
       effect?.stop()
       effect = undefined
     } else if (!document.hidden) {
-      effect ??= floatIllustrations(root)
+      effect ??= start()
       gsap.ticker.add(tick)
     }
   }
   reduced.addEventListener('change',sync)
   document.addEventListener('visibilitychange',sync)
   sync()
+  return () => {
+    reduced.removeEventListener('change',sync)
+    document.removeEventListener('visibilitychange',sync)
+    gsap.ticker.remove(tick)
+    effect?.stop()
+  }
+}
+
+export function idle(root: HTMLElement) {
+  whileVisible(() => floatIllustrations(root))
+}
+
+export function floatSheet(leaf: HTMLElement, preview: HTMLDialogElement) {
+  return whileVisible(() => {
+    // Keep the bottom grip and original lean. A full page needs less
+    // movement than the small illustrations, especially along the top.
+    const pose = floatPose(leaf,.4)
+    leaf.style.transition = 'none'
+    // Leave the picture in place for a second tap as the viewer closes.
+    let resumeAt = 0
+    preview.onclose = () => { resumeAt = performance.now() + 350 }
+    return {
+      tick(dt: number) {
+        if (preview.open || performance.now() < resumeAt || leaf.matches(':active')) return
+        const {translate,roll,turn,zoom} = pose.tick(dt)
+        leaf.style.translate = translate
+        leaf.style.transform = `rotateZ(calc(var(--cant) + ${roll}deg)) ${turn} scale(${zoom})`
+      },
+      stop() {
+        preview.onclose = null
+        pose.stop()
+        leaf.style.transform = leaf.style.translate = leaf.style.transition = ''
+      },
+    }
+  })
 }

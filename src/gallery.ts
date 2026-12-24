@@ -41,6 +41,7 @@ export function gallery(content: HTMLElement, drawing: HTMLButtonElement) {
       const fallback = drawing.querySelector('img')!
       img.classList.add('fallback')
       img.dataset.view = 'drawing'
+      img.dataset.fit = 'contain'
       img.alt = title + ' illustration'
       img.setAttribute('width',fallback.getAttribute('width')!)
       img.setAttribute('height',fallback.getAttribute('height')!)
@@ -64,8 +65,8 @@ export function gallery(content: HTMLElement, drawing: HTMLButtonElement) {
     const to = view.getBoundingClientRect()
     const x = from.left + from.width/2 - to.left - to.width/2
     const y = from.top + from.height/2 - to.top - to.height/2
-    // Photos fill the paper frame. The drawings always fit inside it.
-    const cover = images[current].dataset.view === 'photo'
+    // Match the paper crop when zooming. Some stills need the whole frame.
+    const cover = images[current].dataset.fit === 'cover'
     const fitScale = cover ? Math.max : Math.min
     const scale = fitScale(figure.clientWidth/to.width,figure.clientHeight/to.height)
     const pose = getComputedStyle(figure.closest('article')!).transform
@@ -125,7 +126,7 @@ export function gallery(content: HTMLElement, drawing: HTMLButtonElement) {
     button.onclick = () => turn(Number(button.dataset.step))
   }
   bindGesture(zoom, turn, () => preview.open ? shrink() : enlarge())
-  return turn
+  return {turn,preview}
 }
 
 function bindGesture(surface: HTMLButtonElement, turn: (step:number)=>void, toggle: ()=>void) {

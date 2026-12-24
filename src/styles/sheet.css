@@ -19,17 +19,19 @@
 .leaf-filter { position: absolute; pointer-events: none }
 
 .leaf {
-  --width: min(clamp(30rem, 39vw, 44rem), 92vw, max(18rem, 78dvh));
-  --margin: clamp(1.125rem, min(1.6vw, 3.1dvh), 1.75rem);
-  --caption-gap: max(.75rem, .82 * var(--type));
-  --cant: calc(var(--side) * 1.65deg);
+  --width: min(clamp(35rem, 46vw, 55rem), 92vw, max(18rem, 95dvh));
+  --margin: clamp(1.125rem, min(2.35vw, 4.8dvh), 2.75rem);
+  --caption-gap: clamp(1rem, 1.45 * var(--type), 1.875rem);
+  --cant: calc(var(--side) * 1.25deg);
   --overhang: 2.4rem;
   position: absolute;
+  display: flex;
+  flex-direction: column;
   width: var(--width);
   left: clamp(4vw, var(--centre) - var(--width) / 2, 96vw - var(--width));
   bottom: calc(-1 * var(--overhang));
-  max-height: calc(92dvh + var(--overhang));
-  padding: var(--margin) var(--margin) calc(var(--overhang) + .8em + env(safe-area-inset-bottom));
+  max-height: calc(94dvh + var(--overhang));
+  padding: var(--margin) var(--margin) calc(var(--overhang) + env(safe-area-inset-bottom));
   background: white;
   -webkit-user-select: text;
   user-select: text;
@@ -43,6 +45,9 @@
              perspective(1150px) rotateY(var(--turn)) rotateX(var(--pitch));
 }
 .leaf::-webkit-scrollbar { display: none }
+/* Let the space below the links shrink first on short screens. */
+.leaf-content { flex: none }
+.leaf::after { content: ''; height: var(--margin); min-height: 1.15em }
 
 /* The leading corner clears the bottom edge first. The paper takes a
    fraction longer to lie flat than to reach its reading position. */
@@ -90,9 +95,7 @@
   object-fit: contain;
   pointer-events: none;
 }
-.leaf img[data-view="photo"] { object-fit: cover }
-/* Orthographic window projection. Keep the SVG flat for sharp lettering. */
-.photo-view img[data-view="window"] { transform: matrix(.746,-.13,0,.78,0,0) }
+.leaf img[data-fit="cover"] { object-fit: cover }
 .photo-zoom, .photo-edge {
   position: absolute;
   inset: 0;
@@ -178,7 +181,8 @@
 [data-step="-1"] svg { transform: scaleX(-1) }
 .leaf footer {
   flex-wrap: wrap;
-  gap: 0 1.2em;
+  column-gap: 1.55em;
+  margin-top: .55em;
 }
 .leaf a {
   display: inline-flex;
@@ -224,12 +228,10 @@
 @media (width < 36rem) {
   .leaf { --cant: calc(var(--side) * .75deg) }
 }
-@media (width < 29rem) {
-  .leaf { padding-bottom: calc(var(--overhang) + .5em + env(safe-area-inset-bottom)) }
-}
-@media (width >= 28rem) and (height >= 18rem) and (((orientation: landscape) and (height < 31rem)) or (aspect-ratio >= 5/2)) {
+@media (width >= 28rem) and (height >= 18rem) and (orientation: landscape)
+  and ((height < 35rem) or ((width < 64rem) and (height < 42rem)) or (aspect-ratio >= 9/4)) {
   .leaf {
-    --width: min(57em, 92vw, 155dvh);
+    --width: min(61em, 92vw, 164dvh);
     --cant: calc(var(--side) * .85deg);
     translate: 0 72%;
   }

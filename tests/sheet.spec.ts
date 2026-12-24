@@ -130,20 +130,24 @@ test('each sheet reuses the spread copy and loads only its own photos and source
     await expect(paper.locator('figure .cross-frame')).toHaveCount(0)
     await expect(paper.locator('figure')).toHaveCSS('border-style','none')
     await expect(paper.locator('button:not([data-step],.photo-zoom)')).toHaveCount(0)
-    await expect(photos).toHaveCount(album.length + 2)
+    const total = album.length + (front ? 2 : 1)
+    await expect(photos).toHaveCount(total)
     await expect(paper.locator('img:visible')).toHaveAttribute('alt',album[0].alt)
-    await expect(paper.locator('.photo-nav span')).toHaveText('1 / ' + (album.length + 2))
-    const angled = photos.nth(album.length)
+    await expect(paper.locator('.photo-nav span')).toHaveText('1 / ' + total)
     const flat = photos.last()
-    await expect(angled).toHaveAttribute('alt',name + ', axonometric view')
     await expect(flat).toHaveAttribute('alt',name + ', front view')
-    await expect(angled).toHaveAttribute('src',new RegExp(art.slice(0,-4)))
     await expect(flat).toHaveAttribute('src',new RegExp((front ?? art).slice(0,-4)))
     await page.keyboard.press('ArrowLeft')
     await expect(flat).toBeVisible()
     await page.keyboard.press('ArrowLeft')
-    await expect(angled).toBeVisible()
-    if (!front) await expect(angled).not.toHaveCSS('transform','none')
+    if (front) {
+      const angled = photos.nth(album.length)
+      await expect(angled).toHaveAttribute('alt',name + ', axonometric view')
+      await expect(angled).toHaveAttribute('src',new RegExp(art.slice(0,-4)))
+      await expect(angled).toBeVisible()
+    } else {
+      await expect(paper.locator('img:visible')).toHaveAttribute('alt',album.at(-1)!.alt)
+    }
     expect(await paper.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).toEqual([video,url,hardware].filter(Boolean))
     const labels = video ? ['BiliBili', 'GitHub'] : ['GitHub']
     if (hardware) labels.push('OSHWHub')
@@ -356,10 +360,11 @@ test('phone taps keep the spread in place and the paper readable across rotation
   const paper = page.getByRole('dialog')
   await expect(paper).toHaveAccessibleName('Ruby')
   const photos = projects.find(project=>project.name === 'Ruby')!.photos
+  const total = photos.length + 2
   const shown = paper.locator('img:visible')
   await page.getByRole('button',{name:'Next photo'}).tap()
   await expect(shown).toHaveAttribute('alt',photos[1].alt)
-  await expect(paper.locator('[aria-live]')).toHaveText('2 / 6')
+  await expect(paper.locator('[aria-live]')).toHaveText('2 / ' + total)
   const preview = page.locator('.photo-preview')
   const zoom = page.locator('.photo-zoom')
   await expect(page.locator('.photo-edge').first()).not.toBeVisible()
@@ -376,11 +381,11 @@ test('phone taps keep the spread in place and the paper readable across rotation
     }
     await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
     await expect(shown).toHaveAttribute('alt',photos[2].alt)
-    await expect(paper.locator('[aria-live]')).toHaveText('3 / 6')
+    await expect(paper.locator('[aria-live]')).toHaveText('3 / ' + total)
     await expect(preview).toBeHidden()
     await page.getByRole('button',{name:'Next photo'}).tap()
     await expect(shown).toHaveAttribute('alt',photos[3].alt)
-    await expect(paper.locator('[aria-live]')).toHaveText('4 / 6')
+    await expect(paper.locator('[aria-live]')).toHaveText('4 / ' + total)
     await client.detach()
   }
   const position = await paper.locator('[aria-live]').textContent()

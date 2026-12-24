@@ -1,4 +1,5 @@
 import { reduced } from './motion/preferences'
+import { floatSheet } from './motion/idle'
 import { paperMotion } from './motion/paper'
 import { gallery } from './gallery'
 
@@ -7,27 +8,33 @@ export function projectSheet(page: HTMLElement) {
   const leaf = dialog.querySelector<HTMLElement>('.leaf')!
   const content = leaf.querySelector<HTMLElement>('.leaf-content')!
   const lift = paperMotion(leaf)
-  let turn: ((step: number) => void) | undefined
+  let photos: ReturnType<typeof gallery> | undefined
+  let stopFloating: (() => void) | undefined
 
-  function open(drawing: HTMLButtonElement, name: string) {
+  async function open(drawing: HTMLButtonElement, name: string) {
     const rect = drawing.getBoundingClientRect()
     const x = (rect.left + rect.width/2) / innerWidth
     const template = document.getElementById('sheet-' + name) as HTMLTemplateElement
     content.replaceChildren(template.content.cloneNode(true))
-    turn = gallery(content,drawing)
+    photos = gallery(content,drawing)
     leaf.style.setProperty('--centre', 11 + x * 78 + '%')
     lift.prepare(x < .5 ? 1 : -1)
     dialog.showModal()
     leaf.scrollTop = 0
-    void lift.move(true)
+    await lift.move(true)
+    if (dialog.hasAttribute('data-raised')) stopFloating = floatSheet(leaf,photos.preview)
   }
 
   async function close() {
     if (!dialog.hasAttribute('data-raised')) return
     // The outside click belongs to the paper until its last corner leaves.
-    await lift.move(false)
+    // Start the withdrawal from the exact hover pose before releasing it.
+    const withdrawal = lift.move(false)
+    stopFloating?.()
+    stopFloating = undefined
+    await withdrawal
     dialog.close()
-    turn = undefined
+    photos = undefined
     content.replaceChildren()
   }
 
@@ -46,7 +53,7 @@ export function projectSheet(page: HTMLElement) {
     void close()
   }
   dialog.onkeydown = event => {
-    if (event.key === 'ArrowLeft') turn?.(-1)
-    if (event.key === 'ArrowRight') turn?.(1)
+    if (event.key === 'ArrowLeft') photos?.turn(-1)
+    if (event.key === 'ArrowRight') photos?.turn(1)
   }
 }

@@ -23,7 +23,7 @@ The homepage scrolls vertically on desktop and mobile. The centred Projects menu
 - Brushing a project paragraph moves its drawing with the type. Clicking the paragraph cues the drawing. Clicking the author’s name cues the portrait.
 - Only a project drawing opens its sheet. The drawing’s position on the spread determines which side the sheet lifts from and returns to.
 - The sheet pairs photos with the paragraph and typography from the spread. Available project links use icons and English labels.
-- Each gallery ends with an axonometric view and a front view. Enlarging an image and returning to the sheet preserves the current image.
+- Hardware galleries end with axonometric and front views. Software galleries end with the flat window drawing. Enlarging an image and returning to the sheet preserves the current image.
 - A click anywhere outside the sheet dismisses it. Selecting another project takes a separate click.
 - The GitHub and BiliBili profile links belong to their icons and names. The captions and arrows explain them.
 
@@ -33,7 +33,7 @@ Keep Forairaaaaa’s art magazine voice and the David Carson reference behind th
 
 ## Evidence on Hand
 
-The [catalogue](src/projects.json) pairs the [drawings](src/artwork/) with project repositories and verified OSHWHub and BiliBili links. The [photos, renders and screenshots](src/photos/) come from the author’s repositories, hardware pages and video covers. Source URLs are embedded in the files. [Artwork credits](public/NOTICES.txt) accompany the collection.
+The [catalogue](src/projects.json) pairs the [drawings](src/artwork/) with project repositories and verified OSHWHub and BiliBili links. The [photos, renders and screenshots](src/photos/) include the author’s original photographs, video stills, repository images, hardware page images and a BiliBili comment. Source details are embedded in the files. [Artwork credits](public/NOTICES.txt) accompany the collection.
 
 ## Product Principles
 

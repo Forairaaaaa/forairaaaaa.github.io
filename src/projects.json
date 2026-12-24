@@ -9,12 +9,25 @@
     "hardware": "https://oshwhub.com/eda_rgprdhwej/chappie_oshw",
     "photos": [
       {
+        "file": "chappie-core-render.jpg",
+        "alt": "Chappie-Core in a translucent case, with a cartoon on the screen."
+      },
+      {
+        "file": "chappie-core-warma.png",
+        "alt": "Warma calls Chappie-Core cute in a BiliBili comment. The creator replies with a row of bowing emotes.",
+        "fit": "contain"
+      },
+      {
         "file": "chappie-core-screen.jpg",
         "alt": "Chappie-Core displaying a cartoon beside a string of lights."
       },
       {
         "file": "chappie-core-board.jpg",
         "alt": "The microSD slot and connectors on the back of the board."
+      },
+      {
+        "file": "chappie-core-rover.jpg",
+        "alt": "Chappie-Core on a two-wheeled chassis next to a gamepad and keyboard."
       }
     ]
   },
@@ -57,6 +70,11 @@
       {
         "file": "rachel-console.jpg",
         "alt": "Rachel with Music selected between two lower icons in the launcher."
+      },
+      {
+        "file": "rachel-zelda.jpg",
+        "alt": "Rachel in front of a Nintendo Switch running The Legend of Zelda.",
+        "fit": "contain"
       }
     ]
   },
@@ -95,6 +113,27 @@
       {
         "file": "rebecca-case.jpg",
         "alt": "The white case and front screen next to a drinks can for scale."
+      },
+      {
+        "file": "rebecca-video.jpg",
+        "alt": "Rebecca playing a video in the browser next to a tiny white mug."
+      },
+      {
+        "file": "rebecca-assembly.jpg",
+        "alt": "Rebecca with the front display removed and the two side screen modules on the table.",
+        "fit": "contain"
+      },
+      {
+        "file": "rebecca-monitor.jpg",
+        "alt": "Debian system information on the front display and CPU usage on the exposed side display."
+      },
+      {
+        "file": "rebecca-cartoon.jpg",
+        "alt": "A cartoon playing on the small screen behind the tinted side panel."
+      },
+      {
+        "file": "rebecca-tilt.jpg",
+        "alt": "Tilting Rebecca rotates the yellow cube on both the handheld display and the monitor."
       }
     ]
   },
@@ -110,6 +149,22 @@
       {
         "file": "regina-case.jpg",
         "alt": "Two views of Regina’s transparent case and thumbwheels against a pink background."
+      },
+      {
+        "file": "regina-message.jpg",
+        "alt": "A message on Regina’s OLED, with two thumbwheels on the right and four buttons below."
+      },
+      {
+        "file": "regina-spectrum.jpg",
+        "alt": "A spectrum display on Regina with a music player on the monitor behind it."
+      },
+      {
+        "file": "regina-enclosure.jpg",
+        "alt": "Regina’s front shell, circuit board and back plate separated in a render."
+      },
+      {
+        "file": "regina-exploded.jpg",
+        "alt": "An exploded view of the clear enclosure, buttons, thumbwheels and board."
       }
     ]
   },
@@ -222,12 +277,32 @@
         "alt": "Ruby standing on four pairs of black linkages."
       },
       {
+        "file": "ruby-side.jpg",
+        "alt": "A low side view of Ruby’s leg linkages with the battery on top."
+      },
+      {
+        "file": "ruby-battery.jpg",
+        "alt": "Ruby’s battery between the two rows of hip servos, seen from above."
+      },
+      {
         "file": "ruby-folded.jpg",
         "alt": "The servos and linkages folded up against the chassis."
       },
       {
+        "file": "ruby-boards.jpg",
+        "alt": "A set of small black circuit boards with white connectors on a laptop."
+      },
+      {
         "file": "ruby-controller.jpg",
         "alt": "The ESP32 controller board on a laptop keyboard."
+      },
+      {
+        "file": "ruby-servos.jpg",
+        "alt": "A close view of the servo horns, controller and loose cables on Ruby’s frame."
+      },
+      {
+        "file": "ruby-wiring.jpg",
+        "alt": "A hand holding Ruby with the wiring harness and servo cables exposed."
       },
       {
         "file": "ruby-chassis.jpg",
