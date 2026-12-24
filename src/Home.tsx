@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { imageSize } from 'image-size'
 import type { ComponentChildren } from 'preact'
 import { BilibiliIcon, GitHubIcon, OSHWHubIcon } from './SocialIcons.tsx'
+import games from './games.json' with { type: 'json' }
 import catalogue from './projects.json' with { type: 'json' }
 
 const projects = catalogue.map(({name, copy, drawing}) => {
@@ -29,6 +30,36 @@ function Masthead() {
         </ol>
       </details>
     </header>
+  )
+}
+
+function SpecialThanks() {
+  const links = games.map(({title, url, level}) =>
+    <a href={url} target="_blank" rel="noopener noreferrer" data-level={level}>
+      <span>{title}</span>
+    </a>
+  )
+  const center = games.findIndex(game => game.title === 'Stardew Valley')
+  // As the page narrows, groups of three rejoin the text above and below.
+  const trio = (offset: number) => links.slice(center + offset, center + offset + 3)
+
+  return (
+    <footer class="thanks" id="special-thanks" aria-labelledby="thanks-title">
+      <h2 id="thanks-title"><span>Special Thanks</span></h2>
+      <div class="credits">
+        {links.slice(0, center - 7)}
+        <div class="credits-row credits-wide">
+          <div>{trio(-7)}</div>
+          <div class="credits-row credits-mid">
+            <div>{trio(-4)}</div>
+            <div class="credits-row focus-row">{trio(-1)}</div>
+            <div>{trio(2)}</div>
+          </div>
+          <div>{trio(5)}</div>
+        </div>
+        {links.slice(center + 8)}
+      </div>
+    </footer>
   )
 }
 
@@ -217,6 +248,7 @@ export function Home() {
           </ol>
         </div>
       </main>
+      <SpecialThanks/>
       <HitMarks/>
       <ProjectSheet/>
     </>

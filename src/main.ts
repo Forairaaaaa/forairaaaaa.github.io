@@ -2,6 +2,7 @@ import { boot } from './motion/boot'
 import { helloStream } from './motion/hello-stream'
 import { idle } from './motion/idle'
 import { printInk } from './motion/print-ink'
+import { thanksFlow } from './motion/thanks'
 import { projectMenu } from './navigation'
 import { projectSheet } from './sheet'
 
@@ -37,6 +38,7 @@ async function start() {
   requestAnimationFrame(loadDrawings)
   idle(page)
   printInk(page)
+  thanksFlow(document.querySelector<HTMLElement>('.thanks')!)
 }
 
 void start()

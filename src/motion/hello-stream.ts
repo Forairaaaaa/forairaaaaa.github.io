@@ -229,7 +229,7 @@ export async function helloStream(page: HTMLElement) {
         starts[column] = passage(copy,column,top)
       }
     }
-    sheet.style.height = (end+size*6)*unit + 'px'
+    sheet.style.height = (end+size*3.5)*unit + 'px'
   }
 
   let moving = false
