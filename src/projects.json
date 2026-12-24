@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Chappie-Core",
+    "copy": "Chappie-Core is an ESP32-S3 development board with a 1.69-inch capacitive touchscreen. A microSD slot, a 4 kHz buzzer and an AXP173 power module sit behind the display.",
+    "drawing": "Chappie-Core-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/Chappie-Core"
+  },
+  {
+    "name": "Monica",
+    "copy": "Monica is an ESP32-S3 watch with a 1.8-inch, 368 × 448 AMOLED display and a 400 mAh battery. The BMI270 motion sensor counts steps and wakes the display when you raise your wrist.",
+    "drawing": "Monica-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/Monica"
+  },
+  {
+    "name": "Rachel",
+    "copy": "Rachel is an ESP32-S3 game console with a 1.3-inch, 240 × 240 TFT display. The five-way joystick moves in four directions and clicks when pressed. Start and Select sit below it, opposite the four face buttons. The NES emulator loads games from a microSD card. A separate app turns Rachel into a Bluetooth gamepad.",
+    "drawing": "Rachel-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/Rachel"
+  },
+  {
+    "name": "Phoebe",
+    "copy": "Phoebe is an ESP32-C6 watch with a 1.26-inch, 144 × 168 Sharp Memory LCD. The watch faces are written in JavaScript. A DRV2605L drives a linear vibration motor, and a separate buzzer handles sound. The case has four side buttons and a magnetic USB connector. A MAX17048 monitors the 120 mAh battery.",
+    "drawing": "Phoebe-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/Phoebe"
+  },
+  {
+    "name": "Rebecca",
+    "copy": "Rebecca is a Raspberry Pi 5 computer with a 3.92-inch AMOLED screen on the front and a 1.69-inch LCD on each side. The front display board carries an MPU6500 accelerometer and gyroscope. The Godot demo uses those readings to rotate a cube as you tilt the case. A second board handles the side displays, microphone and speaker.",
+    "drawing": "Rebecca-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/Rebecca"
+  },
+  {
+    "name": "Regina",
+    "copy": "Regina is an ESP32-C6 Bluetooth controller with a 1.3-inch OLED and a 400 mAh battery. Each thumbwheel has 16 detents. The controller reports which of the four buttons are down, the position of each wheel and how many steps it has turned since the last reading. An optional BMI270 adds accelerometer and gyroscope readings.",
+    "drawing": "Regina-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/Regina"
+  },
+  {
+    "name": "E-pico",
+    "copy": "E-pico is an ESP32-PICO-D4 board with a 0.78-inch, 128 × 80 OLED. All the components sit on one side so the board can be soldered on a hot plate. A CH340N connects the serial port to USB-C. In the example firmware, one task updates the display counter while another fades the LED on GPIO2.",
+    "drawing": "E-pico-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/E-pico"
+  },
+  {
+    "name": "Chappie-II",
+    "copy": "Chappie-II is an ESP32-S3 handheld with a 1.69-inch touchscreen and a 350 mAh battery. Swapping the back shell adds lugs for a watch strap. Inside are a vibration motor, a 16 × 9 mm speaker, an MPU6050 motion sensor and a BMM150 magnetometer. In Snake, a tilt of more than 20 degrees steers the snake.",
+    "drawing": "Chappie-II-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/Chappie-II"
+  },
+  {
+    "name": "A-Pocket",
+    "copy": "A-Pocket is a handheld computer built around an Allwinner A133 and a 3.8-inch, 1024 × 600 IPS touchscreen. The main board carries an MPU6050 motion sensor, a real-time clock and a 3.5 mm headset jack. A second board houses the backlight driver and USB hub. A thermal pad carries heat to a graphene sheet on the back cover.",
+    "drawing": "A-Pocket-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/A-Pocket"
+  },
+  {
+    "name": "Peak-T2",
+    "copy": "Peak-T2 is a GPS bike computer with a 2-inch, 240 × 320 IPS touchscreen and a rotary encoder. The ESP32-PICO-D4 reads position data from an ATGM336H receiver over UART and motion data from an MPU6050 over I²C. The case holds a 1,200 mAh battery, a buzzer and a microSD slot.",
+    "drawing": "Peak-T2-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/Peak-T2"
+  },
+  {
+    "name": "E-LCD2",
+    "copy": "E-LCD2 is an ESP32 development board with a 2-inch, 320 × 240 SPI display. Two rows of 14 pins flank the screen. The three user buttons and the reset switch are on the back. GPIO4 controls the backlight by default. Bridging the pads marked R5 keeps it on whenever the board has power.",
+    "drawing": "E-LCD2-axonometric.svg",
+    "url": "https://github.com/Forairaaaaa/E-LCD2"
+  },
+  {
+    "name": "Lucy",
+    "copy": "Lucy is a serial monitor for Windows built with WinUI 3. The C# application uses the MVVM pattern. The title bar, control panel and receive panel share a single view model. A separate service handles serial port I/O.",
+    "drawing": "Lucy.svg",
+    "url": "https://github.com/Forairaaaaa/Lucy"
+  },
+  {
+    "name": "Ruby",
+    "copy": "Ruby is a quadruped built from flat plates and twelve SCS009 bus servos. Each leg has three degrees of freedom. Two servos drive a parallel linkage that positions the foot in a vertical plane. The third swings the leg sideways at the hip. The trot uses eight degrees of freedom, keeping the hips centered as diagonally opposite legs move together.",
+    "drawing": "Ruby-Robot-Dog.svg",
+    "url": "https://github.com/Forairaaaaa/Ruby-Robot-Dog"
+  },
+  {
+    "name": "RidgeDash",
+    "copy": "RidgeDash is a pixel-art driving game inspired by Hill Climb Racing. In midair, the gas and brake buttons let you flip the car for extra points.",
+    "drawing": "RidgeDash.svg",
+    "url": "https://github.com/Forairaaaaa/RidgeDash"
+  }
+]

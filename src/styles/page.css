@@ -1,0 +1,132 @@
+* { box-sizing: border-box }
+:root {
+  --stack-red: #f56e6e;
+  --paper: #f6f6f6;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --reading: 'Lora', Georgia, serif;
+  --mast: max(2.75rem, calc(1.8rem + env(safe-area-inset-top)));
+  --fade: 1.25rem;
+  --edge: calc(var(--mast) + var(--fade));
+  background: var(--paper);
+  color: #242328;
+  font-family: var(--reading);
+  scroll-padding-top: var(--edge);
+  scrollbar-width: none;
+}
+:root::-webkit-scrollbar { display: none }
+body, h1 { margin: 0 }
+body { overflow-x: clip; -webkit-user-select: none; user-select: none }
+img, header a { -webkit-user-drag: none }
+button, a, summary { color: inherit; touch-action: manipulation; cursor: pointer }
+button {
+  font: inherit;
+  border: 0;
+  background: transparent;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+
+header {
+  position: fixed;
+  top: max(3px, env(safe-area-inset-top));
+  z-index: 5;
+  inset-inline: 0;
+  margin-inline: auto;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 112px);
+  font-size: min(1rem, 6vw);
+  gap: clamp(8px, 3.5vw, 14px);
+  align-items: center;
+  color: #2e2c31;
+}
+.brand, summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  transition: opacity .14s ease-out;
+}
+/* Keep the original masthead’s two measures as the labels change. */
+.brand {
+  font: 700 1em var(--display);
+  min-width: 5.1875em;
+  justify-content: center;
+}
+summary span {
+  width: 5em;
+  max-width: 35vw;
+  text-align: center;
+}
+header svg { flex: none }
+details { position: relative; min-width: 0 }
+summary {
+  justify-content: center;
+  gap: .45em;
+  min-width: 44px;
+  font-size: .8125em;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none }
+.brand:hover, summary:hover, details[open] summary { opacity: .65 }
+details[open] svg { transform: rotate(180deg) }
+.project-index {
+  margin: 0;
+  list-style: none;
+  cursor: default;
+  position: absolute;
+  inset: 100% auto auto 50%;
+  transform: translateX(-50%);
+  width: min(11rem, 60vw);
+  padding: .4rem 1rem;
+  max-height: calc(100dvh - var(--edge) - max(1rem, env(safe-area-inset-bottom)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cdcdce transparent;
+  font-size: .9rem;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--paper) 91%, currentColor);
+  box-shadow: 0 9px 32px -6px rgb(37 50 86 / 6%), 0 2px 9px rgb(37 50 86 / 2%);
+  border-radius: 12px;
+}
+.project-index li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 1em;
+}
+.project-index small { color: #706f79; font-size: .7em; font-variant-numeric: tabular-nums }
+
+#hello { display: flow-root; min-height: 100dvh; overflow-wrap: anywhere }
+.typesetting :is(header, .spread) { visibility: hidden }
+
+/* The paper fades into the masthead as it scrolls. */
+#hello::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--edge);
+  z-index: 1;
+  pointer-events: none;
+  background: var(--paper);
+  --band: var(--fade);
+  mask-image:
+    linear-gradient(transparent, #0001 calc(.22 * var(--band)), #0005 calc(.5 * var(--band)),
+      #000b calc(.74 * var(--band)), black var(--band)),
+    var(--grain), linear-gradient(#0009, #0009);
+  mask-size: 100% 100%, calc(var(--fade) * 3.8) var(--fade), 100% var(--fade);
+  mask-position: 0 0, 0 0, 0 0;
+  mask-repeat: no-repeat, repeat-x, no-repeat;
+  mask-composite: add, intersect;
+  transform: scaleY(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:has([data-flow]) { scroll-behavior: smooth }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

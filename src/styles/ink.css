@@ -1,0 +1,50 @@
+.display, .profile {
+  --ink-grain: url('./ink-grain.png?inline');
+  --grain-size: 256px;
+}
+@media (resolution >= 1.5dppx) {
+  .display, .profile { --grain-size: 128px }
+}
+
+/* The slur catches just a few fibres before the speckled paper shows through. */
+.ink-dust { position: absolute; inset: 0; overflow: clip; pointer-events: none }
+.ink-dust canvas { display: block }
+/* Preserve the word's line box and hit area while its letters move. */
+:is(.display,.profile) span[data-ink] { color: transparent }
+:is(.display,.profile) span[data-ink]::before, [data-letter] { color: var(--tint) }
+[data-letter] {
+  position: absolute;
+  font-style: inherit;
+  pointer-events: none;
+}
+[data-letter]::before { content: attr(data-letter) / '' }
+[data-ink]::before {
+  content: attr(data-ink) / '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  padding: inherit;
+  --drag: calc(var(--slip) * var(--reach, .4));
+  transform: translateX(var(--drag));
+  opacity: calc(var(--pressure, 0) * .7);
+  text-shadow:
+    calc(-.25 * var(--drag)) 0 color-mix(in srgb, currentColor 60%, transparent),
+    calc(-.5 * var(--drag)) 0 color-mix(in srgb, currentColor 50%, transparent),
+    calc(-.75 * var(--drag)) 0 color-mix(in srgb, currentColor 33%, transparent);
+  mask-image:
+    radial-gradient(ellipse var(--radius, 7em) 130% at calc(var(--ink-x) - var(--drag)) 50%, black 18%, transparent),
+    var(--threads), var(--ink-grain);
+  mask-size: 100% 100%, 100% var(--height, 100%), var(--grain-size);
+  mask-position: 0 0, 0 var(--top, 0px), 0 0;
+  mask-repeat: no-repeat, no-repeat, repeat;
+  mask-composite: intersect, subtract;
+}
+:is(.display,.profile) [data-ink]::before {
+  --reach: .9;
+  --radius: .67em;
+  --height: .24em;
+  --top: calc(var(--ink-y) - .12em);
+  --threads: linear-gradient(transparent 9%, black 9% 12%, transparent 12% 39%,
+    black 39% 41%, transparent 41% 49%, black 49% 54%, transparent 54% 69%,
+    #000a 69% 72%, transparent 72%);
+}
