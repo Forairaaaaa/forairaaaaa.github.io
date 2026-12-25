@@ -4,7 +4,7 @@
   padding: 0 min(3.4vw, 4.9rem) calc(clamp(2.75rem, 3.8vw, 5.5rem) + env(safe-area-inset-bottom));
   text-align: center;
   color: #444;
-  font: clamp(.625rem, .766vw, 1.1rem)/1.76 var(--reading);
+  font: min(.766vw, 1.1rem)/1.76 var(--reading);
 }
 .thanks h2 {
   display: flex;
@@ -42,13 +42,33 @@
 }
 .thanks span { display: inline-block; pointer-events: none; overflow-wrap: anywhere }
 .thanks a span { line-height: 1.14; text-wrap: balance }
-/* The first emphasis level keeps the small size and changes only the weight. */
+.thanks a img {
+  /* Each icon can shift relative to its type without changing the line box. */
+  position: relative;
+  width: 1.2em;
+  height: 1.2em;
+  object-fit: contain;
+  margin: -.1em .24em -.1em 0;
+  vertical-align: -.16em;
+}
+.thanks img[data-shape="square"] { border-radius: 16% }
+.thanks img[data-shape="avatar"] { border-radius: 50% }
+.thanks img[data-shape="wide"] { width: 1.5em; object-fit: cover }
+.thanks img[data-shape="inset"] { scale: 1.13 }
+.thanks a[data-level] { color: #666 }
 .thanks [data-level] span { font-weight: 700 }
 .thanks [data-level="2"] span { font-size: 1.18em }
 .thanks [data-level="3"] span { font-size: 1.36em }
 .thanks a:nth-child(5n+2) { padding-inline: .5em }
 .thanks a:is(:hover, :focus-visible) span { text-decoration: underline }
 .thanks .focus-row a:nth-child(2) { padding-inline: .66em }
+@media (width >= 80rem) {
+  /* Give the icons room without splitting the line through Stardew Valley. */
+  .thanks .credits { margin-inline: -1.5%; text-rendering: geometricPrecision }
+  .credits-wide > div:not(.credits-row) { min-width: 0; text-wrap: nowrap }
+  .thanks a { padding-inline: .29em }
+  .thanks a:nth-child(5n+2) { padding-inline: .34em }
+}
 @media (width < 80rem) {
   .thanks { font-size: clamp(.6875rem, 1vw, .75rem) }
   .credits-wide, .credits-wide > div:not(.credits-row) { display: contents }

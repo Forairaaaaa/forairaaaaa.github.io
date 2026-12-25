@@ -68,7 +68,8 @@ test('the text brush follows the pointer after scrolling to the last drawing', a
   await page.goto('./')
   const row = page.locator('[data-project="RidgeDash"] .stream-line').first()
   await page.waitForSelector('.stream-line')
-  await page.evaluate(()=>scrollTo({top:document.body.scrollHeight,behavior:'instant'}))
+  // Special Thanks follows the last drawing and can fill a phone viewport.
+  await row.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   await expect(row).toBeInViewport()
   expect(await page.evaluate(()=>scrollY)).toBeGreaterThan(1500)
   await row.hover()

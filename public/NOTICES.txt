@@ -20,6 +20,107 @@ Source details are stored in the image metadata.
 The OSHWHub link uses the symbol from the platform's logo.
 https://static.oshwhub.com/web-assets/oshwhub/images/icon-logo.svg
 
+Special Thanks
+
+Original icons and artwork belong to their respective creators and publishers.
+Application icons use the supplied bitmap at the listed size when available.
+
+Warma — warma养鸽场 · BiliBili
+https://space.bilibili.com/106320250
+https://i1.hdslb.com/bfs/face/0158d4c603801e0934bb23c8b478ccc8561d585a.jpg@128w_128h.jpg
+
+Super Mario Odyssey — Super Mario Wiki
+https://www.mariowiki.com/File:SMO_Artwork_Cappy_(Mario_Cap).png
+https://mario.wiki.gallery/images/3/33/SMO_Artwork_Cappy_%28Mario_Cap%29.png?20231224180354
+
+Splatoon — Inkipedia
+https://splatoonwiki.org/wiki/File:S_Icon_Inkling_Squid_orange.svg
+https://cdn.wikimg.net/en/splatoonwiki/images/7/76/S_Icon_Inkling_Squid_orange.svg
+
+The Legend of Zelda: Breath of the Wild — Zelda Wiki
+https://zeldawiki.wiki/wiki/File:BotW_Hylian_Shield_Icon.png
+https://cdn.wikimg.net/en/zeldawiki/images/0/06/BotW_Hylian_Shield_Icon.png
+
+Dead Cells — Dead Cells · Steam (48 px)
+https://steamdb.info/app/588650/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/588650/4937672451bb8f5abedd20852eed355fd82ec1a3.ico
+
+The Last of Us — Steam emoticon :brick_tlou:
+https://www.steamcardexchange.net/index.php?gamepage-appid-1888930#series-1-emoticons
+https://shared.fastly.steamstatic.com/community_assets/images/items/1888930/631e5ad83a5c5f90dc01e1087421889ede60e29a.png
+
+Rhythm Heaven — Super Mario Wiki
+https://www.mariowiki.com/File:Rhythm_Heaven_Wiki_icon.png
+https://mario.wiki.gallery/images/d/d7/Rhythm_Heaven_Wiki_icon.png
+
+Hollow Knight — Hollow Knight · Steam (48 px)
+https://steamdb.info/app/367520/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/367520/29492c0a65a3d03943a8f4ab786c93a95a150a56.ico
+
+Red Dead Redemption — Red Dead Redemption 2 · Steam (48 px)
+https://steamdb.info/app/1174180/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1174180/5bf6edd7efb1110b457da905e7ac696c6c619ed1.ico
+
+Grand Theft Auto — Grand Theft Auto V Legacy · Steam (48 px)
+https://steamdb.info/app/271590/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/271590/06b52e09e284542dd99eea45f9f85f68440dbcaf.ico
+
+The Legend of Zelda: Tears of the Kingdom — Zelda Wiki
+https://zeldawiki.wiki/wiki/File:TotK_Ultrahand_Icon.png
+https://cdn.wikimg.net/en/zeldawiki/images/0/06/TotK_Ultrahand_Icon.png
+
+Celeste — Steam emoticon :celeste_mountain:
+https://www.steamcardexchange.net/index.php?gamepage-appid-504230#series-1-emoticons
+https://shared.fastly.steamstatic.com/community_assets/images/items/504230/b21acf250dc85bbc64ce856821d71fae522181d8.png
+
+Stardew Valley — Stardew Valley · Steam
+https://steamdb.info/app/413150/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/413150/913064b27b4b25e2c03cbd261a8b03fd67da693c.ico
+
+Minecraft — Mojang Studios · Java Edition
+https://www.minecraft.net/en-us/article/our-icons-are-changing
+https://resources.download.minecraft.net/b6/b62ca8ec10d07e6bf5ac8dae0c8c1d2e6a1e3356
+
+Baldur’s Gate — Baldur's Gate 3 · Steam (48 px)
+https://steamdb.info/app/1086940/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1086940/ea19a7ce2af83c0240e775d79d3b690751a062c1.ico
+
+Metal Slug — Steam emoticon :HEAVY_MACHINE_GUN:
+https://www.steamcardexchange.net/index.php?gamepage-appid-366250#series-1-emoticons
+https://shared.fastly.steamstatic.com/community_assets/images/items/366250/1fbaa3cdb07da3eec93d4498b9781282b6ec2117.png
+
+The Legend of Zelda: Ocarina of Time — Zelda Wiki
+https://zeldawiki.wiki/wiki/File:OoT_Ocarina_of_Time_Icon.png
+https://cdn.wikimg.net/en/zeldawiki/images/4/4e/OoT_Ocarina_of_Time_Icon.png
+
+Hollow Knight: Silksong — Hollow Knight: Silksong · Steam (48 px)
+https://steamdb.info/app/1030300/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1030300/28f5a41307a55aa9151db0b4104ac327039d2683.ico
+
+Resident Evil — Steam emoticon :re2umbrella:
+https://www.steamcardexchange.net/index.php?gamepage-appid-883710#series-1-emoticons
+https://shared.fastly.steamstatic.com/community_assets/images/items/883710/be128b1e8c6a4ac336baae7fe567e04240e6b4f6.png
+
+Sekiro: Shadows Die Twice — Sekiro™: Shadows Die Twice · Steam (48 px)
+https://steamdb.info/app/814380/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/814380/06f5400c9d524f8f6434b7b81ff1e780a691b297.ico
+
+The Witcher 3: Wild Hunt — CD Projekt Red
+https://www.thewitcher.com/us/en/witcher3
+https://www.thewitcher.com/icon.png?icon.44yg9xxly3kf6.png
+
+To the Moon — To the Moon · Steam (48 px)
+https://steamdb.info/app/206440/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/206440/70a67628fd3844d02f97521a4dd0ab9d76b7c7b8.ico
+
+Animal Crossing — Nookipedia
+https://nookipedia.com/wiki/File:Nook_Inc._Emblem.png
+https://dodo.ac/np/images/7/7d/Nook_Inc._Emblem.png
+
+Elden Ring — ELDEN RING · Steam (48 px)
+https://steamdb.info/app/1245620/info/
+https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1245620/2e048bfc2073ca30804ed5b8c454a9ca0e2f98de.ico
+
 RidgeDash
 
 The window drawing shows the 742 m night run from the RidgeDash README.

@@ -97,8 +97,12 @@ test('each sheet reuses the spread copy and loads only its own photos and source
   await ready(page)
   const paper = page.getByRole('dialog')
   const photos = page.locator('.leaf img')
-  const loaded = () => page.evaluate(() => performance.getEntriesByType('resource')
-    .filter(e => /\.(jpg|png)$/.test(e.name) && !/avatar|paper-fade|ink-grain/.test(e.name)).length)
+  const loaded = () => page.evaluate(() => {
+    const album = new Set(Array.from(document.querySelectorAll<HTMLTemplateElement>('template[id^="sheet-"]'))
+      .flatMap(t => Array.from(t.content.querySelectorAll('img[data-view="photo"]'),
+        img => new URL(img.getAttribute('src')!,document.baseURI).href)))
+    return performance.getEntriesByType('resource').filter(e => album.has(e.name)).length
+  })
   expect(await loaded()).toBe(0)
   let count = 0
   for (const {name, url, copy, video, hardware, photos: album, drawing: art, front} of projects) {

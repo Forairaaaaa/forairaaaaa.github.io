@@ -34,30 +34,34 @@ function Masthead() {
 }
 
 function SpecialThanks() {
-  const links = games.map(({title, url, level}) =>
+  const links = games.map(({title, url, level, icon, shape, iconY}) =>
     <a href={url} target="_blank" rel="noopener noreferrer" data-level={level}>
-      <span>{title}</span>
+      <span>
+        {icon && <img src={'/src/credits/' + icon} data-shape={shape} style={{top:iconY}}
+          alt="" width="32" height="32" loading="lazy" decoding="async" draggable={false}/>}
+        {title}
+      </span>
     </a>
   )
   const center = games.findIndex(game => game.title === 'Stardew Valley')
-  // As the page narrows, groups of three rejoin the text above and below.
-  const trio = (offset: number) => links.slice(center + offset, center + offset + 3)
+  // As the page narrows, the outer titles rejoin the text above and below.
+  const group = (offset: number, count = 3) => links.slice(center + offset, center + offset + count)
 
   return (
     <footer class="thanks" id="special-thanks" aria-labelledby="thanks-title">
       <h2 id="thanks-title"><span>Special Thanks</span></h2>
       <div class="credits">
-        {links.slice(0, center - 7)}
+        {links.slice(0, center - 9)}
         <div class="credits-row credits-wide">
-          <div>{trio(-7)}</div>
+          <div>{group(-9, 5)}</div>
           <div class="credits-row credits-mid">
-            <div>{trio(-4)}</div>
-            <div class="credits-row focus-row">{trio(-1)}</div>
-            <div>{trio(2)}</div>
+            <div>{group(-4)}</div>
+            <div class="credits-row focus-row">{group(-1)}</div>
+            <div>{group(2)}</div>
           </div>
-          <div>{trio(5)}</div>
+          <div>{group(5, 5)}</div>
         </div>
-        {links.slice(center + 8)}
+        {links.slice(center + 10)}
       </div>
     </footer>
   )
