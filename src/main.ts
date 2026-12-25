@@ -7,8 +7,8 @@ import { projectMenu } from './navigation'
 import { projectSheet } from './sheet'
 
 const page = document.querySelector('main')!
-projectMenu()
-projectSheet(page)
+const openSheet = projectSheet(page)
+projectMenu(openSheet)
 
 // Touch browsers can redirect a tap on a caption or arrow to the nearby link.
 page.querySelector<HTMLElement>('.profile')!.addEventListener('touchend', event => {
@@ -36,8 +36,8 @@ async function start() {
     document.documentElement.classList.remove('typesetting')
   }
   requestAnimationFrame(loadDrawings)
-  idle(page)
-  printInk(page)
+  idle(document.body)
+  printInk(document.body)
   thanksFlow(document.querySelector<HTMLElement>('.thanks')!)
 }
 

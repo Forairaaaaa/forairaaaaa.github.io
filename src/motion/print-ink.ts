@@ -149,18 +149,19 @@ function brushType() {
   }
 }
 
-const helloText = '.project-stream, .bio'
+const bodyText = '.project-stream, .bio, .thanks'
+const artwork = '.portrait, .drawing, .project-card'
 
 // A sweep can leave a raised title or icon and reach another surface in one
 // frame. Let each surface settle on its own springs, sharing the paper texture.
 function inkLayer(host: HTMLElement, first: HTMLElement, texture: ReturnType<typeof paperTexture>, done: () => void) {
-  const letters = first.matches(helloText + ', .portrait, .drawing') ? [] : positionLetters(first)
+  const letters = first.matches(bodyText + ', ' + artwork) ? [] : positionLetters(first)
   const layer = document.createElement('i')
   layer.className = 'ink-dust'
   layer.ariaHidden = 'true'
   host.append(layer)
   let bounds = layer.getBoundingClientRect()
-  const width = host.closest('.spread, .profile')!.clientWidth
+  const width = (host.closest('.spread, .profile, .project-index') ?? host).clientWidth
   const reach = Math.min(width * .1, bounds.height)
   const radius = Math.round(Math.max(42, Math.min(148,reach)))
   const colour = getComputedStyle(host).getPropertyValue('--paper').trim() || 'white'
@@ -199,7 +200,7 @@ function inkLayer(host: HTMLElement, first: HTMLElement, texture: ReturnType<typ
   }
 
   function tick(_time: number, delta: number) {
-    if (reduced.matches || layer.closest('[hidden],[inert]')) return clear()
+    if (reduced.matches || layer.closest('[hidden],[inert],details:not([open])')) return clear()
     const dt = Math.min(delta,40) / 1000
     age += dt
     const cx = x.advance(dt,px,13), cy = y.advance(dt,py,11)
@@ -223,7 +224,7 @@ function inkLayer(host: HTMLElement, first: HTMLElement, texture: ReturnType<typ
     px = event.clientX
     py = event.clientY
     if (next === band) return
-    const helloCopy = next.matches(helloText)
+    const copy = next.matches(bodyText)
     if (!age) {
       x.value = px
       y.value = py
@@ -233,15 +234,15 @@ function inkLayer(host: HTMLElement, first: HTMLElement, texture: ReturnType<typ
     releaseType()
     band = next
     const social = next.matches('.profile-label span')
-    layer.style.opacity = helloCopy || social ? '.28' : ''
-    // Measure both passages against the sheet. The bio's own box is only 1em wide.
-    const box = helloCopy ? bounds : next.getBoundingClientRect()
-    card = next.matches('.portrait, .drawing')
+    layer.style.opacity = copy || social ? '.28' : ''
+    // Measure flowing copy against the paper. The bio's own box is only 1em wide.
+    const box = copy ? bounds : next.getBoundingClientRect()
+    card = next.matches(artwork)
     if (card) depth = .28
-    else if (helloCopy || social) depth = .61
+    else if (copy || social) depth = .61
     else if (next.matches('.signature')) depth = .54
     else depth = Math.max(.62, Math.min(.96, .45 + .38 * box.height / radius))
-    if (!card && !helloCopy) {
+    if (!card && !copy) {
       type.enter(next,box)
       lines = [{node:next,box}]
     }
@@ -252,7 +253,7 @@ function inkLayer(host: HTMLElement, first: HTMLElement, texture: ReturnType<typ
   return {host, move, clear, leave}
 }
 
-export function printInk(main: HTMLElement) {
+export function printInk(root: HTMLElement) {
   const layers = new Map<HTMLElement,ReturnType<typeof inkLayer>>()
   let texture: ReturnType<typeof paperTexture> | undefined
   let active: ReturnType<typeof inkLayer> | undefined
@@ -280,7 +281,7 @@ export function printInk(main: HTMLElement) {
     py = event.clientY
     let host = event.currentTarget as HTMLElement
     if (next.matches('.drawing')) host = next
-    else if (next.matches(helloText)) host = next.closest<HTMLElement>('.spread')!
+    else if (next.matches(bodyText)) host = next.closest<HTMLElement>('.spread') ?? next
     if (active?.host !== host) {
       leave()
       active = layers.get(host)
@@ -294,7 +295,8 @@ export function printInk(main: HTMLElement) {
     }
     active.move(next,event)
   }
-  for (const area of main.querySelectorAll<HTMLElement>('.display > span, .signature, .profile-label span, .portrait, .project-stream, .bio')) {
+  const areas = '.display > span, .signature, .profile-label span, .portrait, .project-card, ' + bodyText
+  for (const area of root.querySelectorAll<HTMLElement>(areas)) {
     const hit = area.closest<HTMLElement>('.social,.byline') ?? area
     hit.addEventListener('pointermove', event => move(event,area))
     hit.addEventListener('pointerleave',leave)
@@ -304,7 +306,7 @@ export function printInk(main: HTMLElement) {
       scrolledTitle = active.host
       leave()
     }
-  })
+  }, {capture:true})
   window.addEventListener('blur',clear)
   window.addEventListener('resize',clear)
   reduced.addEventListener('change',clear)

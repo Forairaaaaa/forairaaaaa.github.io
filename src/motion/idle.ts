@@ -102,7 +102,7 @@ function floatPose(frame: HTMLElement, strength: number, trigger?: HTMLElement) 
 
 function floatMark(frame: HTMLElement, image: HTMLElement, trigger?: HTMLElement) {
   // Only keep artwork on its own layer while it is in or near the viewport.
-  if (frame.matches('.portrait, .drawing')) image.style.willChange = 'transform'
+  if (frame.matches('.portrait, .drawing, .project-card')) image.style.willChange = 'transform'
   const pose = floatPose(frame,1,trigger)
   return {
     tick(dt: number) {
@@ -137,7 +137,7 @@ function floatIllustrations(root: HTMLElement) {
       }
     }
   },{rootMargin:'60px'})
-  for (const frame of root.querySelectorAll('.profile > *, .drawing')) {
+  for (const frame of root.querySelectorAll('.profile > *, .drawing, .project-card')) {
     observer.observe(frame)
   }
   return {

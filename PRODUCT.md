@@ -16,12 +16,12 @@ Hello is an illustrated catalogue of Forairaaaaa’s work. Readers can go from a
 
 ## Operating Context
 
-The homepage scrolls vertically on desktop and mobile. The centred Projects menu lists the projects in reading order. Its entries leave the page in place.
+The homepage scrolls vertically on desktop and mobile. The centred Projects menu pairs drawings with their names in reading order. Choosing a card opens its sheet without scrolling the page.
 
 ## Capabilities and Constraints
 
 - Brushing a project paragraph moves its drawing with the type. Clicking the paragraph cues the drawing. Clicking the author’s name cues the portrait.
-- Only a project drawing opens its sheet. The drawing’s position on the spread determines which side the sheet lifts from and returns to.
+- A drawing on the spread or a card in Projects opens the same sheet. The position of the chosen drawing or card determines which side the sheet lifts from and returns to.
 - The sheet pairs photos with the paragraph and typography from the spread. Available project links use icons and English labels.
 - Hardware galleries end with axonometric and front views. Software galleries end with the flat window drawing. Enlarging an image and returning to the sheet preserves the current image.
 - A click anywhere outside the sheet dismisses it. Selecting another project takes a separate click.

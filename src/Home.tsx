@@ -13,6 +13,13 @@ const projects = catalogue.map(({name, copy, drawing}) => {
 })
 
 function Masthead() {
+  // End the first desktop row with Chappie-II without reordering the spread.
+  const cards = projects.slice()
+  const pico = cards.findIndex(({name}) => name === 'E-pico')
+  const chappie = cards.findIndex(({name}) => name === 'Chappie-II')
+  if (pico >= 0 && chappie > pico) {
+    [cards[pico], cards[chappie]] = [cards[chappie], cards[pico]]
+  }
   return (
     <header>
       <a class="brand" href="#hello">Forairaaaaa</a>
@@ -23,11 +30,16 @@ function Masthead() {
             <path d="m1.5 1.5 4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </summary>
-        <ol class="project-index" aria-label="Projects" tabIndex={0}>
-          {projects.map(({name}, index) =>
-            <li><small aria-hidden="true">{String(index + 1).padStart(2,'0')}</small>{name}</li>
+        <ul class="project-index" aria-label="Projects">
+          {cards.map(({name, src, width, height}) =>
+            <li>
+              <button class="project-card" type="button" value={name} aria-haspopup="dialog" aria-controls="project-sheet" disabled>
+                <img src={src} width={width} height={height} alt="" loading="lazy" draggable={false}/>
+                <span>{name}</span>
+              </button>
+            </li>
           )}
-        </ol>
+        </ul>
       </details>
     </header>
   )

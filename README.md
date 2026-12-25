@@ -1,6 +1,6 @@
 # Forairaaaaa
 
-Hello is a single scrollable page of projects and drawings. Brush a paragraph to move its drawing, or click the text to point it out. Click the drawing to lift the project sheet from its side of the spread. Click outside or press Escape to return to the same place. The centred Projects dropdown is a list for now.
+Hello is a single scrollable page of projects and drawings. Brush a paragraph to move its drawing, or click the text to point it out. Click the drawing or choose a card in the Projects dropdown to lift its project sheet. Click outside or press Escape to return to the same place.
 
 Hover near either edge of a picture to turn the page, swipe across it or use the arrow keys. Click the centre to enlarge it. Click again or press Escape to return to the same image on the sheet.
 
@@ -23,7 +23,7 @@ Open [localhost on port 4322](http://127.0.0.1:4322/).
 - [Home](src/Home.tsx) renders the static HTML, masthead, portrait and social links.
 - [Special Thanks](src/games.json) lists the credits in reading order. Each bold entry pairs a `level` with an `icon` from [credits](src/credits/). The icon and title share one link. Optional `shape` values round square covers and avatars or adjust artwork with extra space around it.
 - [Layout](src/motion/hello-stream.ts) wraps lines around the artwork. [Styles](src/styles/hello.css) place the title and profile.
-- [Project sheets](src/sheet.ts) open from the spread. The [gallery](src/gallery.ts) handles image changes and enlargement. [Paper motion](src/motion/paper.ts) and [sheet styles](src/styles/sheet.css) control how each sheet lifts and slides away.
+- [Project sheets](src/sheet.ts) open from the spread and the [Projects menu](src/navigation.ts). The [gallery](src/gallery.ts) handles image changes and enlargement. [Paper motion](src/motion/paper.ts) and [sheet styles](src/styles/sheet.css) control how each sheet lifts and slides away.
 - [Artwork credits](public/NOTICES.txt) accompany the illustrations.
 
 ## Checks

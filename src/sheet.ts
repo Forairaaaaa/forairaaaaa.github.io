@@ -56,4 +56,5 @@ export function projectSheet(page: HTMLElement) {
     if (event.key === 'ArrowLeft') photos?.turn(-1)
     if (event.key === 'ArrowRight') photos?.turn(1)
   }
+  return open
 }
