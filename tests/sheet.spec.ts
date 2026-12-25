@@ -68,7 +68,11 @@ test('clicking a project name or its prose advances just the drawing in its fram
 test('each cue draws one fan on the corresponding frame, then clears the marks', async ({page}) => {
   await page.setViewportSize({width:1440,height:900})
   await ready(page)
-  for (const [source, frame] of [['.byline', '.portrait'], ['[data-project="Rachel"] p','[data-project="Rachel"] .drawing']]) {
+  for (const [source, frame] of [
+    ['.byline', '.portrait'],
+    ['.portrait-button', '.portrait'],
+    ['[data-project="Rachel"] p','[data-project="Rachel"] .drawing'],
+  ]) {
     const trigger = page.locator(source)
     const marks = page.locator(frame+' .hint-rays')
     const cues = await trigger.evaluate((node, parent) => {

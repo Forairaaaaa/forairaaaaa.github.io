@@ -109,13 +109,14 @@ function brushType() {
     const reach = box.height * .74
     const lift = Math.min(6,Math.max(2,box.height * .03))
     const icon = line.closest('.profile-label')?.querySelector('svg')
+    const direction = icon?.closest('.profile-bilibili') ? -1 : 1
     const nodes: (HTMLElement | SVGSVGElement)[] = [...line.querySelectorAll<HTMLElement>('i:not(.ink-dust)')]
     if (icon) nodes.unshift(icon)
     const pieces = nodes.map(node => {
       const rect = node.getBoundingClientRect()
       return {node, icon:node === icon, cx:rect.left + rect.width/2, cy:rect.top + rect.height/2, x:new Spring(0), y:new Spring(0)}
     })
-    return {pieces, reach, lift, height:box.height}
+    return {pieces, reach, lift, direction, height:box.height}
   }
   const lines = new Map<HTMLElement, ReturnType<typeof measure>>()
   return {
@@ -123,7 +124,7 @@ function brushType() {
       if (!lines.has(line)) lines.set(line,measure(line,box))
     },
     tick(dt: number, active: HTMLElement | null, px: number, py: number, dx: number, dy: number) {
-      for (const [line,{pieces,reach,lift,height}] of lines) {
+      for (const [line,{pieces,reach,lift,direction,height}] of lines) {
         let moving = false
         for (const {node,icon,cx,cy,x,y} of pieces) {
           // Neighbouring words can overlap. Let the nearer row take more of the pull.
@@ -134,7 +135,7 @@ function brushType() {
           const tx = x.advance(dt,force * (.35*d + .45*v + .65*dx),13)
           const ty = y.advance(dt,icon ? -rise : force * (d * (1.25*d - .65*dx) - 1 + .48*dy),15)
           if (tx || ty) moving = true
-          const turn = icon ? ` rotate(${ty * 2 + tx * 3}deg)` : ''
+          const turn = icon ? ` rotate(${direction * (ty * 2 + tx * 3)}deg)` : ''
           node.style.transform = tx || ty ? `translate(${tx}px,${ty}px)` + turn : ''
         }
         if (!moving && line !== active) lines.delete(line)
@@ -149,7 +150,7 @@ function brushType() {
   }
 }
 
-const bodyText = '.project-stream, .bio, .thanks'
+const bodyText = '.project-stream, .thanks'
 const artwork = '.portrait, .drawing, .project-card'
 
 // A sweep can leave a raised title or icon and reach another surface in one
@@ -235,7 +236,7 @@ function inkLayer(host: HTMLElement, first: HTMLElement, texture: ReturnType<typ
     band = next
     const social = next.matches('.profile-label span')
     layer.style.opacity = copy || social ? '.28' : ''
-    // Measure flowing copy against the paper. The bio's own box is only 1em wide.
+    // Measure flowing copy against the paper, since its lines are positioned individually.
     const box = copy ? bounds : next.getBoundingClientRect()
     card = next.matches(artwork)
     if (card) depth = .28

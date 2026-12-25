@@ -15,14 +15,14 @@ const drawings: Record<string, {column:number, x:number, width:number, top?:numb
   Monica: {column:1, x:45, width:12, top:12.2},
   Rachel: {column:2, x:64.7, width:14.2, top:26},
   Phoebe: {column:3, x:86.3, width:8.7, top:22.7},
-  Rebecca: {column:0, x:3.6, width:13.1, top:36.8},
+  Rebecca: {column:0, x:2.65, width:14.85, top:35.35},
   Regina: {column:1, x:29.4, width:14.1, top:36.85},
   'E-pico': {column:2, x:48.7, width:8.85, top:29.2},
   'Chappie-II': {column:3, x:85.8, width:8.3, top:37.5},
-  'A-Pocket': {column:0, x:14.2, width:12.5},
+  'A-Pocket': {column:0, x:14.4, width:13.2},
   'Peak-T2': {column:1, x:30.25, width:8.6},
   'E-LCD2': {column:3, x:86.9, width:8.7},
-  Lucy: {column:0, x:4.5, width:9.75},
+  Lucy: {column:0, x:3.15, width:11.3},
   Ruby: {column:2, x:47.45, width:30.1},
   RidgeDash: {column:0, x:29.4, width:16.6},
 }
@@ -38,8 +38,8 @@ interface Obstacle {
 export async function helloStream(page: HTMLElement) {
   await document.fonts.ready
   const sheet = page.querySelector<HTMLElement>('.spread')!
-  const bio = sheet.querySelector<HTMLElement>('.bio')!
-  const font = '100px ' + getComputedStyle(bio).fontFamily
+  const stream = sheet.querySelector<HTMLElement>('.project-stream')!
+  const font = '100px ' + getComputedStyle(stream).fontFamily
   function prepare(node: HTMLElement) {
     const runs = Array.from(node.childNodes, part => ({
       text:part.textContent!, font:part instanceof HTMLElement ? 'italic 700 ' + font : font,
@@ -47,8 +47,7 @@ export async function helloStream(page: HTMLElement) {
     }))
     return {node, runs, text:prepareRichInline(runs), source:node.textContent!}
   }
-  const intro = prepare(bio)
-  const projects = Array.from(sheet.querySelectorAll<HTMLElement>('[data-project]'), item => ({
+  const projects = Array.from(stream.querySelectorAll<HTMLElement>('[data-project]'), item => ({
     name:item.dataset.project!, image:item.querySelector('img')!, copy:prepare(item.querySelector('p')!),
     sway:new Spring(0), lift:new Spring(0),
   }))
@@ -57,7 +56,7 @@ export async function helloStream(page: HTMLElement) {
   let em = 1, origin = 0
 
   function typeset() {
-    const css = getComputedStyle(bio)
+    const css = getComputedStyle(stream)
     const unit = sheet.clientWidth / 100
     em = parseFloat(css.fontSize)
     origin = sheet.offsetTop
@@ -190,21 +189,20 @@ export async function helloStream(page: HTMLElement) {
         }
         starts[column] = passage(copy,column,starts[column])
         if (name === 'Ruby') plate(image,x,starts[column]+size*.38,width)
-        if (name === 'Chappie-Core') starts[column] = passage(intro,column,Math.max(24,starts[column]))
       }
     } else {
       const single = columns === 1
-      const first = passage(intro,columns-1,size > 5 ? profileEnd+size : single ? 27 : 24)
-      const starts = single ? [first] : [profileEnd+size,first]
+      const starts = [profileEnd+size,24]
       const bottoms = [0,0]
       for (const [i,{name,image,copy}] of projects.entries()) {
         const column = single ? 0 : (i+1)%2
         const besideRuby = name === 'RidgeDash' && !single
         const top = besideRuby ? Math.max(starts[column],bottoms[column]+size*.65) : starts[column]
-        if (single && !i && size < 5) {
-          const w = Math.min(40,trim-48)
-          bottoms[column] = plate(image,trim-w,top+.36*size,w)
-          starts[column] = passage(copy,column,profileEnd+size)
+        // Tuck Chappie-Core under Hello and let its first lines run beside the links.
+        if (single && !i && size <= 5) {
+          const w = Math.min(44,trim-48)
+          bottoms[column] = plate(image,trim-w,27+.36*size,w)
+          starts[column] = passage(copy,column,bottoms[column]+size*.65)
           continue
         }
         // A tall facing column leaves space for the software windows to
@@ -301,7 +299,7 @@ export async function helloStream(page: HTMLElement) {
   let metrics = ''
   function layout() {
     if (!sheet.offsetWidth) return stop()
-    const css = getComputedStyle(bio)
+    const css = getComputedStyle(stream)
     const next = [sheet.clientWidth,sheet.offsetTop,css.fontSize,css.fontFamily].join('/')
     if (next === metrics) return
     metrics = next
@@ -319,7 +317,7 @@ export async function helloStream(page: HTMLElement) {
   })
   layout()
   resize.observe(page)
-  resize.observe(bio)
+  resize.observe(sheet.querySelector('.profile')!)
   document.fonts.addEventListener('loadingdone',layout)
   reduced.addEventListener('change',stop)
   document.addEventListener('visibilitychange',stop)

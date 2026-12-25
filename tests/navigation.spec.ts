@@ -20,10 +20,13 @@ test('the name, project label and chevron retain the centred masthead geometry',
     expect(Math.abs(label.width - 83)).toBeLessThan(1)
     expect(Math.abs(arrow.y - 21)).toBeLessThan(1)
     await header.locator('summary').click()
+    await index.evaluate(el => Promise.all(el.getAnimations().map(a=>a.finished)))
     await expect(index).toBeInViewport({ratio:1})
     const box = (await index.boundingBox())!
     const centre = width >= 1232 ? label.x + label.width / 2 : width / 2
     expect(Math.abs(box.x + box.width / 2 - centre)).toBeLessThan(1)
+    const grip = await index.evaluate(el => parseFloat(getComputedStyle(el).transformOrigin))
+    expect(Math.abs(box.x + grip - label.x - label.width / 2)).toBeLessThan(1)
     expect(box.width).toBeGreaterThan(Math.min(width-40,1000))
     expect(await index.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     const cards = await index.locator('li').evaluateAll(items => items.map(item => {
@@ -38,6 +41,111 @@ test('the name, project label and chevron retain the centred masthead geometry',
     await page.mouse.click(12, 12)
     await expect(index).toBeHidden()
   }
+})
+
+test('Projects turns and curls as one sheet, then shrinks back faster', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900})
+  await page.goto('./')
+  await page.waitForSelector('.stream-line')
+  const menu = page.locator('header details')
+  const timing = await menu.evaluate(async el => {
+    const summary = el.querySelector('summary')!
+    const index = el.querySelector<HTMLElement>('.project-index')!
+    const frame = () => new Promise(requestAnimationFrame)
+    async function sample(fraction: number) {
+      summary.click()
+      await Promise.resolve()
+      const motion = index.getAnimations()
+      const duration = Math.max(...motion.map(a=>Number(a.effect!.getTiming().duration)))
+      for (const a of motion) {
+        a.pause()
+        a.currentTime = duration * fraction
+      }
+      await frame()
+      await frame()
+      const {width,bottom} = index.getBoundingClientRect()
+      const {transform,filter} = getComputedStyle(index)
+      const roll = new DOMMatrixReadOnly(transform).m12
+      const separate = index.getAnimations({subtree:true}).length - motion.length
+      for (const a of motion) a.finish()
+      await Promise.all(motion.map(a=>a.finished))
+      return {duration,width,bottom,roll,filter,separate}
+    }
+    const open = await sample(.2)
+    const full = index.getBoundingClientRect()
+    const close = await sample(.55)
+    return {open,close,width:full.width,bottom:full.bottom}
+  })
+  for (const state of [timing.open,timing.close]) {
+    expect(state.separate).toBe(0)
+    expect(state.width).toBeGreaterThan(0)
+    expect(state.width).toBeLessThan(timing.width)
+    expect(state.bottom).toBeLessThan(timing.bottom)
+    expect(state.filter).toContain('index-bend')
+  }
+  expect(timing.open.roll).toBeCloseTo(0)
+  expect(timing.close.roll).toBeCloseTo(0)
+  expect(timing.close.duration).toBeLessThan(timing.open.duration)
+  await expect(menu.locator('.project-index')).toBeHidden()
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await menu.locator('summary').press('Enter')
+  await expect(menu.locator('.project-index')).toBeVisible()
+  await expect(menu.locator('.project-index')).toHaveCSS('filter','none')
+  expect(await menu.evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
+})
+
+test('reversing Projects keeps the current position and bend on a narrow screen', async ({page}) => {
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('./')
+  await page.waitForSelector('.stream-line')
+  const changes = await page.locator('header details').evaluate(async menu => {
+    const index = menu.querySelector('.project-index')!
+    const bend = menu.querySelector('feDisplacementMap')!
+    const pose = () => {
+      const {left,top,width,height} = index.getBoundingClientRect()
+      return [left,top,width,height,Number(bend.getAttribute('scale'))]
+    }
+    async function toggle() {
+      menu.querySelector('summary')!.click()
+      await Promise.resolve()
+      const motion = index.getAnimations()
+      for (const a of motion) {
+        a.pause()
+        a.currentTime = 0
+      }
+      return motion
+    }
+    const shifts = []
+    let motion = await toggle()
+    for (const fraction of [.25,.5]) {
+      for (const a of motion) a.currentTime = Number(a.effect!.getTiming().duration) * fraction
+      await new Promise(requestAnimationFrame)
+      await new Promise(requestAnimationFrame)
+      const before = pose()
+      motion = await toggle()
+      await new Promise(requestAnimationFrame)
+      shifts.push(pose().map((value,i)=>Math.abs(value-before[i])))
+    }
+    for (const a of motion) a.finish()
+    return shifts
+  })
+  for (const shift of changes) expect(Math.max(...shift)).toBeLessThan(1)
+  await expect(page.locator('.project-index')).toHaveCSS('filter','none')
+})
+
+test('Escape takes the retracting cards out of the tab order immediately', async ({page}) => {
+  await page.goto('./')
+  await page.waitForSelector('.stream-line')
+  const summary = page.locator('summary')
+  await summary.press('Enter')
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.project-card').first()).toBeFocused()
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Tab')
+  await expect(page.locator('main :focus')).toHaveCount(1)
+  await summary.press('Enter')
+  await page.keyboard.press('Tab')
+  await expect(page.locator('.project-card').first()).toBeFocused()
 })
 
 test('each menu card lifts its own sheet from its column and preserves the reading position', async ({page}) => {
@@ -86,6 +194,7 @@ test('cards keep their hit area still while the drawing tilts and the print wear
   await page.goto('./')
   await page.waitForSelector('.stream-line')
   await page.locator('summary').click()
+  await page.locator('.project-index').evaluate(el => Promise.all(el.getAnimations().map(a=>a.finished)))
   const card = page.locator('.project-card[value="Monica"]')
   const img = card.locator('img')
   const box = await card.boundingBox()

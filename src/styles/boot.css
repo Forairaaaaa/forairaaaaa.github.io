@@ -1,13 +1,18 @@
-/* The title, portrait, signature and two social links share one entrance.
-   Their parents keep the existing drift and tilt. */
+/* The frames open with Hello, the portrait, signature and social links. */
 [data-boot] {
   --enter-time: 1080ms;
   --stagger: 60ms;
   --enter-ease: cubic-bezier(.34, .46, .28, 1);
 }
 [data-boot] :is(.display span, .portrait-mark img, .portrait-mark .cross-frame,
-                .signature, .profile-label) {
+                .signature, .profile-label, .illustration) {
   animation: lead-enter var(--enter-time) var(--enter-ease) backwards;
+}
+/* Clear the top rule before the frame fades. Keep the drift on the
+   artwork and leave the button in place. */
+[data-boot] .illustration {
+  --ink-top: -30%;
+  animation-composition: add;
 }
 /* Crop at the baselines. The social icons extend a little below the type. */
 [data-boot] :is(.display span, .signature) { --ink-bottom: 84%; --ink-top: 7% }
@@ -36,9 +41,8 @@
   initial-value: 0px;
 }
 
-/* Each paragraph and its frame share a cut. Alternate the starts across
-   the spread so the text fills in around the portrait and title. */
-[data-boot] :is([data-project], .bio) {
+/* Stagger only the paragraphs. The drawings sit outside these cuts. */
+[data-boot] [data-project] > p {
   --start: calc(180ms + var(--beat, 0) * var(--stagger));
   position: absolute;
   inset: 0;
@@ -48,18 +52,17 @@
   clip-path: inset(var(--cut-top) -1em 0);
   animation: stream-enter var(--enter-time) var(--enter-ease) var(--start) backwards;
 }
-[data-boot] .bio { --start: 150ms }
 [data-boot] [data-project]:nth-child(4n + 2) { --beat: 2 }
 [data-boot] [data-project]:nth-child(4n + 3) { --beat: 1 }
 [data-boot] [data-project]:nth-child(4n) { --beat: 3 }
-[data-boot] :is(.drawing, .stream-line) { pointer-events: auto }
+[data-boot] .stream-line { pointer-events: auto }
 @keyframes stream-enter {
   from { --cut-top: calc(100dvh - var(--spread-top)) }
   to { --cut-top: 0px }
 }
 
-/* Keep the cross in the opening cut. The underlying ready state supplies
-   the last keyframe, so a slow drawing keeps its frame until it decodes. */
+/* The underlying ready state supplies the last keyframe, so a slow
+   drawing keeps its frame until it decodes. */
 [data-boot] .illustration {
   & .cross-frame { animation: frame-exit .16s ease-out var(--ink-time) backwards }
   & img { animation: ink-enter .4s cubic-bezier(.25, .5, .22, 1) var(--ink-time) backwards }

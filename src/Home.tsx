@@ -12,6 +12,17 @@ const projects = catalogue.map(({name, copy, drawing}) => {
   return {name, copy, src: '/' + file, width, height}
 })
 
+function PaperBend({id}: {id: string}) {
+  return (
+    <svg class="leaf-filter" width="0" height="0" aria-hidden="true">
+      <filter id={id} x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feImage preserveAspectRatio="none" result="bend"/>
+        <feDisplacementMap in="SourceGraphic" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+  )
+}
+
 function Masthead() {
   // End the first desktop row with Chappie-II without reordering the spread.
   const cards = projects.slice()
@@ -30,16 +41,19 @@ function Masthead() {
             <path d="m1.5 1.5 4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </summary>
-        <ul class="project-index" aria-label="Projects">
-          {cards.map(({name, src, width, height}) =>
-            <li>
-              <button class="project-card" type="button" value={name} aria-haspopup="dialog" aria-controls="project-sheet" disabled>
-                <img src={src} width={width} height={height} alt="" loading="lazy" draggable={false}/>
-                <span>{name}</span>
-              </button>
-            </li>
-          )}
-        </ul>
+        <div class="project-panel">
+          <PaperBend id="index-bend"/>
+          <ul class="project-index" aria-label="Projects">
+            {cards.map(({name, src, width, height}) =>
+              <li>
+                <button class="project-card" type="button" value={name} aria-haspopup="dialog" aria-controls="project-sheet" disabled>
+                  <img src={src} width={width} height={height} alt="" loading="lazy" draggable={false}/>
+                  <span>{name}</span>
+                </button>
+              </li>
+            )}
+          </ul>
+        </div>
       </details>
     </header>
   )
@@ -137,12 +151,7 @@ function ProjectSheet() {
   return (
     <>
       <dialog id="project-sheet" aria-labelledby="sheet-title">
-        <svg class="leaf-filter" width="0" height="0" aria-hidden="true">
-          <filter id="paper-bend" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-            <feImage preserveAspectRatio="none" result="bend"/>
-            <feDisplacementMap in="SourceGraphic" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-        </svg>
+        <PaperBend id="paper-bend"/>
         <article class="leaf" tabIndex={-1} autoFocus>
           <div class="leaf-content"/>
         </article>
@@ -234,6 +243,7 @@ export function Home() {
                     target="_blank" rel="noopener noreferrer">Bocchi</a>.
                 </Note>
               </div>
+              <button class="portrait-button" type="button" aria-label="Move portrait" disabled/>
             </div>
             <button type="button" class="byline" aria-label="Forairaaaaa, move portrait" disabled>
               <span class="profile-mark">
@@ -258,7 +268,6 @@ export function Home() {
               </div>
             </div>
           </div>
-          <p class="bio">I’m a <em>gamer.</em> I&nbsp;play a lot of games. All kinds of games. Sometimes I&nbsp;even finish one.</p>
           <ol class="project-stream" aria-label="Projects">
             {projects.map(project => <Project {...project}/>)}
           </ol>

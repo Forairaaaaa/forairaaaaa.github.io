@@ -86,13 +86,15 @@ test('the portrait credit opens the official character profile',async ({page,con
   }
 })
 
-test('the name advances the portrait within its normal drift without shifting the layout',async ({page})=>{
+test('the name and portrait advance the same drift without shifting the layout or animating Hello',async ({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('./')
   await page.locator('.spread[data-flow]:not([data-boot])').waitFor()
   const name = page.getByRole('button',{name:/Forairaaaaa/})
+  const portrait = page.locator('.portrait-button')
   const art = page.locator('.portrait-mark')
   await expect(name).toBeEnabled()
+  await expect(portrait).toHaveAccessibleName('Move portrait')
   await expect(page.locator('.stream-line').first()).toBeVisible()
   const frame = await page.locator('.portrait').boundingBox()
   const start = await name.boundingBox()
@@ -100,24 +102,28 @@ test('the name advances the portrait within its normal drift without shifting th
     const [x,y] = el.style.translate.split(' ').map(value=>parseFloat(value))
     return [x||0,y||0]
   })
-  const distances:number[] = []
-  for (const activate of [()=>name.click(),()=>name.press('Enter'),()=>name.press('Space')]) {
-    const [x,y] = await read()
-    await activate()
-    await page.waitForTimeout(180)
-    const [left,top] = await read()
-    distances.push(Math.hypot(x-left,y-top))
-    expect(Math.abs(left)).toBeLessThan(1.3)
-    expect(Math.abs(top)).toBeLessThan(2.2)
-    await expect(art).toHaveCSS('transform','none')
-    await expect(art).toHaveCSS('scale','none')
+  for (const trigger of [name,portrait]) {
+    const distances:number[] = []
+    for (const activate of [()=>trigger.click(),()=>trigger.press('Enter'),()=>trigger.press('Space')]) {
+      const [x,y] = await read()
+      await activate()
+      expect(await page.locator('.display [data-letter], .display .hint-rays').count()).toBe(0)
+      await page.waitForTimeout(180)
+      const [left,top] = await read()
+      distances.push(Math.hypot(x-left,y-top))
+      expect(Math.abs(left)).toBeLessThan(1.3)
+      expect(Math.abs(top)).toBeLessThan(2.2)
+      await expect(art).toHaveCSS('transform','none')
+      await expect(art).toHaveCSS('scale','none')
+    }
+    expect(Math.max(...distances)).toBeGreaterThan(.7)
   }
-  expect(Math.max(...distances)).toBeGreaterThan(.7)
   expect(await name.boundingBox()).toEqual(start)
   expect(await page.locator('.portrait').boundingBox()).toEqual(frame)
   await expect(page).toHaveURL(/\/$/)
   await page.emulateMedia({reducedMotion:'reduce'})
   await expect(name).toBeDisabled()
+  await expect(portrait).toBeDisabled()
   await expect(art).toHaveCSS('translate','none')
 })
 
@@ -170,13 +176,17 @@ test('profile icons and letters share the brush and return to rest',async ({page
   for (const link of await page.locator('.social').all()) {
     const icon = link.locator('.profile-label svg')
     const lift = () => icon.evaluate(el=>-new DOMMatrix(getComputedStyle(el).transform).m42)
+    const clockwise = await link.evaluate(el=>el.matches('.profile-bilibili'))
+    const turn = () => icon.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).m12)
     const box = await link.boundingBox()
     await link.hover()
     await expect(link.locator('.ink-dust')).toHaveCSS('opacity','0.28')
     await expect.poll(lift).toBeGreaterThan(1.5)
+    expect((await turn()) * (clockwise ? 1 : -1)).toBeGreaterThan(.03)
     const mark = (await icon.boundingBox())!
     await page.mouse.move(mark.x+mark.width/2,mark.y+mark.height/2)
     await expect.poll(lift).toBeGreaterThan(3)
+    expect((await turn()) * (clockwise ? 1 : -1)).toBeGreaterThan(.06)
     expect(await link.boundingBox()).toEqual(box)
     await page.mouse.move(20,80)
     await expect(icon).toHaveCSS('transform','none')
@@ -254,10 +264,10 @@ test('the illustrated stream preserves the printed copy and wraps around every d
   const hello = page.locator('#hello')
   const printed = await page.evaluate(html=>{
     const doc = new DOMParser().parseFromString(html,'text/html')
-    return Array.from(doc.querySelectorAll('.bio, [data-project] p'),el=>el.textContent)
+    return Array.from(doc.querySelectorAll('[data-project] p'),el=>el.textContent)
   },await response!.text())
   const projects = hello.locator('[data-project]')
-  expect(printed.slice(1)).toEqual(catalogue.map(item=>item.copy))
+  expect(printed).toEqual(catalogue.map(item=>item.copy))
   await expect(hello.locator('.stream-line').first()).toBeVisible()
   await expect(hello.locator('.profile small svg[aria-hidden=true]')).toHaveCount(4)
   await expect(hello.locator('.portrait-note')).toHaveText('This is my drawing of Bocchi.')
@@ -266,7 +276,7 @@ test('the illustrated stream preserves the printed copy and wraps around every d
     'Chappie-Core','Monica','Rachel','Phoebe','Rebecca','Regina','E-pico',
     'Chappie-II','A-Pocket','Peak-T2','E-LCD2','Lucy','Ruby','RidgeDash',
   ])
-  expect(printed.slice(1).join(' ')).not.toMatch(/\b(she|he|her|him|his|hers)\b/i)
+  expect(printed.join(' ')).not.toMatch(/\b(she|he|her|him|his|hers)\b/i)
   await expect(hello.locator('[data-project="Monica"] p')).toContainText('ESP32-S3')
   await expect(hello.locator('[data-project="Lucy"] p')).toContainText('MVVM')
   for (const name of ['Rachel','Phoebe','Chappie-II','Peak-T2','E-pico']) {
@@ -288,9 +298,11 @@ test('the illustrated stream preserves the printed copy and wraps around every d
           blocked.some(b=>b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top)
       }).map(el=>el.textContent)
       if (section.clientWidth >= 1024) {
-        const intro = section.querySelector('.bio .stream-line')!.getBoundingClientRect()
+        const lead = section.querySelector('[data-project="Rebecca"] .stream-line')!.getBoundingClientRect()
         const signature = section.querySelector('.signature')!.getBoundingClientRect()
-        if (intro.right > signature.left || intro.top >= signature.bottom) errors.push('intro beside signature')
+        if (lead.right > signature.left || lead.top >= signature.bottom || lead.bottom <= signature.top) {
+          errors.push('Rebecca beside signature')
+        }
       }
       const drawing = (name:string)=>section.querySelector('[data-project="'+name+'"] .drawing')!.getBoundingClientRect()
       const ruby = drawing('Ruby'), ridge = drawing('RidgeDash')
@@ -302,7 +314,7 @@ test('the illustrated stream preserves the printed copy and wraps around every d
       if (section.scrollWidth > section.clientWidth) errors.push('overflow')
       return errors
     }),{message:width+' × '+height}).toEqual([])
-    expect(await hello.locator('.bio, [data-project] p').allTextContents()).toEqual(printed)
+    expect(await hello.locator('[data-project] p').allTextContents()).toEqual(printed)
   }
 })
 
@@ -345,10 +357,10 @@ test('artwork floats and tilts while type rests until brushed',async ({page})=>{
   await page.mouse.move(initial!.x+initial!.width,initial!.y+28,{steps:6})
   await page.mouse.up()
   expect(await page.evaluate(()=>getSelection()?.toString())).toBe('')
-  const intro = hello.locator('.bio .stream-line').first()
-  await intro.hover()
+  const rebecca = hello.locator('[data-project="Rebecca"] .stream-line').first()
+  await rebecca.hover()
   await expect(grain).toHaveCSS('opacity','0.28')
-  await expect(intro).not.toHaveCSS('transform','none')
+  await expect(rebecca).not.toHaveCSS('transform','none')
   for (const frame of await hello.locator('.byline,.social,[data-project="Monica"] .drawing').all()) {
     const mark = frame.locator(':scope > :first-child')
     const box = (await frame.boundingBox())!
@@ -376,7 +388,7 @@ test('Hello remains readable without JavaScript',async ({browser,baseURL})=>{
   const page = await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}})
   await page.goto(baseURL!)
   const hello = page.locator('#hello')
-  await expect(hello.locator('.bio')).toContainText('gamer')
+  await expect(hello.locator('[data-project] p').first()).toHaveText(catalogue[0].copy)
   await expect(hello.locator('[data-project]')).toHaveCount(14)
   await expect(hello.locator('[data-project] p').last()).toContainText('RidgeDash')
   await expect(hello.locator('.drawing .cross-frame').first()).toBeHidden()

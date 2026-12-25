@@ -91,6 +91,8 @@
   aspect-ratio: 1;
 }
 .portrait img { display: block; width: 100%; height: auto; pointer-events: none }
+.portrait-button { position: absolute; inset: 0; width: 100%; height: 100% }
+.portrait-button:disabled { display: none }
 :is(.portrait, .drawing) .ink-dust { inset: -10% }
 .byline { left: 11%; top: 24.46cqw; min-height: min(44px, 13.35cqw) }
 .byline:disabled { opacity: 1; color: inherit; cursor: default }
@@ -107,12 +109,12 @@
 .profile-bilibili { left: 17.05%; top: 30.28cqw }
 
 /* A normal reading order survives without the typesetter. */
-.project-stream, .bio, .leaf {
+.project-stream, .leaf {
   font: var(--type)/1.34 var(--reading);
   text-rendering: geometricPrecision;
   color: #444;
 }
-.project-stream, .bio {
+.project-stream {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -151,13 +153,12 @@
   to { opacity: 0; stroke-dashoffset: -.5 }
 }
 .spread:not([data-flow]) {
-  & > :is(.project-stream,.bio) { max-width: min(84%, 48ch); margin: 1em auto 2em; font-size: 1rem }
+  & > .project-stream { max-width: min(84%, 48ch); margin: 1em auto 2em; font-size: 1rem }
   & [data-project] { display: flow-root; margin-bottom: 2em }
   & .drawing { width: 30%; float: left; margin: 0 1em .5em 0 }
 }
 
 /* Lines and drawings use the same origin as the portrait and the title. */
-[data-flow] > .bio { width: 1em; height: 1em }
 [data-flow] :is(.stream-line, .drawing) { position: absolute }
 .stream-line {
   width: max-content;

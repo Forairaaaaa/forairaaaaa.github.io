@@ -10,13 +10,12 @@ export function boot(page: HTMLElement) {
   if (reduced.matches || window.scrollY) return
 
   sheet.dataset.boot = ''
-  // Follow the rising cuts. Sort visible drawings by when the cut reaches
-  // each one, then leave room between neighbouring pieces of artwork.
+  // Let the ink follow the rising copy inside the already opening frames.
   const plates = Array.from(sheet.querySelectorAll<HTMLElement>('[data-project]'), project => {
     const drawing = project.querySelector<HTMLElement>('.drawing')!
     const {top, height} = drawing.getBoundingClientRect()
     const rise = Math.max(0, 1 - (top + height / 2) / innerHeight)
-    const start = parseFloat(getComputedStyle(project).animationDelay) * 1000
+    const start = parseFloat(getComputedStyle(project.querySelector('p')!).animationDelay) * 1000
     return {drawing, top, cue:start + 120 + rise * 680}
   }).filter(p => p.top < innerHeight).sort((a,b) => a.cue - b.cue)
   const first = plates[0]?.cue ?? 0

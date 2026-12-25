@@ -23,6 +23,7 @@
   --margin: clamp(1.125rem, min(2.35vw, 4.8dvh), 2.75rem);
   --caption-gap: clamp(1rem, 1.45 * var(--type), 1.875rem);
   --cant: calc(var(--side) * 1.25deg);
+  --rest: translateX(0) rotateZ(var(--cant));
   --overhang: 2.4rem;
   position: absolute;
   display: flex;
@@ -51,9 +52,10 @@
 
 /* The leading corner clears the bottom edge first. The paper takes a
    fraction longer to lie flat than to reach its reading position. */
-#project-sheet[data-raised] .leaf {
+#project-sheet[data-raised] .leaf,
+.project-panel[data-raised] .project-index {
   translate: 0;
-  transform: translateX(0) rotateZ(var(--cant));
+  transform: var(--rest, none);
   transition: translate calc(.78 * var(--duration)) cubic-bezier(.17, .74, .25, 1),
               transform var(--duration) cubic-bezier(.24, .58, .22, 1);
 }

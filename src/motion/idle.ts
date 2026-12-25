@@ -45,21 +45,25 @@ function pointerTilt(target: HTMLElement, paper: boolean) {
 
 // Move ahead on the artwork's own drift. Blending to one sample keeps a
 // quick click from replaying every turn of the path at high speed.
-function responsiveMotion(trigger: HTMLElement, frame: HTMLElement) {
+function responsiveMotion(frame: HTMLElement, triggers: HTMLElement[]) {
   const drift = createMotion()
   let current: ReturnType<typeof drift> = null
   let from: ReturnType<typeof drift> = null
   let elapsed = 0
-  if (trigger instanceof HTMLButtonElement) trigger.disabled = false
-  trigger.onclick = () => {
+  function advance() {
     hitMarks(frame)
-    from = current
+    // Hovering the portrait can bring its drift completely to rest.
+    from = current ?? {x:0,y:0,roll:0}
     elapsed = 0
     // Skip nearly stationary samples, keeping the same percentage bounds.
     for (let i = 0; i < 60; i++) {
       const next = drift(.1, false)!
-      if (Math.hypot(next.x - (from?.x ?? 0), next.y - (from?.y ?? 0)) >= 1.25) break
+      if (Math.hypot(next.x - from.x, next.y - from.y) >= 1.25) break
     }
+  }
+  for (const trigger of triggers) {
+    if (trigger instanceof HTMLButtonElement) trigger.disabled = false
+    trigger.onclick = advance
   }
   return (dt: number, steady: boolean) => {
     current = drift(dt, steady)
@@ -75,9 +79,9 @@ function responsiveMotion(trigger: HTMLElement, frame: HTMLElement) {
   }
 }
 
-function floatPose(frame: HTMLElement, strength: number, trigger?: HTMLElement) {
+function floatPose(frame: HTMLElement, strength: number, triggers: HTMLElement[] = []) {
   const tilt = pointerTilt(frame,frame.matches('.leaf'))
-  const motion = trigger ? responsiveMotion(trigger,frame) : createMotion()
+  const motion = triggers.length ? responsiveMotion(frame,triggers) : createMotion()
   const scale = new Spring(1)
   return {
     tick(dt: number) {
@@ -91,8 +95,8 @@ function floatPose(frame: HTMLElement, strength: number, trigger?: HTMLElement) 
     },
     stop() {
       tilt.stop()
-      if (trigger) {
-        frame.querySelector('.hint-rays')?.remove()
+      if (triggers.length) frame.querySelector('.hint-rays')?.remove()
+      for (const trigger of triggers) {
         trigger.onclick = null
         if (trigger instanceof HTMLButtonElement) trigger.disabled = true
       }
@@ -100,10 +104,10 @@ function floatPose(frame: HTMLElement, strength: number, trigger?: HTMLElement) 
   }
 }
 
-function floatMark(frame: HTMLElement, image: HTMLElement, trigger?: HTMLElement) {
+function floatMark(frame: HTMLElement, image: HTMLElement, triggers: HTMLElement[]) {
   // Only keep artwork on its own layer while it is in or near the viewport.
   if (frame.matches('.portrait, .drawing, .project-card')) image.style.willChange = 'transform'
-  const pose = floatPose(frame,1,trigger)
+  const pose = floatPose(frame,1,triggers)
   return {
     tick(dt: number) {
       const {translate,roll,turn,zoom} = pose.tick(dt)
@@ -121,16 +125,16 @@ function floatMark(frame: HTMLElement, image: HTMLElement, trigger?: HTMLElement
 
 function floatIllustrations(root: HTMLElement) {
   // Tilt the artwork only. The surrounding type and pointer targets stay put.
-  const name = root.querySelector<HTMLButtonElement>('.byline')!
+  const portraitTriggers = [...root.querySelectorAll<HTMLButtonElement>('.byline, .portrait-button')]
   const visible = new Map<HTMLElement,ReturnType<typeof floatMark>>()
   const observer = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {
       const frame = target as HTMLElement
       if (isIntersecting) {
         const mark = frame.firstElementChild as HTMLElement
-        const trigger = frame.matches('.portrait') ? name :
-          frame.matches('.drawing') ? frame.parentElement!.querySelector('p')! : undefined
-        visible.set(frame,floatMark(frame,mark,trigger))
+        const triggers = frame.matches('.portrait') ? portraitTriggers :
+          frame.matches('.drawing') ? [frame.parentElement!.querySelector('p')!] : []
+        visible.set(frame,floatMark(frame,mark,triggers))
       } else {
         visible.get(frame)?.stop()
         visible.delete(frame)
