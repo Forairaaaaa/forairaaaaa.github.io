@@ -4,7 +4,7 @@
   --stagger: 60ms;
   --enter-ease: cubic-bezier(.34, .46, .28, 1);
 }
-[data-boot] :is(.display span, .portrait-mark img, .portrait-mark .cross-frame,
+[data-boot] :is(.display span, .lamp-art, .portrait-mark img, .portrait-mark .cross-frame,
                 .signature, .profile-label, .illustration) {
   animation: lead-enter var(--enter-time) var(--enter-ease) backwards;
 }

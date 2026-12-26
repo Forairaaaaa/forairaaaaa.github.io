@@ -20,7 +20,7 @@
   padding: 0;
   color: #444;
 }
-#hello .display {
+#hello .greeting {
   position: absolute;
   z-index: 1;
   top: 5.4cqw;
@@ -29,21 +29,55 @@
   --title-size: 15.625cqw;
   color: var(--tint);
   font: 700 var(--title-size)/1 var(--display);
-  text-align: right;
+  white-space: nowrap;
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
   pointer-events: none;
 }
+#hello .display { display: inline; font: inherit }
 /* Keep the bottom of the title's transparent line box off the first lines below. */
 #hello .display span {
   position: relative;
+  right: .04em;
   display: inline-block;
   pointer-events: auto;
   max-width: 100%;
-  vertical-align: top;
   clip-path: inset(-.15em -.15em .1em);
 }
 .display .ink-dust { bottom: -.15em }
+/* Share Hello's baseline, keeping the lamp in the margin outside the type. */
+.table-lamp {
+  position: relative;
+  display: inline-block;
+  width: .15em;
+  margin-right: -.15em;
+  min-width: 0;
+  min-height: 0;
+  color: #414143;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.lamp-art { display: block; height: .31em; margin: auto; pointer-events: none }
+.table-lamp .hint-rays { top: 5%; left: 78%; width: clamp(10px, .073em, 20px) }
+@media (pointer: coarse) {
+  .table-lamp::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: min(0px, 5.3cqw - 24px);
+    translate: 0 -50%;
+    width: clamp(24px, 5.3cqw, 44px);
+    height: 44px;
+  }
+}
+@media (width < 64rem) {
+  .table-lamp .folds { display: none }
+  .table-lamp [data-line="detail"] { stroke-width: 3 }
+  .table-lamp [data-line="outline"] { stroke-width: 7 }
+  .table-lamp .pull { stroke-width: 6 }
+  .table-lamp .pull path { stroke-dasharray: none }
+}
+
 .profile {
   height: 36cqw;
   pointer-events: none;
@@ -98,7 +132,7 @@
 .portrait img { display: block; width: 100%; height: auto; pointer-events: none }
 .portrait-button { position: absolute; inset: 0; width: 100%; height: 100% }
 .portrait-button:disabled { display: none }
-:is(.portrait, .drawing) .ink-dust { inset: -10% }
+:is(.portrait, .drawing, .table-lamp) .ink-dust { inset: -10% }
 .byline { left: 11%; top: 24.8cqw; min-height: min(44px, 13.35cqw) }
 .byline:disabled { opacity: 1; color: inherit; cursor: default }
 .signature { margin: .03em 0 0; font-size: 3.45cqw }
@@ -187,7 +221,7 @@ p .unit { white-space: nowrap }
     margin-bottom: var(--lift);
   }
   .portrait { translate: -.4cqw }
-  #hello .display { top: max(3.6cqw, var(--edge)) }
+  #hello .greeting { top: max(3.6cqw, var(--edge)) }
   .profile {
     --note-line: min(calc(var(--type) * 1.2), 1.26cqw);
     --byline-top: calc(24.8cqw + var(--note-line));
@@ -213,7 +247,7 @@ p .unit { white-space: nowrap }
 @media (width < 64rem) {
   :root { --type: max(.875rem, 1.62vw); --columns: 2 }
   #hello .spread { --spread-top: 2rem }
-  #hello .display { --title-size: 19cqw }
+  #hello .greeting { --title-size: 19cqw }
   .profile { height: 55cqw }
   .portrait { left: 14.5%; top: 8cqw; width: 25% }
   .byline { left: 7%; top: 34.65cqw }
@@ -235,7 +269,7 @@ p .unit { white-space: nowrap }
 @media (width < 30rem), (width < 36rem) and (height >= 30rem) {
   :root { --type: max(.9rem, 3.15vw); --columns: 1 }
   #hello .spread { --spread-top: 4.25rem }
-  #hello .display { --title-size: 22cqw; top: 6.6cqw }
+  #hello .greeting { --title-size: 22cqw; top: 6.6cqw }
   .profile { height: 87cqw }
   .portrait { left: 9%; top: 10.1cqw; width: 34% }
   .profile .portrait-note { width: max-content; right: 4%; bottom: calc(100% + .54em) }

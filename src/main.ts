@@ -1,6 +1,7 @@
 import { boot } from './motion/boot'
 import { helloStream } from './motion/hello-stream'
 import { idle } from './motion/idle'
+import { lampPull } from './motion/lamp'
 import { printInk } from './motion/print-ink'
 import { thanksFlow } from './motion/thanks'
 import { projectMenu } from './navigation'
@@ -57,6 +58,7 @@ async function start() {
   boot(page)
   document.documentElement.classList.remove('typesetting')
   idle(document.body)
+  lampPull(page.querySelector<HTMLButtonElement>('.table-lamp')!)
   printInk(document.body)
   thanksFlow(document.querySelector<HTMLElement>('.thanks')!)
 }

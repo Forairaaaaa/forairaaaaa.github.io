@@ -265,12 +265,18 @@ function Note({to,children}: {to:keyof typeof arrows,children:ComponentChildren}
 }
 
 export function Home() {
+  // Inline the drawing at build time so the pull chain moves independently.
+  const lamp = readFileSync('src/artwork/Arstid-axonometric.svg', 'utf8')
   return (
     <>
       <Masthead/>
       <main id="hello" aria-labelledby="hello-title">
         <div class="spread">
-          <h1 class="display" id="hello-title"><span lang="en">Hello</span></h1>
+          <div class="greeting">
+            <h1 class="display" id="hello-title"><span lang="en">Hello</span></h1>
+            <button type="button" class="table-lamp" aria-label="拉一下台灯的拉绳"
+              dangerouslySetInnerHTML={{__html:lamp}}/>
+          </div>
           <div class="profile">
             <div class="portrait">
               <div class="portrait-mark">

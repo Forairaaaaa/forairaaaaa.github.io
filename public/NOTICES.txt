@@ -10,6 +10,9 @@ Ruby's front view was projected from the original STEP assembly.
 https://github.com/Forairaaaaa/Ruby-Robot-Dog/blob/09647afe9cb745bb354e19b7ba81cce0fa08ec6f/%E6%9C%BA%E6%A2%B0/%E6%80%BB%E4%BD%93%E7%BB%84%E8%A3%85.stp
 Lucy, Hollow Knight Movement and RidgeDash each use a single front view of the application window.
 
+The lamp next to Hello is an original line drawing modelled after the IKEA ÅRSTID table lamp.
+https://www.ikea.com/us/en/p/arstid-table-lamp-nickel-plated-white-60280639/
+
 Project sheets
 
 The photos, renders and screenshots come from Forairaaaaa’s project repositories,

@@ -73,6 +73,7 @@ test('each cue draws one fan on the corresponding frame, then clears the marks',
   for (const [source, frame] of [
     ['.byline', '.portrait'],
     ['.portrait-button', '.portrait'],
+    ['.table-lamp', '.table-lamp'],
     ['[data-project="Rachel"] p','[data-project="Rachel"] .drawing'],
   ]) {
     const trigger = page.locator(source)

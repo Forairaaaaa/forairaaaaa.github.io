@@ -104,9 +104,9 @@ function floatPose(frame: HTMLElement, strength: number, triggers: HTMLElement[]
   }
 }
 
-function floatMark(frame: HTMLElement, image: HTMLElement, triggers: HTMLElement[]) {
+function floatMark(frame: HTMLElement, image: HTMLElement | SVGSVGElement, triggers: HTMLElement[]) {
   // Only keep artwork on its own layer while it is in or near the viewport.
-  if (frame.matches('.portrait, .drawing, .project-card')) image.style.willChange = 'transform'
+  if (frame.matches('.portrait, .drawing, .project-card, .table-lamp')) image.style.willChange = 'transform'
   const pose = floatPose(frame,1,triggers)
   return {
     tick(dt: number) {
@@ -131,7 +131,7 @@ function floatIllustrations(root: HTMLElement) {
     for (const {target,isIntersecting} of entries) {
       const frame = target as HTMLElement
       if (isIntersecting) {
-        const mark = frame.firstElementChild as HTMLElement
+        const mark = frame.firstElementChild as HTMLElement | SVGSVGElement
         const triggers = frame.matches('.portrait') ? portraitTriggers :
           frame.matches('.drawing') ? [frame.parentElement!.querySelector('p')!] : []
         visible.set(frame,floatMark(frame,mark,triggers))
@@ -141,7 +141,7 @@ function floatIllustrations(root: HTMLElement) {
       }
     }
   },{rootMargin:'60px'})
-  for (const frame of root.querySelectorAll('.profile > *, .drawing, .project-card')) {
+  for (const frame of root.querySelectorAll('.profile > *, .drawing, .project-card, .table-lamp')) {
     observer.observe(frame)
   }
   return {

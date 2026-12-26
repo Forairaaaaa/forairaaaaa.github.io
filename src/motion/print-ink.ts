@@ -151,7 +151,7 @@ function brushType() {
 }
 
 const bodyText = '.project-stream, .thanks'
-const artwork = '.portrait, .drawing, .project-card'
+const artwork = '.portrait, .drawing, .project-card, .table-lamp'
 
 // A sweep can leave a raised title or icon and reach another surface in one
 // frame. Let each surface settle on its own springs, sharing the paper texture.
@@ -296,7 +296,7 @@ export function printInk(root: HTMLElement) {
     }
     active.move(next,event)
   }
-  const areas = '.display > span, .signature, .profile-label span, .portrait, .project-card, ' + bodyText
+  const areas = '.display > span, .signature, .profile-label span, .portrait, .project-card, .table-lamp, ' + bodyText
   for (const area of root.querySelectorAll<HTMLElement>(areas)) {
     const hit = area.closest<HTMLElement>('.social,.byline') ?? area
     hit.addEventListener('pointermove', event => move(event,area))

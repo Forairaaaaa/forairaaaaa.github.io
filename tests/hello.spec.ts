@@ -243,13 +243,75 @@ test('a fast sweep lets the previous letters and icons settle across different s
   await expect(hello.locator('.ink-dust, [data-letter], [data-ink]')).toHaveCount(0)
 })
 
-test('Hello keeps the portrait, name and links clear of each other in both orientations',async ({page})=>{
+test('the lamp drifts and lifts like the drawings without moving its hit area or Hello',async ({page})=>{
+  await page.setViewportSize({width:1440,height:900})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('./')
+  const lamp = page.getByRole('button',{name:/台灯/})
+  const title = page.locator('.display > span')
+  const drawing = lamp.locator('.lamp-art')
+  const bead = lamp.locator('.pull circle')
+  await page.locator('.spread[data-flow]:not([data-boot])').waitFor()
+  const word = (await title.boundingBox())!
+  const frame = (await lamp.boundingBox())!
+  const art = (await drawing.boundingBox())!
+  expect(art.x).toBeGreaterThan(word.x+word.width)
+  expect((art.y+art.height-word.y)/word.height).toBeCloseTo(.82,1)
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await expect(drawing).not.toHaveCSS('translate','none')
+  await lamp.hover({position:{x:5,y:14}})
+  await expect.poll(()=>drawing.evaluate(el=>parseFloat(getComputedStyle(el).scale))).toBeGreaterThan(1.03)
+  await expect(drawing).not.toHaveCSS('transform','none')
+  await expect(lamp.locator('.ink-dust canvas')).toHaveCount(1)
+  const start = (await bead.boundingBox())!
+  await page.mouse.down()
+  await expect.poll(async ()=>(await bead.boundingBox())!.y).toBeGreaterThan(start.y+2)
+  expect((await bead.boundingBox())!.x).toBeLessThan(start.x-1)
+  await page.mouse.up()
+  await expect(bead).not.toHaveAttribute('transform')
+  expect(await lamp.boundingBox()).toEqual(frame)
+  expect(await title.boundingBox()).toEqual(word)
+  await page.mouse.move(20,80)
+  await expect(lamp.locator('.ink-dust')).toHaveCount(0)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect(drawing).toHaveCSS('translate','none')
+  expect(await drawing.boundingBox()).toEqual(art)
+})
+
+test('the lamp swings back after a quick tap and can be pulled again mid-swing',async ({browser,baseURL})=>{
+  const page = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+  const start = Date.now()
+  await page.clock.install({time:new Date(start)})
+  await page.goto(baseURL!)
+  const lamp = page.locator('.table-lamp')
+  await page.locator('.spread[data-flow]:not([data-boot])').waitFor()
+  await page.clock.pauseAt(new Date(start+60000))
+  const chain = lamp.locator('.pull path')
+  const rest = await chain.getAttribute('d')
+  const swivel = () => lamp.locator('.pull circle').evaluate((el: SVGCircleElement)=>
+    el.transform.baseVal.getItem(0).matrix.e)
+  const box = (await lamp.boundingBox())!
+  await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
+  await page.clock.runFor(120)
+  expect(await swivel()).toBeLessThan(0)
+  await page.clock.runFor(260)
+  expect(await swivel()).toBeGreaterThan(0)
+  await lamp.press('Enter')
+  await page.clock.runFor(120)
+  expect(await swivel()).toBeLessThan(0)
+  await page.clock.runFor(1600)
+  await expect(chain).toHaveAttribute('d',rest!)
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
+  await page.close()
+})
+
+test('Hello keeps the lamp, portrait, name and links clear of each other in both orientations',async ({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.goto('./')
   await page.waitForSelector('.spread[data-flow] .profile')
   for (const [width,height] of [[1920,1080],[1440,900],[820,1024],[390,844],[320,568],[568,320]]) {
     await page.setViewportSize({width,height})
-    const fits = await page.locator('#hello .display > span, .profile > *').evaluateAll(items=>{
+    const fits = await page.locator('#hello .display > span, .table-lamp, .profile > *').evaluateAll(items=>{
       const rects = items.map(el=>el.getBoundingClientRect())
       return rects.every((r,i)=> r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight &&
         rects.slice(i+1).every(s=>r.left>=s.right || r.right<=s.left || r.top>=s.bottom || r.bottom<=s.top))
