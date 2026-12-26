@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Hollow Knight in Godot",
+    "copy": "I started by trying to recreate the movement from Hollow Knight in Godot. When I posted the video, the Knight was still a white rectangle. I later added Nail attacks, spells and two types of enemies. Landing a downstrike bounces you back up and lets you double jump and dash again. The Crawlid turns around at the edge of a platform. The Vengefly starts chasing you half a second after it spots you.",
+    "drawing": "Movement.svg",
+    "url": "https://github.com/Forairaaaaa/make-my-own-hollow-knight",
+    "video": "https://www.bilibili.com/video/BV1U2PmeDE12",
+    "photos": [
+      {
+        "file": "movement-jump.png",
+        "alt": "The white rectangle jumps between a hanging wall and two floating platforms."
+      },
+      {
+        "file": "movement-wall.png",
+        "alt": "The player slides down the right side of a wall."
+      },
+      {
+        "file": "godot-downstrike.gif",
+        "alt": "The player bounces off a Crawlid twice with downward strikes, then lands on the platform."
+      },
+      {
+        "file": "godot-dash-slash.gif",
+        "alt": "A horizontal slash hits the Crawlid during a dash. The player recoils and lands back on the ground."
+      },
+      {
+        "file": "godot-spell.png",
+        "alt": "Godot’s collision view shows a red projectile, a Crawlid on the left platform and the circular detection area of a Vengefly."
+      }
+    ]
+  },
+  {
+    "name": "M.2",
+    "copy": "M.2 is a set of plug-in modules. I got tired of soldering a microcontroller, a USB-C port and a handful of capacitors onto every new PCB. I made three modules that fit the same M-key socket on a test board. One carries an STM32F103C8T6. Another supplies power over USB-C and uses a CH340N for serial communication. The third has a 0.91-inch OLED, two buttons, four LEDs and a buzzer.",
+    "drawing": "M2-axonometric.svg",
+    "front": "M2-front.svg",
+    "url": "https://gitee.com/forairaaaaa/M.2-M-KEY",
+    "video": "https://www.bilibili.com/video/BV1UD4y1U7db",
+    "hardware": "https://oshwhub.com/eda_rgprdhwej/pjm-2-oled0-96",
+    "photos": [
+      {
+        "file": "m2-stm32.jpg",
+        "alt": "The STM32 module standing on edge, with its reset switch, two crystals and notched M-key contacts visible."
+      },
+      {
+        "file": "m2-oled.jpg",
+        "alt": "An assembled OLED module resting on a bare board, with two brass standoffs beside it."
+      },
+      {
+        "file": "m2-breakout.jpg",
+        "alt": "The STM32 module on the white test board, with a separate OLED showing three BiliBili icons.",
+        "fit": "contain"
+      },
+      {
+        "file": "m2-display.jpg",
+        "alt": "The OLED module and its reflection on a hard drive platter.",
+        "fit": "contain"
+      },
+      {
+        "file": "m2-usb.jpg",
+        "alt": "A 3D view of the M.2 USB-C serial module, with its CH340N and TX and RX LEDs.",
+        "fit": "contain"
+      }
+    ]
+  }
+]

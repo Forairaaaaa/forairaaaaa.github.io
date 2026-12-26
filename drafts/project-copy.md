@@ -1,6 +1,6 @@
 # Hello 项目正文草稿
 
-已按[项目目录](../src/projects.json)的顺序整理完 14 篇中文原稿和英文译稿。草稿尚未同步到网站。
+前 14 篇按[项目目录](../src/projects.json)排序。[Godot 练习和 M.2](movement-m2/) 是待看的独立草稿。所有草稿均未同步到网站。
 
 以中文原稿为准，保留原句和语气。直接修正明显错误，规范专名、大小写、空格和标点。游戏名不用书名号。有歧义的地方先确认。调整语气前先征得作者同意。英文按中文直译。
 
@@ -171,3 +171,27 @@ RidgeDash 是一个类登山赛车的像素风横版驾驶小游戏。没有什�
 RidgeDash is a little side-scrolling driving game with pixel art, a bit like Hill Climb Racing. Nothing particularly special about it. I did draw all the sprites in Figma, though. Maybe there’s something oddly zen about dragging out rectangle after rectangle with a mouse. Tweaking and polishing all the little details at the end was actually a lot of fun. I mixed in mechanics and feedback from a bunch of games, so you can see bits of Animal Well, Balatro, Subway Surfers, Ski Safari…
 
 [在线试玩](https://forairaaaaa.github.io/RidgeDash/) · [项目说明](https://github.com/Forairaaaaa/RidgeDash) · [空中控制](https://github.com/Forairaaaaa/RidgeDash/blob/main/src/game/vehicle/vehicle.cpp#L301-L332) · [空翻计分](https://github.com/Forairaaaaa/RidgeDash/blob/main/src/game/run/trick_tracker.cpp#L74-L100) · [Figma 源文件](https://github.com/Forairaaaaa/RidgeDash/blob/main/art.fig) · [CRT 着色器](https://github.com/Forairaaaaa/RidgeDash/blob/main/assets/shaders/crt.fs) · [实机演示](https://www.bilibili.com/video/BV1tcNZ6xEhe)
+
+## 15　Hollow Knight Movement
+
+**中文原稿**
+
+Hollow Knight Movement——没有人会在通关空洞骑士后不爱上下劈（暴论）。我尝试在 Godot 上复刻了空洞骑士的各种 movement、attack 和技能。手感打磨和数值设计确实是大学问。
+
+**English**
+
+Hollow Knight Movement—Nobody beats Hollow Knight without falling in love with pogoing (hot take). I tried to recreate the game’s movement, attacks and abilities in Godot. There’s a whole science to getting the feel right and tuning all those numbers.
+
+[视频](https://www.bilibili.com/video/BV1U2PmeDE12) · [GitHub](https://github.com/Forairaaaaa/make-my-own-hollow-knight) · [视频时期的场景](https://github.com/Forairaaaaa/make-my-own-hollow-knight/blob/ec268716fe6fd366379ebdc27a7b9c223f1f429b/levels/play_ground/play_ground.tscn) · [后续场景](https://github.com/Forairaaaaa/make-my-own-hollow-knight/blob/deeff03534b54fa58fe3bc0bd9c539c9af66ba4f/levels/play_ground/play_ground.tscn#L56-L73) · [下劈反弹](https://github.com/Forairaaaaa/make-my-own-hollow-knight/blob/deeff03534b54fa58fe3bc0bd9c539c9af66ba4f/player/player_slash.gd#L136-L149) · [法术](https://github.com/Forairaaaaa/make-my-own-hollow-knight/blob/deeff03534b54fa58fe3bc0bd9c539c9af66ba4f/player/states/player_state.gd#L57-L83) · [Crawlid](https://github.com/Forairaaaaa/make-my-own-hollow-knight/blob/deeff03534b54fa58fe3bc0bd9c539c9af66ba4f/enemies/mobs/crawlid/crawlid.gd#L55-L69) · [Vengefly](https://github.com/Forairaaaaa/make-my-own-hollow-knight/blob/deeff03534b54fa58fe3bc0bd9c539c9af66ba4f/enemies/mobs/vengefly/vengefly.gd#L58-L73)
+
+## 16　M.2 Core
+
+**中文原稿**
+
+M.2 Core 是基于 M.2 接口的 STM32F103C8T6 核心板，灵感来自赛博朋克 2077 里的 Relic 概念。看了之后就很想做一些带金手指、非常有 chip 感的小板子。除了 STM32 外，还做了 OLED 屏幕和 USB-C 转串口的同概念小板子。说“不好焊接”当然只是随便编的借口，帅就完事了。
+
+**English**
+
+M.2 Core is an STM32F103C8T6 module that plugs into an M.2 slot. I got the idea from the Relic in Cyberpunk 2077. As soon as I saw it, I wanted to make some tiny boards with gold edge contacts and that same “chip” vibe. I also made an OLED display module and a USB-C to serial adapter in the same style. Of course, “it’s too hard to solder” was just an excuse I made up. Looking cool was the whole point.
+
+[视频](https://www.bilibili.com/video/BV1UD4y1U7db) · [M.2 M-KEY 原理图和 PCB](https://gitee.com/forairaaaaa/M.2-M-KEY) · [OLED 扩展板](https://oshwhub.com/eda_rgprdhwej/pjm-2-oled0-96)

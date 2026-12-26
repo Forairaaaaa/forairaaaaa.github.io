@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2667.52px" height="1547.52px"
+     viewBox="-53.76 -53.76 2667.52 1547.52" fill="none" stroke="#414143"
+     stroke-linecap="round" stroke-linejoin="round">
+  <title>Hollow Knight in Godot · Early movement test</title>
+  <desc>Godot PlayGround at 2560 × 1440, matching movement-jump.png.</desc>
+  <style>#hardware:target ~ [data-part="screen"]{display:none}</style>
+  <g id="hardware" data-part="hardware">
+    <rect data-line="outline" width="2560" height="1440" stroke-width="8"/>
+  </g>
+  <g data-part="screen" data-display="godot">
+    <g data-part="platforms" stroke-width="5.2" opacity=".77">
+      <path d="M416 0V620H518V0 M2560 640H2347V757H2560 M0 1049H2560"/>
+      <rect x="1319" y="312" width="551" height="137"/>
+    </g>
+    <rect data-part="player" x="1307" y="719" width="90" height="160" stroke-width="7.2"/>
+  </g>
+</svg>
