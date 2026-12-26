@@ -1,18 +1,18 @@
 # Hello 项目正文草稿
 
-已按[项目目录](../src/projects.json)的顺序写完 14 篇中英文草稿。01–12 保留中文原稿，13 Ruby 到 14 RidgeDash 待确认。草稿尚未同步到网站。
+已按[项目目录](../src/projects.json)的顺序整理完 14 篇中文原稿和英文译稿。草稿尚未同步到网站。
 
-以中文原稿为准，保留原句和语气。直接修正明显错误，规范专名、大小写、空格和标点。有歧义的地方先确认。调整语气前先征得作者同意。英文按中文直译。
+以中文原稿为准，保留原句和语气。直接修正明显错误，规范专名、大小写、空格和标点。游戏名不用书名号。有歧义的地方先确认。调整语气前先征得作者同意。英文按中文直译。
 
 ## 01　Chappie-Core
 
 **中文原稿**
 
-Chappie-Core 是小电视外形的 ESP32-S3 开发板，正面是 1.69 英寸 LCD 触摸屏，内置 AXP173 电源管理、蜂鸣器、TF 卡槽等外设。背面有两组排母可以用作背板拓展，比如直接用空板子作为背壳。我还做了一个双电机的拓展板，尝试做成超小的平衡小车，不过我的 61 分高数并不足以支撑 PID 算法，光速放弃了。
+Chappie-Core 是一个小电视外形的 ESP32-S3 开发板，正面是 1.69 英寸的 LCD 触摸屏，里面用了一个小小的 AXP173 邮票孔电源管理模块，背面有两组排母可以用作背板拓展，比如直接用空板子作为背壳。我还做了一个双电机的拓展板，尝试做成超小的平衡小车，不过我的 61 分高数并不足以支撑 PID 算法，光速放弃了。
 
 **English**
 
-Chappie-Core is an ESP32-S3 development board shaped like a tiny TV. It has a 1.69-inch LCD touchscreen on the front, AXP173 power management, a buzzer and a microSD card slot. Two female headers on the back let you plug in an expansion board. You can even use a bare PCB as the back cover. I also made a dual-motor expansion board and tried to turn the whole thing into a tiny self-balancing car. Turns out my 61 in calculus didn’t quite cut it for PID control, so I gave up at the speed of light.
+Chappie-Core is an ESP32-S3 development board shaped like a tiny TV. It has a 1.69-inch LCD touchscreen on the front. Inside is a tiny AXP173 power management module with castellated holes. Two female headers on the back let you plug in an expansion board. You can even use a bare PCB as the back cover. I also made a dual-motor expansion board and tried to turn the whole thing into a tiny self-balancing car. Turns out my 61 in calculus didn’t quite cut it for PID control, so I gave up at the speed of light.
 
 [核心板](https://github.com/Forairaaaaa/Chappie-Core/tree/main/1.PCB) · [两轮小车底板和示例程序](https://github.com/Forairaaaaa/Chappie-Core/tree/main/6.Extend/1.TwoWheeled) · [小车实拍（1:53）](https://www.bilibili.com/video/BV1dS4y1p7am/?t=113)
 
@@ -20,11 +20,11 @@ Chappie-Core is an ESP32-S3 development board shaped like a tiny TV. It has a 1.
 
 **中文原稿**
 
-Monica——在 Chappie-II 的时候，一位朋友说屏幕方向打竖来会很好看，便有了认真做一个手表的想法。后来找到了一块 1.8 英寸的 AMOLED 触摸屏，好贵一块，但是显示效果很好。为了做小做精致，PCB 和结构都设计得比较薄和紧凑，最后只能用胶条来把屏幕合上。表扣从苹果改成了华为那种弹针式表带的小孔，结果是各有各的烂。
+Monica——在 Chappie-II 的时候，有个朋友说屏幕方向打竖来会很好看，便有了认真做一个手表的想法。后来找到了一块 1.8 英寸的 AMOLED 触摸屏，好贵一块，但是显示效果很好。为了做小做精致，PCB 和结构都设计得非常薄和紧凑，最后只能用胶条来把屏幕合上。表扣从苹果改成了华为那种弹针式表带的小孔，结果是各有各的烂。
 
 **English**
 
-Monica came about while I was working on Chappie-II. A friend said the screen would look great in portrait, and that got me thinking about making a proper watch. I eventually found a 1.8-inch AMOLED touchscreen. That thing was expensive, but it looked great. To keep the watch small and sleek, I made both the PCB and the case thin and compact. In the end, the only way to close it up was to stick the screen down with adhesive strips. I switched from an Apple-style band mount to little holes for the spring bars on Huawei-style bands. Turns out they each suck in their own way.
+Monica came about while I was working on Chappie-II. A friend of mine said the screen would look great in portrait, and that got me thinking about making a proper watch. I eventually found a 1.8-inch AMOLED touchscreen. That thing was expensive, but it looked great. To keep the watch small and sleek, I made both the PCB and the case really thin and compact. In the end, the only way to close it up was to stick the screen down with adhesive strips. I switched from an Apple-style band mount to little holes for the spring bars on Huawei-style bands. Turns out they each suck in their own way.
 
 [项目说明](https://github.com/Forairaaaaa/Monica) · [PCB](https://github.com/Forairaaaaa/Monica/tree/main/Hardware) · [表壳模型](https://github.com/Forairaaaaa/Monica/tree/main/Model) · [手表实拍](https://www.bilibili.com/video/BV1AP411Q7dk)
 
@@ -32,11 +32,11 @@ Monica came about while I was working on Chappie-II. A friend said the screen wo
 
 **中文原稿**
 
-Rachel 是一个小巧可爱的游戏机，抛开玩游戏不谈，手感非常好。外形上很明显是参考了 GBA，第一次在 Fusion 上尝试这种比较复杂的斜切面组合设计。没有加喇叭确实是一大遗憾，但是我当时已经画板子画烦了，连主控也是用的现成的 ESP32-S3 核心板。
+Rachel 是一个小巧可爱的游戏机，抛开玩游戏不谈，手感非常好。外形上很明显是参考了 GBA，第一次在 Fusion 上尝试这种比较复杂的斜切面组合设计。没有加喇叭确实是一大遗憾，但是我当时已经画板子画烦了，连主控也是用的现成的 ESP32-S3 核心板。后来有想法做一个全志 F1C100s 的 Linux 的升级版，但是博德之门 3 真的很好玩——豁免检定失败！（读到这句话的人立马下载博德之门 3）
 
 **English**
 
-Rachel is a cute little handheld game console. The whole “playing games” thing aside, it feels great in your hands. The shape was pretty obviously inspired by the GBA. This was my first time trying to model such a complex combination of angled surfaces in Fusion. I really wish I’d put in a speaker, but by then I was so sick of laying out PCBs that I even used an off-the-shelf ESP32-S3 board as the main controller.
+Rachel is a cute little handheld game console. The whole “playing games” thing aside, it feels great in your hands. The shape was pretty obviously inspired by the GBA. This was my first time trying to model such a complex combination of angled surfaces in Fusion. I really wish I’d put in a speaker, but by then I was so sick of laying out PCBs that I even used an off-the-shelf ESP32-S3 board as the main controller. I later thought about building an upgraded version running Linux on an Allwinner F1C100s, but Baldur’s Gate 3 is just too much fun—Saving Throw Failed! (If you’re reading this, download Baldur’s Gate 3 right now.)
 
 [硬件](https://oshwhub.com/eda_rgprdhwej/mason) · [项目源码](https://github.com/Forairaaaaa/Rachel) · [实机演示](https://www.bilibili.com/video/BV1Ga4y1f7d3)
 
@@ -44,11 +44,11 @@ Rachel is a cute little handheld game console. The whole “playing games” thi
 
 **中文原稿**
 
-Phoebe 是一块基于 ESP32-C6 的手表，使用了夏普的 1.26 英寸黑白 MLCD 屏幕。这个屏幕只在特定的角度好看，不对的角度怎么看都别扭，不好玩。我还尝试了线性马达、磁吸 USB 和 JS 脚本化表盘抽象等，不过整体和过往项目重复的东西还是比较多，并且当时在重温黑魂 3 享受跑图折磨，最终没有继续完善专门做视频。
+Phoebe 是一块基于 ESP32-C6 的手表，使用了夏普的 1.26 英寸黑白 MLCD 屏幕。这个屏幕只在特定的角度好看，不对的角度怎么看都别扭，不好玩。我还尝试了线性马达、磁吸 USB 和 JS 脚本化表盘抽象等，不过整体还是有很多和之前项目重复的东西，最终没有继续完善专门做视频。根据动态记录，我当时好像在玩前端的动画，怪不得脚本语言选了 JS。
 
 **English**
 
-Phoebe is an ESP32-C6 watch with a 1.26-inch monochrome Sharp Memory LCD. The screen only looks good from certain angles. Get the angle wrong and it just looks off no matter how you look at it. No fun. I also experimented with a linear vibration motor, a magnetic USB connector and an abstraction for scripting watch faces in JavaScript. But a lot of it was stuff I’d already done on previous projects. I was also replaying Dark Souls III at the time and enjoying the torture of running through those areas all over again, so I never got around to polishing up Phoebe and making a video just for it.
+Phoebe is an ESP32-C6 watch with a 1.26-inch monochrome Sharp Memory LCD. The screen only looks good from certain angles. Get the angle wrong and it just looks off no matter how you look at it. No fun. I also experimented with a linear vibration motor, a magnetic USB connector and an abstraction for scripting watch faces in JavaScript. But overall, there was still a lot of overlap with my earlier projects, so I never got around to polishing up Phoebe and making a video just for it. Judging by my old posts, I was probably playing around with front-end animations back then. No wonder I picked JS as the scripting language.
 
 [硬件](https://oshwhub.com/eda_rgprdhwej/phoebe-4-real) · [屏幕规格](https://www.sharpsde.com/fileadmin/products/Displays/Specs/LS013B7DH05_25Jan24_Spec_LD-2023X06.pdf#page=15) · [项目源码](https://github.com/Forairaaaaa/Phoebe) · [默认表盘](https://github.com/Forairaaaaa/Phoebe/blob/main/app/apps/utils/watch_face_ability/default.js) · [JavaScript 硬件接口](https://github.com/Forairaaaaa/Phoebe/blob/main/app/apps/utils/js_runtime/binding/duk_hal.cpp#L78-L208) · [表盘脚本的加载与运行](https://github.com/Forairaaaaa/Phoebe/blob/main/app/apps/utils/watch_face_ability/watch_face_ability.cpp#L28-L71)
 
@@ -56,11 +56,11 @@ Phoebe is an ESP32-C6 watch with a 1.26-inch monochrome Sharp Memory LCD. The sc
 
 **中文原稿**
 
-Rebecca 是一台基于树莓派 5 的小电脑，有三块屏幕。主屏是 3.92 英寸的 AMOLED 触摸屏，分辨率 1080 × 1240，左右两侧各有一块 1.69 英寸的 LCD 副屏。这是我第一次写内核驱动来调屏幕，莫名其妙就成功点亮了。触摸驱动倒是非常折磨，不过后面 @IcingTomato 帮我调好了。
+Rebecca 是一台基于树莓派 5 的小电脑，有三块屏幕。主屏是 3.92 英寸的 AMOLED 触摸屏，分辨率 1080 × 1240，左右两侧各有一块 1.69 英寸的 LCD 副屏，造型上参考了 Xbox Series X 和侧透明机箱。这是我第一次写内核驱动来调屏幕，莫名其妙就成功点亮了。触摸驱动倒是非常折磨，不过后面 @IcingTomato 帮我调好了，刚好可以专心玩丝之歌了。
 
 **English**
 
-Rebecca is a little computer built around a Raspberry Pi 5. It has three screens. The main one is a 3.92-inch AMOLED touchscreen with a resolution of 1080 × 1240, and there’s a 1.69-inch LCD on each side. This was my first time writing a kernel driver for a display, and somehow I got the screen to light up. The touch driver was a real pain, but @IcingTomato helped me get it working later on.
+Rebecca is a little computer built around a Raspberry Pi 5. It has three screens. The main one is a 3.92-inch AMOLED touchscreen with a resolution of 1080 × 1240, and there’s a 1.69-inch LCD on each side. I took design cues from the Xbox Series X and PC cases with clear side panels. This was my first time writing a kernel driver for a display, and somehow I got the screen to light up. The touch driver was a real pain, but @IcingTomato helped me get it working later on, just in time for me to focus on playing Silksong.
 
 [硬件](https://oshwhub.com/eda_rgprdhwej/rebecca) · [装配模型](https://github.com/Forairaaaaa/Rebecca/releases/tag/V1.0) · [主屏规格](https://github.com/Forairaaaaa/rebecca_drivers/blob/main/drivers/disp_panel/panel-visionox-rm692c9.c#L254-L256) · [主屏分辨率](https://github.com/Forairaaaaa/rebecca_drivers/blob/main/drivers/disp_panel/panel-visionox-rm692c9.c#L91-L96) · [触摸驱动](https://github.com/Forairaaaaa/rebecca_drivers/blob/main/drivers/touchscreen/sw42000_touchscreen.c) · [驱动致谢](https://github.com/Forairaaaaa/Rebecca/blob/main/README.md#L37-L43) · [@IcingTomato](https://github.com/IcingTomato) · [实机演示](https://www.bilibili.com/video/BV1dNp4zVE2r)
 
@@ -68,11 +68,11 @@ Rebecca is a little computer built around a Raspberry Pi 5. It has three screens
 
 **中文原稿**
 
-Regina 是基于 ESP32-C6 的 BB 机造型的 Y2K 复古小设备，刻意选用了类似古早液晶屏的低分辨率 OLED 屏幕和富士相机上的大小拨轮设计。我用 Three.js 做了个很炫酷的网站来和 Regina 联调，其中大量使用了像素字体、火星文等元素来和设备风格相呼应。也是我第一次尝试用 Blender 来做设备结构渲染，做了一小段很漂亮的结构爆炸图动画。
+Regina 是基于 ESP32-C6 的 BB 机造型的 Y2K 复古小设备，刻意选用了类似古早液晶屏的低分辨率 OLED 屏幕和富士相机上的大小拨轮设计。我用 Three.js 做了个很炫酷的网站来和 Regina 联调，其中大量使用了像素字体、火星文等元素来和设备风格相呼应。也是我第一次尝试用 Blender 来做设备结构渲染，做了一小段很好看的结构爆炸图动画。
 
 **English**
 
-Regina is a pager-shaped retro Y2K gadget built around the ESP32-C6. I picked a low-res OLED specifically because it looks like an old LCD. I borrowed the idea of two thumbwheels, one big and one small, from Fujifilm cameras. I built a pretty cool website with Three.js to test and debug Regina. To match the look of the device, I used lots of pixel fonts and “Martian script,” a playful way of writing Chinese online. This was also my first time using Blender to render a device’s internal structure. I made a short exploded-view animation of Regina that turned out beautifully.
+Regina is a pager-shaped retro Y2K gadget built around the ESP32-C6. I picked a low-res OLED specifically because it looks like an old LCD. I borrowed the idea of two thumbwheels, one big and one small, from Fujifilm cameras. I built a pretty cool website with Three.js to test and debug Regina. To match the look of the device, I used lots of pixel fonts and “Martian script,” a playful way of writing Chinese online. This was also my first time using Blender to render a device’s internal structure. I made a short exploded-view animation of Regina, and it looked really good.
 
 [硬件](https://oshwhub.com/eda_rgprdhwej/phalange) · [Regina Phalange 联调网站](https://phalange.vercel.app/) · [蓝牙联调](https://github.com/Forairaaaaa/Phalange/blob/main/app/page.tsx#L24-L55) · [Three.js 场景](https://github.com/Forairaaaaa/Phalange/blob/main/app/components/background/regina-apart.jsx#L61-L117) · [像素字体](https://github.com/Forairaaaaa/Phalange/blob/main/app/fonts.tsx#L1-L15) · [火星文按钮](https://github.com/Forairaaaaa/Phalange/blob/main/app/components/infos-card/infos-card.tsx#L561-L571) · [实机演示](https://www.bilibili.com/video/BV1tx4y1b7KE)
 
@@ -148,26 +148,26 @@ Lucy came out of a phase when I was obsessed with all sorts of design patterns a
 
 [界面截图](https://github.com/Forairaaaaa/Lucy) · [主界面](https://github.com/Forairaaaaa/Lucy/blob/master/Lucy/Views/MainPage.xaml) · [串口开关](https://github.com/Forairaaaaa/Lucy/blob/master/Lucy/ViewModels/MainControlPanelViewModel.cs#L243-L281) · [两种颜文字](https://github.com/Forairaaaaa/Lucy/blob/master/Lucy/Strings/en-us/Resources.resw#L170-L175) · [头像按钮](https://github.com/Forairaaaaa/Lucy/blob/master/Lucy/Views/MainPageAvatar.xaml#L15-L28) · [更换头像](https://github.com/Forairaaaaa/Lucy/blob/master/Lucy/Views/SettingsPage.xaml#L84-L125)
 
-## 13　Ruby（待确认）
+## 13　Ruby
 
-**中文草稿**
+**中文原稿**
 
-Ruby 是我用 ESP32 和 12 颗总线舵机做的一只四足机器狗。每条腿有三个自由度，两颗舵机通过一组并联连杆控制脚往前迈多远、往上抬多高，另一颗负责整条腿的侧摆。写小跑步态的时候，我把四颗侧摆舵机都固定在中位，只用剩下的八颗，让对角的两条腿一起迈步。
+Ruby 是一只十二自由度的舵机机器狗，那时候我天天在 B 站上面刷波士顿动力的仿生机器人视频，就特别想做一个小小的机器狗。我不会设计那种特别复杂的机构，所以选择了相对简单直接的并联臂，并使用了大量的平面件来组合，就像小时候玩的雪花片积木和木制拼插玩具。运动算法上只用到了 8 个自由度，因为我只找到了单腿逆解并且我能看懂的论文。让我放弃巫师 3 DLC 去学习线性代数是不可能的。
 
 **English**
 
-Ruby is a robot dog I built with an ESP32 and 12 serial bus servos. Each leg has three degrees of freedom. Two servos drive a parallel linkage that controls how far forward the foot reaches and how high it lifts. The third swings the whole leg sideways. For the trot, I kept the four hip servos centered and used the other eight to move diagonally opposite legs in pairs.
+Ruby is a servo-driven robot dog with twelve degrees of freedom. Back then I’d binge-watch videos of Boston Dynamics’ biomimetic robots on Bilibili every day, and I really wanted to build a tiny robot dog of my own. I didn’t know how to design anything too complicated, so I went with a simple parallel linkage and put the whole thing together out of flat pieces, like the interlocking snowflake blocks and slot-together wooden toys I played with as a kid. My gait algorithm only uses eight of those degrees of freedom because the only papers I could find and actually understand were about inverse kinematics for a single leg. There was no way I was giving up The Witcher 3 DLC to study linear algebra.
 
 [硬件](https://oshwhub.com/eda_rgprdhwej/bakery-zhu-kong-long-gu-zhai-jia) · [结构与步态笔记《宏电子的激发与控制》](https://github.com/Forairaaaaa/Ruby-Robot-Dog/blob/master/%E5%AE%8F%E7%94%B5%E5%AD%90%E7%9A%84%E6%BF%80%E5%8F%91%E4%B8%8E%E6%8E%A7%E5%88%B6.pdf) · [单腿逆解和侧摆中位](https://github.com/Forairaaaaa/Ruby-Robot-Dog/blob/master/%E7%A8%8B%E5%BA%8F/ESP32s/Ruby/lib/Ruby/Legs.cpp#L126-L149) · [对角小跑](https://github.com/Forairaaaaa/Ruby-Robot-Dog/blob/master/%E7%A8%8B%E5%BA%8F/ESP32s/Ruby/lib/Ruby/Body.cpp#L70-L113) · [手柄脚本](https://github.com/Forairaaaaa/Ruby-Robot-Dog/blob/master/%E7%A8%8B%E5%BA%8F/8DOF_XBOX%E6%89%8B%E6%9F%84%E8%84%9A%E6%9C%AC.py) · [实机演示](https://www.bilibili.com/video/BV1Ka411A7wU)
 
-## 14　RidgeDash（待确认）
+## 14　RidgeDash
 
-**中文草稿**
+**中文原稿**
 
-RidgeDash 是我用 raylib 和 Box2D 做的像素风横版驾驶小游戏，灵感来自《登山赛车》。开车只用油门和刹车两个键，飞起来以后还可以用这两个键控制小车翻跟头，翻一圈加一次分。为了给自己上点难度，所有贴图都是在 Figma 里画的。一直很喜欢《动物井》和《小丑牌》里的 CRT 滤镜，这次也给自己的游戏做了一个。
+RidgeDash 是一个类登山赛车的像素风横版驾驶小游戏。没有什么特别的，倒是贴图素材都是用 Figma 画的，可能是用鼠标反复拉矩形有一种特别的禅意。最后细化打磨的时候确实很好玩，融合了很多游戏的机制和反馈，能看到动物井、小丑牌、地铁跑酷、滑雪大冒险等各种游戏的影子……
 
 **English**
 
-RidgeDash is a side-scrolling pixel art driving game inspired by Hill Climb Racing. I made it with raylib and Box2D. You drive with just two buttons, gas and brake. Once you’re airborne, the same buttons let you flip the car, earning extra points for each flip. To make things a little harder for myself, I drew all the sprites in Figma. I’ve always loved the CRT filters in Animal Well and Balatro, so I made one for my game too.
+RidgeDash is a little side-scrolling driving game with pixel art, a bit like Hill Climb Racing. Nothing particularly special about it. I did draw all the sprites in Figma, though. Maybe there’s something oddly zen about dragging out rectangle after rectangle with a mouse. Tweaking and polishing all the little details at the end was actually a lot of fun. I mixed in mechanics and feedback from a bunch of games, so you can see bits of Animal Well, Balatro, Subway Surfers, Ski Safari…
 
 [在线试玩](https://forairaaaaa.github.io/RidgeDash/) · [项目说明](https://github.com/Forairaaaaa/RidgeDash) · [空中控制](https://github.com/Forairaaaaa/RidgeDash/blob/main/src/game/vehicle/vehicle.cpp#L301-L332) · [空翻计分](https://github.com/Forairaaaaa/RidgeDash/blob/main/src/game/run/trick_tracker.cpp#L74-L100) · [Figma 源文件](https://github.com/Forairaaaaa/RidgeDash/blob/main/art.fig) · [CRT 着色器](https://github.com/Forairaaaaa/RidgeDash/blob/main/assets/shaders/crt.fs) · [实机演示](https://www.bilibili.com/video/BV1tcNZ6xEhe)
