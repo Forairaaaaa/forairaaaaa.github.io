@@ -2,6 +2,7 @@ import { reduced } from './motion/preferences'
 import { floatSheet } from './motion/idle'
 import { paperMotion } from './motion/paper'
 import { gallery } from './gallery'
+import { translations } from './language'
 
 export function projectSheet(page: HTMLElement) {
   const dialog = document.querySelector<HTMLDialogElement>('#project-sheet')!
@@ -16,6 +17,11 @@ export function projectSheet(page: HTMLElement) {
     const x = (rect.left + rect.width/2) / innerWidth
     const template = document.getElementById('sheet-' + name.replaceAll(' ', '-')) as HTMLTemplateElement
     content.replaceChildren(template.content.cloneNode(true))
+    if (document.documentElement.lang === 'en') {
+      translations(content)(true)
+      const copy = content.querySelector('p')!
+      copy.replaceChildren(copy.querySelector('em')!,copy.dataset.copyEn!)
+    }
     photos = gallery(content,drawing)
     leaf.style.setProperty('--centre', 11 + x * 78 + '%')
     lift.prepare(x < .5 ? 1 : -1)

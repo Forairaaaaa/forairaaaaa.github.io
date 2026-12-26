@@ -8,6 +8,7 @@
   --display: 'Cormorant Garamond', Georgia, serif;
   --ui-serif: 'Source Han Serif', 'Source Han Serif CN', 'Songti SC', SimSun, serif;
   --reading: 'Zpix', var(--ui-serif);
+  --english: 'Departure Mono', var(--reading);
   --accent-face: 'Lora', var(--reading);
   --mast: max(2.75rem, calc(1.8rem + env(safe-area-inset-top)));
   --edge: calc(var(--mast) + 1.25rem);
@@ -57,6 +58,22 @@ header {
   color: light-dark(#2e2c31, #dad8d6);
 }
 .contacts { display: flex }
+.languages {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+.languages span { font-size: .75em; opacity: .38 }
+.languages button {
+  min-width: 2rem;
+  font-size: .8125em;
+  line-height: 1;
+}
+.languages [lang="en"], :root:lang(en) summary span {
+  font: 400 .6875rem/1 var(--english);
+}
+.languages [aria-pressed="true"] { cursor: default }
+.languages [aria-pressed="false"]:not(:hover,:focus-visible) { opacity: .62 }
 .contacts a {
   display: grid;
   place-items: center;

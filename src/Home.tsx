@@ -10,10 +10,10 @@ const github = 'https://github.com/Forairaaaaa'
 const bilibili = 'https://space.bilibili.com/35053144'
 const email = 'applesyqd@outlook.com'
 
-const projects = catalogue.map(({name, copy, drawing, cover}) => {
+const projects = catalogue.map(({name, copy, copyEn, drawing, cover}) => {
   const file = 'src/artwork/' + (cover ?? drawing)
   const {width, height} = imageSize(readFileSync(file))
-  return {name, copy, src: '/' + file, width, height}
+  return {name, copy, copyEn, src: '/' + file, width, height}
 })
 
 // The thin construction lines need more opacity on charcoal. Keep the
@@ -47,24 +47,24 @@ function PaperBend() {
 function Masthead() {
   return (
     <header>
-      <nav class="contacts" aria-label="联系我">
-        <a class="bilibili" href={bilibili} aria-label="B 站" title="B 站" target="_blank" rel="noopener noreferrer">
+      <nav class="contacts" aria-label="联系我" data-en-label="Contact">
+        <a class="bilibili" href={bilibili} aria-label="B 站" data-en-label="BiliBili" title="B 站" data-en-title="BiliBili" target="_blank" rel="noopener noreferrer">
           <BilibiliIcon/>
         </a>
-        <a href={'mailto:' + email} aria-label="邮箱" title={email}><MailIcon/></a>
+        <a href={'mailto:' + email} aria-label="邮箱" data-en-label="Email" title={email}><MailIcon/></a>
         <a class="github" href={github} aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
           <GitHubIcon/>
         </a>
       </nav>
       <details>
         <summary>
-          <span>项目目录</span>
+          <span data-en-text="Projects">项目目录</span>
           <svg width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true">
             <path d="M1 1.25 4.5 4.75 8 1.25" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </summary>
         <div class="project-panel">
-          <ul class="project-index" aria-label="项目目录">
+          <ul class="project-index" aria-label="项目目录" data-en-label="Projects">
             {projects.map(({name, src, width, height}) =>
               <li>
                 <button class="project-card" type="button" value={name} aria-haspopup="dialog" aria-controls="project-sheet" disabled>
@@ -76,13 +76,18 @@ function Masthead() {
           </ul>
         </div>
       </details>
+      <div class="languages" role="group" aria-label="语言" data-en-label="Language">
+        <button type="button" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
     </header>
   )
 }
 
 function SpecialThanks() {
   const links = games.map(({title, alias, url, level, icon, shape, iconY}) =>
-    <a href={url} title={alias} target="_blank" rel="noopener noreferrer" data-level={level}>
+    <a href={url} title={alias} data-en-title={alias && title} target="_blank" rel="noopener noreferrer" data-level={level}>
       <span>
         {icon && <img src={'/src/credits/' + icon} data-shape={shape} style={{top:iconY}}
           alt="" width="32" height="32" loading="lazy" decoding="async" draggable={false}/>}
@@ -160,27 +165,27 @@ function HitMarks() {
   )
 }
 
-function ProjectCopy({name,copy,titleId}: {name:string,copy:string,titleId?:string}) {
+function ProjectCopy({name,copy,copyEn,titleId}: {name:string,copy:string,copyEn:string,titleId?:string}) {
   // Keep names, measurements and short technical terms together in both layouts.
   const parts = copy.slice(name.length).split(
     /((?:[\w.]+(?:-\w+)+|@\w+|\d+ × \d+|\d+(?:\.\d+)? 英寸|Xbox Series X|WinUI 3|BB 机|博德之门 3|全志|拨轮|联调)[，。？！、）]?)/,
   )
-  return <p><em id={titleId}>{name}</em>{parts.map((text,i) =>
+  return <p data-copy-en={copyEn.slice(name.length)}><em id={titleId}>{name}</em>{parts.map((text,i) =>
     i % 2 ? <span class="unit">{text}</span> : text
   )}</p>
 }
 
-function Project({name, copy, src, width, height}: typeof projects[number]) {
+function Project({name, copy, copyEn, src, width, height}: typeof projects[number]) {
   return (
     <li data-project={name}>
       <button class="drawing" type="button" aria-haspopup="dialog" aria-controls="project-sheet"
-        aria-label={'查看 ' + name} disabled>
+        aria-label={'查看 ' + name} data-en-label={'View ' + name} disabled>
         <span class="illustration" style={{aspectRatio: width + ' / ' + height}}>
           <CrossFrame name={name}/>
           <img src={src} width={width} height={height} alt="" loading="lazy"/>
         </span>
       </button>
-      <ProjectCopy name={name} copy={copy}/>
+      <ProjectCopy name={name} copy={copy} copyEn={copyEn}/>
     </li>
   )
 }
@@ -188,6 +193,7 @@ function Project({name, copy, src, width, height}: typeof projects[number]) {
 function album({name, photos, drawing, front}: typeof catalogue[number]) {
   const illustration = (file: string, view: 'axonometric' | 'front') => ({
     file:'src/artwork/' + file, alt:name + (view === 'axonometric' ? ' 轴侧图' : ' 正面图'), view, fit:'contain',
+    altEn:name + (view === 'axonometric' ? ' axonometric view' : ' front view'),
   })
   return [
     ...photos.map(({file,alt,...options}) => ({file:'src/photos/' + file, alt, view:'photo', fit:'cover', ...options})),
@@ -215,36 +221,36 @@ function ProjectSheet() {
 }
 
 function ProjectTemplate(project: typeof catalogue[number]) {
-  const {name, copy, url, hardware, video} = project
+  const {name, copy, copyEn, url, hardware, video} = project
   const images = album(project)
   const gitee = new URL(url).hostname === 'gitee.com'
   return (
     <template id={'sheet-' + name.replaceAll(' ', '-')}>
       <figure style={{aspectRatio: images[0].width + ' / ' + images[0].height}}>
         <div class="photo-view">
-          {images.map(({view, fit, src, alt, width, height}, i) => (
-            <img src={src} alt={alt} data-view={view} data-fit={fit} width={width} height={height}
+          {images.map(({view, fit, src, alt, altEn, width, height}, i) => (
+            <img src={src} alt={alt} data-en-alt={altEn} data-view={view} data-fit={fit} width={width} height={height}
               hidden={i > 0} draggable={false} decoding="async" fetchpriority={i ? 'low' : 'high'}/>
           ))}
-          <button class="photo-zoom" type="button" aria-label="放大图片" aria-haspopup="dialog">
+          <button class="photo-zoom" type="button" aria-label="放大图片" data-en-label="Enlarge image" aria-haspopup="dialog">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path d="M10 7v6"/>
             </svg>
           </button>
-          <button class="photo-edge" type="button" aria-label="上一张图片" tabIndex={-1} data-step="-1"><PhotoArrow/></button>
-          <button class="photo-edge" type="button" aria-label="下一张图片" tabIndex={-1} data-step="1"><PhotoArrow/></button>
+          <button class="photo-edge" type="button" aria-label="上一张图片" data-en-label="Previous image" tabIndex={-1} data-step="-1"><PhotoArrow/></button>
+          <button class="photo-edge" type="button" aria-label="下一张图片" data-en-label="Next image" tabIndex={-1} data-step="1"><PhotoArrow/></button>
         </div>
       </figure>
       <div class="leaf-caption" style={{'--letters':name.length}}>
         <div class="photo-nav">
-          <button type="button" aria-label="上一张" data-step="-1"><PhotoArrow/></button>
+          <button type="button" aria-label="上一张" data-en-label="Previous" data-step="-1"><PhotoArrow/></button>
           <span aria-live="polite" aria-atomic="true">1 / {images.length}</span>
-          <button type="button" aria-label="下一张" data-step="1"><PhotoArrow/></button>
+          <button type="button" aria-label="下一张" data-en-label="Next" data-step="1"><PhotoArrow/></button>
         </div>
-        <ProjectCopy name={name} copy={copy} titleId="sheet-title"/>
+        <ProjectCopy name={name} copy={copy} copyEn={copyEn} titleId="sheet-title"/>
       </div>
       <footer>
-        {video && <a href={video} aria-label="B 站视频" target="_blank" rel="noopener noreferrer"><BilibiliIcon/>BiliBili</a>}
+        {video && <a href={video} aria-label="B 站视频" data-en-label="BiliBili video" target="_blank" rel="noopener noreferrer"><BilibiliIcon/>BiliBili</a>}
         <a href={url} target="_blank" rel="noopener noreferrer">
           {gitee ? <><GiteeIcon/>Gitee</> : <><GitHubIcon/>GitHub</>}
         </a>
@@ -269,10 +275,12 @@ const arrows = {
   bilibili: 'M3 4Q8 15 19 21M9 21L20 22 19 12',
 }
 
-function Note({to,children}: {to:keyof typeof arrows,children:ComponentChildren}) {
+function Note({to,children,en}: {to:keyof typeof arrows,children:ComponentChildren,en?:string}) {
   return (
     <small class={to+'-note'}>
-      {children}
+      <span class="note-copy">
+        {en ? <><span class="note-intro" data-en-text="This is "/><span data-en-text={en}>{children}</span></> : children}
+      </span>
       <svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.9"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d={arrows[to]}/>
@@ -291,24 +299,25 @@ export function Home() {
         <div class="spread">
           <div class="greeting">
             <h1 class="display" id="hello-title"><span lang="en">Hello</span></h1>
-            <button type="button" class="table-lamp" aria-label="用台灯切换暗色模式"
+            <button type="button" class="table-lamp" aria-label="用台灯切换暗色模式" data-en-label="Toggle dark mode with the lamp"
               dangerouslySetInnerHTML={{__html:lamp}}/>
           </div>
           <div class="profile">
             <div class="portrait">
               <div class="portrait-mark">
                 <CrossFrame/>
-                <img src="/src/avatar.jpg" width="886" height="886" alt="我画的波奇，孤独摇滚里的后藤一里" fetchpriority="high"/>
+                <img src="/src/avatar.jpg" width="886" height="886" alt="我画的波奇，孤独摇滚里的后藤一里"
+                  data-en-alt="My drawing of Hitori Gotoh from Bocchi the Rock!" fetchpriority="high"/>
                 <Note to="portrait">
-                  这是我画的<a href="https://bocchi.rocks/tv/character/hitori.html"
-                    target="_blank" rel="noopener noreferrer">波奇</a>。
+                  <span data-en-text="I drew ">这是我画的</span><a href="https://bocchi.rocks/tv/character/hitori.html"
+                    target="_blank" rel="noopener noreferrer" data-en-text="Bocchi">波奇</a><span data-en-text=".">。</span>
                 </Note>
               </div>
-              <button class="portrait-button" type="button" aria-label="晃动头像" disabled/>
+              <button class="portrait-button" type="button" aria-label="晃动头像" data-en-label="Move portrait" disabled/>
             </div>
-            <button type="button" class="byline" aria-label="Forairaaaaa，晃动头像" disabled>
+            <button type="button" class="byline" aria-label="Forairaaaaa，晃动头像" data-en-label="Forairaaaaa, move portrait" disabled>
               <span class="profile-mark">
-                <Note to="name">这是我的名字。</Note>
+                <Note to="name" en="my name.">这是我的名字。</Note>
                 <span class="signature">Forairaaaaa</span>
               </span>
             </button>
@@ -317,19 +326,19 @@ export function Home() {
                 <a class="profile-label" href={github} target="_blank" rel="noopener noreferrer">
                   <GitHubIcon/><span>GitHub</span>
                 </a>
-                <Note to="github">这是我的 GitHub。</Note>
+                <Note to="github" en="my GitHub.">这是我的 GitHub。</Note>
               </div>
             </div>
             <div class="social profile-bilibili">
               <div class="profile-mark">
-                <Note to="bilibili">这是我的 B 站。</Note>
+                <Note to="bilibili" en="my BiliBili.">这是我的 B 站。</Note>
                 <a class="profile-label" href={bilibili} target="_blank" rel="noopener noreferrer">
                   <BilibiliIcon/><span>BiliBili</span>
                 </a>
               </div>
             </div>
           </div>
-          <ol class="project-stream" aria-label="项目目录">
+          <ol class="project-stream" aria-label="项目目录" data-en-label="Projects">
             {projects.map(project => <Project {...project}/>)}
           </ol>
         </div>

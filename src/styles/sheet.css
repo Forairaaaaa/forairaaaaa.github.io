@@ -135,10 +135,11 @@
 }
 .leaf-caption { position: relative; container-type: inline-size; margin-top: var(--caption-gap) }
 .leaf p { margin: 0; text-wrap: pretty; line-break: strict }
+:root:lang(en) .leaf p { font: 400 .9em/1.6 var(--english); line-break: auto }
 /* The name and opening words share a baseline. The counter sits above them. */
 .leaf p em {
   white-space: nowrap;
-  font-size: min(2.08em, 156cqi / var(--letters));
+  font-size: min(2.08 * var(--type), 156cqi / var(--letters));
   letter-spacing: -.012em;
   line-height: 1.22;
   margin-inline: -.025em .16em;

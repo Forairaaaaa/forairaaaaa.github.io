@@ -7,6 +7,7 @@ import { thanksFlow } from './motion/thanks'
 import { projectMenu } from './navigation'
 import { projectSheet } from './sheet'
 import { themeSwitch } from './theme'
+import { languageSwitch } from './language'
 
 const page = document.querySelector('main')!
 const lamp = page.querySelector<HTMLButtonElement>('.table-lamp')!
@@ -51,7 +52,11 @@ window.addEventListener('pageshow', () => {
 
 async function start() {
   const savedY = history.state?.readingY
-  await helloStream(page)
+  const redraw = await helloStream(page)
+  languageSwitch(() => {
+    clearInk()
+    redraw()
+  })
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
   const restore = navigation?.type === 'reload' && Number.isFinite(savedY)
   await loadDrawings(restore ? savedY - window.scrollY : 0)

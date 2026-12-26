@@ -2,6 +2,7 @@
   {
     "name": "Chappie-Core",
     "copy": "Chappie-Core 是一个小电视外形的 ESP32-S3 开发板，正面是 1.69 英寸的 LCD 触摸屏，里面用了一个小小的 AXP173 邮票孔电源管理模块，背面有两组排母可以用作背板拓展，比如直接用空板子作为背壳。我还做了一个双电机的拓展板，尝试做成超小的平衡小车，不过我的 61 分高数并不足以支撑 PID 算法，光速放弃了。",
+    "copyEn": "Chappie-Core is an ESP32-S3 development board shaped like a tiny TV. It has a 1.69-inch LCD touchscreen on the front. Inside is a tiny AXP173 power management module with castellated holes. Two female headers on the back let you plug in an expansion board. You can even use a bare PCB as the back cover. I also made a dual-motor expansion board and tried to turn the whole thing into a tiny self-balancing car. Turns out my 61 in calculus didn’t quite cut it for PID control, so I gave up at the speed of light.",
     "drawing": "Chappie-Core-axonometric.svg",
     "front": "Chappie-Core-front.svg",
     "url": "https://github.com/Forairaaaaa/Chappie-Core",
@@ -10,30 +11,36 @@
     "photos": [
       {
         "file": "chappie-core-render.jpg",
-        "alt": "透明外壳里的 Chappie-Core，屏幕上放着动画。"
+        "alt": "透明外壳里的 Chappie-Core，屏幕上放着动画。",
+        "altEn": "Chappie-Core in a translucent case, with a cartoon on the screen."
       },
       {
         "file": "chappie-core-warma.png",
         "alt": "Warma 在 B 站评论说这也太可爱了，下面是我回的一排鞠躬表情。",
+        "altEn": "Warma calls Chappie-Core cute in a BiliBili comment. The creator replies with a row of bowing emotes.",
         "fit": "contain"
       },
       {
         "file": "chappie-core-screen.jpg",
-        "alt": "一串灯旁边播放动画的 Chappie-Core。"
+        "alt": "一串灯旁边播放动画的 Chappie-Core。",
+        "altEn": "Chappie-Core displaying a cartoon beside a string of lights."
       },
       {
         "file": "chappie-core-board.jpg",
-        "alt": "电路板背面的 TF 卡槽和排母。"
+        "alt": "电路板背面的 TF 卡槽和排母。",
+        "altEn": "The microSD slot and connectors on the back of the board."
       },
       {
         "file": "chappie-core-rover.jpg",
-        "alt": "装在双轮底盘上的 Chappie-Core，旁边是游戏手柄和键盘。"
+        "alt": "装在双轮底盘上的 Chappie-Core，旁边是游戏手柄和键盘。",
+        "altEn": "Chappie-Core on a two-wheeled chassis next to a gamepad and keyboard."
       }
     ]
   },
   {
     "name": "Monica",
     "copy": "Monica——在 Chappie-II 的时候，朋友说屏幕方向打竖来会很好看，便有了认真做一个手表的想法。后来找到了一块 1.8 英寸的 AMOLED 触摸屏，好贵一块，但是显示效果很好。为了做小做精致，PCB 和结构都设计得非常薄和紧凑，最后只能用胶条来把屏幕合上。表扣从苹果改成了弹针式表带的小孔，结果是各有各的烂。",
+    "copyEn": "Monica came about while I was working on Chappie-II. A friend of mine said the screen would look great in portrait, and that got me thinking about making a proper watch. I eventually found a 1.8-inch AMOLED touchscreen. That thing was expensive, but it looked great. To keep the watch small and sleek, I made both the PCB and the case really thin and compact. In the end, the only way to close it up was to stick the screen down with adhesive strips. I switched from an Apple-style band mount to little holes for the spring bars on watch bands. Turns out they each suck in their own way.",
     "drawing": "Monica-axonometric.svg",
     "front": "Monica-front.svg",
     "url": "https://github.com/Forairaaaaa/Monica",
@@ -42,25 +49,30 @@
     "photos": [
       {
         "file": "monica-watch.jpg",
-        "alt": "Monica 表盘上，绿叶围绕着时间。"
+        "alt": "Monica 表盘上，绿叶围绕着时间。",
+        "altEn": "Monica showing a green wreath of leaves around the time."
       },
       {
         "file": "monica-face.jpg",
-        "alt": "黄色笑脸表盘和旁边的裸板。"
+        "alt": "黄色笑脸表盘和旁边的裸板。",
+        "altEn": "A yellow smiley face on the display beside the bare circuit board."
       },
       {
         "file": "monica-inside.jpg",
-        "alt": "打开外壳后露出的 TF 卡槽和电路板。"
+        "alt": "打开外壳后露出的 TF 卡槽和电路板。",
+        "altEn": "The microSD slot and board inside the open case."
       },
       {
         "file": "monica-pair.jpg",
-        "alt": "暖光下的两款表盘。"
+        "alt": "暖光下的两款表盘。",
+        "altEn": "Two different watch faces in warm light."
       }
     ]
   },
   {
     "name": "Rachel",
     "copy": "Rachel 是一个小巧可爱的游戏机，抛开玩游戏不谈，手感非常好。外形上很明显是参考了 GBA，第一次在 Fusion 上尝试这种比较复杂的斜切面组合设计。没有加喇叭确实是一大遗憾，但是我当时已经画板子画烦了，连主控也是用的现成的 ESP32-S3 核心板。后来有想法做一个全志 F1C100s 的 Linux 的升级版，但是博德之门 3 真的很好玩——豁免检定失败！（读到这句话的人立马下载博德之门 3）",
+    "copyEn": "Rachel is a cute little handheld game console. The whole “playing games” thing aside, it feels great in your hands. The shape was pretty obviously inspired by the GBA. This was my first time trying to model such a complex combination of angled surfaces in Fusion. I really wish I’d put in a speaker, but by then I was so sick of laying out PCBs that I even used an off-the-shelf ESP32-S3 board as the main controller. I later thought about building an upgraded version running Linux on an Allwinner F1C100s, but Baldur’s Gate 3 is just too much fun—Saving Throw Failed! (If you’re reading this, download Baldur’s Gate 3 right now.)",
     "drawing": "Rachel-axonometric.svg",
     "front": "Rachel-front.svg",
     "url": "https://github.com/Forairaaaaa/Rachel",
@@ -69,11 +81,13 @@
     "photos": [
       {
         "file": "rachel-console.jpg",
-        "alt": "Rachel 主菜单里选中的音乐应用。"
+        "alt": "Rachel 主菜单里选中的音乐应用。",
+        "altEn": "Rachel with Music selected between two lower icons in the launcher."
       },
       {
         "file": "rachel-zelda.jpg",
         "alt": "Rachel 和后面运行塞尔达传说的 Nintendo Switch。",
+        "altEn": "Rachel in front of a Nintendo Switch running The Legend of Zelda.",
         "fit": "contain"
       }
     ]
@@ -81,6 +95,7 @@
   {
     "name": "Phoebe",
     "copy": "Phoebe 是一块基于 ESP32-C6 的手表，使用了夏普的 1.26 英寸黑白 MLCD 屏幕。这个屏幕只在特定的角度好看，不对的角度怎么看都别扭，不好玩。我还尝试了线性马达、磁吸 USB 和 JS 脚本化表盘抽象等，不过整体还是有很多和之前项目重复的东西，最终没有继续完善专门做视频。根据动态记录，我当时好像在玩前端的动画，怪不得脚本语言选了 JS。",
+    "copyEn": "Phoebe is an ESP32-C6 watch with a 1.26-inch monochrome Sharp Memory LCD. The screen only looks good from certain angles. Get the angle wrong and it just looks off no matter how you look at it. No fun. I also experimented with a linear vibration motor, a magnetic USB connector and an abstraction for scripting watch faces in JavaScript. But overall, there was still a lot of overlap with my earlier projects, so I never got around to polishing up Phoebe and making a video just for it. Judging by my old posts, I was probably playing around with front-end animations back then. No wonder I picked JS as the scripting language.",
     "drawing": "Phoebe-axonometric.svg",
     "front": "Phoebe-front.svg",
     "url": "https://github.com/Forairaaaaa/Phoebe",
@@ -89,17 +104,20 @@
     "photos": [
       {
         "file": "phoebe-wrist.jpg",
-        "alt": "戴在手腕上的黑色 Phoebe，屏幕上排满了文字。"
+        "alt": "戴在手腕上的黑色 Phoebe，屏幕上排满了文字。",
+        "altEn": "The black Phoebe watch on a wrist, with text filling the display."
       },
       {
         "file": "phoebe-face.jpg",
-        "alt": "模拟器里的数字表盘和旁边的源代码。"
+        "alt": "模拟器里的数字表盘和旁边的源代码。",
+        "altEn": "A digital watch face in the simulator beside its source code."
       }
     ]
   },
   {
     "name": "Rebecca",
     "copy": "Rebecca 是一台基于树莓派 5 的小电脑，有三块屏幕。主屏是 3.92 英寸的 AMOLED 触摸屏，分辨率 1080 × 1240，左右两侧各有一块 1.69 英寸的 LCD 副屏，造型上参考了 Xbox Series X 和侧透明机箱。这是我第一次写内核驱动来调屏幕，莫名其妙就成功点亮了。触摸驱动倒是非常折磨，不过后面 @IcingTomato 帮我调好了，刚好可以专心玩丝之歌了。",
+    "copyEn": "Rebecca is a little computer built around a Raspberry Pi 5. It has three screens. The main one is a 3.92-inch AMOLED touchscreen with a resolution of 1080 × 1240, and there’s a 1.69-inch LCD on each side. I took design cues from the Xbox Series X and PC cases with clear side panels. This was my first time writing a kernel driver for a display, and somehow I got the screen to light up. The touch driver was a real pain, but @IcingTomato helped me get it working later on, just in time for me to focus on playing Silksong.",
     "drawing": "Rebecca-axonometric.svg",
     "front": "Rebecca-front.svg",
     "url": "https://github.com/Forairaaaaa/Rebecca",
@@ -108,38 +126,46 @@
     "photos": [
       {
         "file": "rebecca-display.jpg",
-        "alt": "Rebecca 的正面主屏和侧面副屏。"
+        "alt": "Rebecca 的正面主屏和侧面副屏。",
+        "altEn": "Rebecca with text on the front display and a smaller screen on the side."
       },
       {
         "file": "rebecca-case.jpg",
-        "alt": "白色的 Rebecca 和旁边用来对比大小的饮料罐。"
+        "alt": "白色的 Rebecca 和旁边用来对比大小的饮料罐。",
+        "altEn": "The white case and front screen next to a drinks can for scale."
       },
       {
         "file": "rebecca-video.jpg",
-        "alt": "Rebecca 在浏览器里播放视频，旁边放着小白杯。"
+        "alt": "Rebecca 在浏览器里播放视频，旁边放着小白杯。",
+        "altEn": "Rebecca playing a video in the browser next to a tiny white mug."
       },
       {
         "file": "rebecca-assembly.jpg",
         "alt": "拆下主屏的 Rebecca 和放在桌上的两块副屏。",
+        "altEn": "Rebecca with the front display removed and the two side screen modules on the table.",
         "fit": "contain"
       },
       {
         "file": "rebecca-monitor.jpg",
-        "alt": "主屏上的 Debian 系统信息和副屏上的 CPU 占用率。"
+        "alt": "主屏上的 Debian 系统信息和副屏上的 CPU 占用率。",
+        "altEn": "Debian system information on the front display and CPU usage on the exposed side display."
       },
       {
         "file": "rebecca-cartoon.jpg",
-        "alt": "透过深色侧板可以看到副屏播放的动画。"
+        "alt": "透过深色侧板可以看到副屏播放的动画。",
+        "altEn": "A cartoon playing on the small screen behind the tinted side panel."
       },
       {
         "file": "rebecca-tilt.jpg",
-        "alt": "倾斜 Rebecca，主屏和显示器上的黄色方块随之旋转。"
+        "alt": "倾斜 Rebecca，主屏和显示器上的黄色方块随之旋转。",
+        "altEn": "Tilting Rebecca rotates the yellow cube on both the handheld display and the monitor."
       }
     ]
   },
   {
     "name": "Regina",
     "copy": "Regina 是基于 ESP32-C6 的 BB 机造型的 Y2K 复古小设备，刻意选用了类似古早液晶屏的低分辨率 OLED 屏幕和富士相机上的大小拨轮设计。我用 Three.js 做了个很炫酷的网站来和 Regina 联调，其中大量使用了像素字体、火星文等元素来和设备风格相呼应。也是我第一次尝试用 Blender 来做设备结构渲染，做了一小段很好看的结构爆炸图动画。",
+    "copyEn": "Regina is a pager-shaped retro Y2K gadget built around the ESP32-C6. I picked a low-res OLED specifically because it looks like an old LCD. I borrowed the idea of two thumbwheels, one big and one small, from Fujifilm cameras. I built a pretty cool website with Three.js to test and debug Regina. To match the look of the device, I used lots of pixel fonts and “Martian script,” a playful way of writing Chinese online. This was also my first time using Blender to render a device’s internal structure. I made a short exploded-view animation of Regina, and it looked really good.",
     "drawing": "Regina-axonometric.svg",
     "front": "Regina-front.svg",
     "url": "https://github.com/Forairaaaaa/Regina",
@@ -148,42 +174,50 @@
     "photos": [
       {
         "file": "regina-case.jpg",
-        "alt": "粉色背景下，从两个角度看 Regina 的透明外壳和拨轮。"
+        "alt": "粉色背景下，从两个角度看 Regina 的透明外壳和拨轮。",
+        "altEn": "Two views of Regina’s transparent case and thumbwheels against a pink background."
       },
       {
         "file": "regina-message.jpg",
-        "alt": "Regina 屏幕上的消息、右侧的两个拨轮和下方的四个按键。"
+        "alt": "Regina 屏幕上的消息、右侧的两个拨轮和下方的四个按键。",
+        "altEn": "A message on Regina’s OLED, with two thumbwheels on the right and four buttons below."
       },
       {
         "file": "regina-spectrum.jpg",
-        "alt": "Regina 显示的频谱和后方显示器上的音乐播放器。"
+        "alt": "Regina 显示的频谱和后方显示器上的音乐播放器。",
+        "altEn": "A spectrum display on Regina with a music player on the monitor behind it."
       },
       {
         "file": "regina-enclosure.jpg",
-        "alt": "分开渲染的 Regina 前壳、电路板和背板。"
+        "alt": "分开渲染的 Regina 前壳、电路板和背板。",
+        "altEn": "Regina’s front shell, circuit board and back plate separated in a render."
       },
       {
         "file": "regina-exploded.jpg",
-        "alt": "透明外壳、按键、拨轮和电路板的爆炸图。"
+        "alt": "透明外壳、按键、拨轮和电路板的爆炸图。",
+        "altEn": "An exploded view of the clear enclosure, buttons, thumbwheels and board."
       }
     ]
   },
   {
     "name": "E-pico",
     "copy": "E-pico 是我刚尝试学 AD 时用来练手的小板子项目，没有太多好说的，就是常规的单片机最小系统设计。我只记得画到一半的时候已经想放弃，用回 KiCad 了。另外，这个板子出现在这里主要是因为图片小小的，排版会比较好看，嗯。",
+    "copyEn": "E-pico is a little board I made for practice when I first tried to learn Altium Designer. There’s not much to say about it. It’s just your typical bare-bones microcontroller circuit. All I remember is that halfway through laying out the board, I already wanted to give up and go back to KiCad. Also, this board is mostly here because the tiny picture makes the page look nicer. Yep.",
     "drawing": "E-pico-axonometric.svg",
     "front": "E-pico-front.svg",
     "url": "https://github.com/Forairaaaaa/E-pico",
     "photos": [
       {
         "file": "e-pico-board.jpg",
-        "alt": "E-pico 的电路板布局，两排排针之间是 USB-C 接口。"
+        "alt": "E-pico 的电路板布局，两排排针之间是 USB-C 接口。",
+        "altEn": "E-pico board layout with a USB-C connector and two rows of pins."
       }
     ]
   },
   {
     "name": "Chappie-II",
     "copy": "Chappie-II 是当时做完 Chappie 之后想做的升级版，就把之前没有的东西都一股脑塞进去，并尝试做得更小更薄。然后突然发现造型像个手表，就学了下在 Fusion 上做这种带曲面的结构设计，兼容了苹果的表带，最终打印的透明外壳也是非常果冻美丽。",
+    "copyEn": "Chappie-II is the upgrade I wanted to make after finishing Chappie. I crammed in everything the first one was missing and tried to make it smaller and thinner at the same time. Then I suddenly realized it looked like a watch, so I learned how to model that kind of curved case in Fusion and made it compatible with Apple Watch bands. The clear 3D-printed case looked great, too.",
     "drawing": "Chappie-II-axonometric.svg",
     "front": "Chappie-II-front.svg",
     "url": "https://github.com/Forairaaaaa/Chappie-II",
@@ -192,17 +226,20 @@
     "photos": [
       {
         "file": "chappie-ii-wrist.jpg",
-        "alt": "戴在手腕上的 Chappie-II 和触摸屏。"
+        "alt": "戴在手腕上的 Chappie-II 和触摸屏。",
+        "altEn": "The Chappie-II touchscreen on a wrist."
       },
       {
         "file": "chappie-ii-case.jpg",
-        "alt": "表壳侧面的按键和接口。"
+        "alt": "表壳侧面的按键和接口。",
+        "altEn": "The side button and port on the watch case."
       }
     ]
   },
   {
     "name": "A-Pocket",
     "copy": "A-Pocket 是一台基于全志 A133 的厚厚的小电脑。当时在淘宝上找到了一个很合适的 A133 邮票孔核心板，就想做成一个类似树莓派 CM 的 BTB 开发板。但是当时正值老头环发布，专业课当然是能逃必逃，完全没有 Linux 驱动的开发概念，就找了块特别垃圾的 LVDS 屏幕将就用了。最终成品是个看起来不错的小砖头。",
+    "copyEn": "A-Pocket is a chunky little computer built around an Allwinner A133. I found just the right castellated A133 module on Taobao and wanted to turn it into a dev board with board-to-board connectors like the ones on a Raspberry Pi Compute Module. But Elden Ring had just come out, so naturally, if I could skip a class in my major, I did. I had no clue how to write a Linux driver, so I made do with a really crappy LVDS screen. I ended up with a pretty good-looking little brick.",
     "drawing": "A-Pocket-axonometric.svg",
     "front": "A-Pocket-front.svg",
     "url": "https://github.com/Forairaaaaa/A-Pocket",
@@ -210,13 +247,15 @@
     "photos": [
       {
         "file": "a-pocket-case.jpg",
-        "alt": "A-Pocket 正面、背面和拆下后盖的渲染图。"
+        "alt": "A-Pocket 正面、背面和拆下后盖的渲染图。",
+        "altEn": "Render of A-Pocket from the front, the back and with the rear cover off."
       }
     ]
   },
   {
     "name": "Peak-T2",
     "copy": "Peak-T2 是我参考稚晖君的 Peak 并改成了 2 英寸触屏的小码表项目，当时试着移植 FASTSHIFT 的 X-TRACK 的固件，当然是失败告终。我只记得 GPS 模块很烂，信号特别差，一进饭堂就掉信号。",
+    "copyEn": "Peak-T2 is a little bike computer I based on Peng Zhihui’s Peak. I swapped the original display for a 2-inch touchscreen. I tried porting FASTSHIFT’s X-TRACK firmware to it. That failed, of course. All I remember is how crappy the GPS module was. Reception was so bad it would lose the signal the second I walked into the cafeteria.",
     "drawing": "Peak-T2-axonometric.svg",
     "front": "Peak-T2-front.svg",
     "url": "https://github.com/Forairaaaaa/Peak-T2",
@@ -225,13 +264,15 @@
     "photos": [
       {
         "file": "peak-t2-assembly.jpg",
-        "alt": "Peak-T2 的爆炸图，依次是屏幕、电路板和后盖。"
+        "alt": "Peak-T2 的爆炸图，依次是屏幕、电路板和后盖。",
+        "altEn": "Exploded render of Peak-T2 showing the display, circuit board and back cover."
       }
     ]
   },
   {
     "name": "E-LCD2",
     "copy": "E-LCD2 其实就是个带屏幕的核心板，至于为什么要做核心板，是因为这是毕业设计用的，电路上多了两个排针和排母，论文就多了好几百行。其实本来连屏幕都不需要，但是多了屏幕我又能编多好几个章节。就像现在这句话一样，其实什么都没说，但是在网站的造型上起到了非常大的作用。",
+    "copyEn": "E-LCD2 is really just a core board with a screen. Why make a core board? Well, it was for my final-year project. Adding two pin headers and their matching sockets to the circuit bought me a few hundred extra lines in my thesis. I didn’t really need the screen in the first place, but adding it meant I could squeeze in another few chapters. It’s like this very sentence, which doesn’t really say anything but does wonders for the layout of this website.",
     "drawing": "E-LCD2-axonometric.svg",
     "front": "E-LCD2-front.svg",
     "url": "https://github.com/Forairaaaaa/E-LCD2",
@@ -239,33 +280,39 @@
     "photos": [
       {
         "file": "e-lcd2-display.jpg",
-        "alt": "E-LCD2 通过 USB 连接播放视频。"
+        "alt": "E-LCD2 通过 USB 连接播放视频。",
+        "altEn": "E-LCD2 playing a video over a USB connection."
       },
       {
         "file": "e-lcd2-board.jpg",
-        "alt": "E-LCD2 背面的 ESP32 模组、按键和 USB-C 接口。"
+        "alt": "E-LCD2 背面的 ESP32 模组、按键和 USB-C 接口。",
+        "altEn": "The ESP32 module, buttons and USB-C port on the back of E-LCD2."
       }
     ]
   },
   {
     "name": "Lucy",
     "copy": "Lucy——有段时间我特别沉迷 CS 上的各种 design patterns，以及像 C#、Rust、JavaScript 等不同语言的设计，就尝试开发个原生 WinUI 3 的简单串口监视器。发现写起来非常无聊枯燥后就摆烂了，改成以界面好看为重点。VS 一定是最难用的 IDE。",
+    "copyEn": "Lucy came out of a phase when I was obsessed with all sorts of design patterns and how languages like C#, Rust and JavaScript were designed. So I tried building a simple native serial monitor with WinUI 3. Once I realized how mind-numbingly boring it was to write, I stopped trying and just focused on making the UI look good. Visual Studio has got to be the most painful IDE to use.",
     "drawing": "Lucy.svg",
     "url": "https://github.com/Forairaaaaa/Lucy",
     "photos": [
       {
         "file": "lucy-dark.png",
-        "alt": "Lucy 深色主题的串口接收区。"
+        "alt": "Lucy 深色主题的串口接收区。",
+        "altEn": "The receive panel in Lucy’s dark theme."
       },
       {
         "file": "lucy-light.png",
-        "alt": "浅色主题下的同一段串口输出。"
+        "alt": "浅色主题下的同一段串口输出。",
+        "altEn": "The same serial output in the light theme."
       }
     ]
   },
   {
     "name": "Ruby",
     "copy": "Ruby 是一只十二自由度的舵机机器狗，那时候我天天在 B 站上面刷波士顿动力的仿生机器人视频，就特别想做一个小小的机器狗。我不会设计那种特别复杂的机构，所以选择了相对简单直接的并联臂，并使用了大量的平面件来组合，就像小时候玩的雪花片积木和木制拼插玩具。运动算法上只用到了 8 个自由度，因为我只找到了单腿逆解并且我能看懂的论文。让我放弃巫师 3 DLC 去学习线性代数是不可能的。",
+    "copyEn": "Ruby is a servo-driven robot dog with twelve degrees of freedom. Back then I’d binge-watch videos of Boston Dynamics’ biomimetic robots on Bilibili every day, and I really wanted to build a tiny robot dog of my own. I didn’t know how to design anything too complicated, so I went with a simple parallel linkage and put the whole thing together out of flat pieces, like the interlocking snowflake blocks and slot-together wooden toys I played with as a kid. My gait algorithm only uses eight of those degrees of freedom because the only papers I could find and actually understand were about inverse kinematics for a single leg. There was no way I was giving up The Witcher 3 DLC to study linear algebra.",
     "drawing": "Ruby-Robot-Dog.svg",
     "front": "Ruby-Robot-Dog-front.svg",
     "url": "https://github.com/Forairaaaaa/Ruby-Robot-Dog",
@@ -274,99 +321,120 @@
     "photos": [
       {
         "file": "ruby-trot.jpg",
-        "alt": "靠四组黑色连杆站立的 Ruby。"
+        "alt": "靠四组黑色连杆站立的 Ruby。",
+        "altEn": "Ruby standing on four pairs of black linkages."
       },
       {
         "file": "ruby-side.jpg",
-        "alt": "从侧下方看 Ruby 的腿部连杆和顶部电池。"
+        "alt": "从侧下方看 Ruby 的腿部连杆和顶部电池。",
+        "altEn": "A low side view of Ruby’s leg linkages with the battery on top."
       },
       {
         "file": "ruby-battery.jpg",
-        "alt": "从上方看两排髋关节舵机之间的电池。"
+        "alt": "从上方看两排髋关节舵机之间的电池。",
+        "altEn": "Ruby’s battery between the two rows of hip servos, seen from above."
       },
       {
         "file": "ruby-folded.jpg",
-        "alt": "贴着机身折叠起来的舵机和连杆。"
+        "alt": "贴着机身折叠起来的舵机和连杆。",
+        "altEn": "The servos and linkages folded up against the chassis."
       },
       {
         "file": "ruby-boards.jpg",
-        "alt": "笔记本电脑上放着几块带白色接口的黑色电路板。"
+        "alt": "笔记本电脑上放着几块带白色接口的黑色电路板。",
+        "altEn": "A set of small black circuit boards with white connectors on a laptop."
       },
       {
         "file": "ruby-controller.jpg",
-        "alt": "笔记本键盘上的 ESP32 主控板。"
+        "alt": "笔记本键盘上的 ESP32 主控板。",
+        "altEn": "The ESP32 controller board on a laptop keyboard."
       },
       {
         "file": "ruby-servos.jpg",
-        "alt": "机架上的舵盘、主控板和散开的排线。"
+        "alt": "机架上的舵盘、主控板和散开的排线。",
+        "altEn": "A close view of the servo horns, controller and loose cables on Ruby’s frame."
       },
       {
         "file": "ruby-wiring.jpg",
-        "alt": "手里拿着露出线束和舵机线的 Ruby。"
+        "alt": "手里拿着露出线束和舵机线的 Ruby。",
+        "altEn": "A hand holding Ruby with the wiring harness and servo cables exposed."
       },
       {
         "file": "ruby-chassis.jpg",
-        "alt": "从上方看机架内部和走线。"
+        "alt": "从上方看机架内部和走线。",
+        "altEn": "A view down into the chassis and wiring."
       }
     ]
   },
   {
     "name": "RidgeDash",
     "copy": "RidgeDash 是一个类登山赛车的像素风横版驾驶小游戏。没有什么特别的，倒是贴图素材都是用 Figma 画的，可能是用鼠标反复拉矩形有一种特别的禅意。最后细化打磨的时候确实很好玩，融合了很多游戏的机制和反馈，能看到动物井、小丑牌、地铁跑酷、滑雪大冒险的影子。",
+    "copyEn": "RidgeDash is a little side-scrolling driving game with pixel art, a bit like Hill Climb Racing. Nothing particularly special about it. I did draw all the sprites in Figma, though. Maybe there’s something oddly zen about dragging out rectangle after rectangle with a mouse. Tweaking and polishing all the little details at the end was actually a lot of fun. I mixed in mechanics and feedback from a bunch of games, so you can see bits of Animal Well, Balatro, Subway Surfers, and Ski Safari.",
     "drawing": "RidgeDash.svg",
     "url": "https://github.com/Forairaaaaa/RidgeDash",
     "video": "https://www.bilibili.com/video/BV1tcNZ6xEhe",
     "photos": [
       {
         "file": "ridgedash-night.jpg",
-        "alt": "弯月下，紫色小车正在爬坡。"
+        "alt": "弯月下，紫色小车正在爬坡。",
+        "altEn": "A purple car climbs a hill under a crescent moon."
       },
       {
         "file": "ridgedash-snow.jpg",
-        "alt": "行驶在雪山公路上的小车。"
+        "alt": "行驶在雪山公路上的小车。",
+        "altEn": "The car on a snowy mountain road."
       },
       {
         "file": "ridgedash-desert.jpg",
-        "alt": "小车在沙漠里跃向一串金币。"
+        "alt": "小车在沙漠里跃向一串金币。",
+        "altEn": "A jump towards a trail of coins in the desert."
       },
       {
         "file": "ridgedash-flip.jpg",
-        "alt": "夜间关卡中，小车腾空获得两周翻转奖励。"
+        "alt": "夜间关卡中，小车腾空获得两周翻转奖励。",
+        "altEn": "The car in midair on a night run with a double flip bonus."
       }
     ]
   },
   {
     "name": "Hollow Knight Movement",
     "copy": "Hollow Knight Movement——没有人会在通关空洞骑士后不爱上下劈（暴论）。我尝试在 Godot 上复刻了空洞骑士的各种 movement、attack 和技能。手感打磨和数值设计确实是大学问。",
+    "copyEn": "Hollow Knight Movement—Nobody beats Hollow Knight without falling in love with pogoing (hot take). I tried to recreate the game’s movement, attacks and abilities in Godot. There’s a whole science to getting the feel right and tuning all those numbers.",
     "drawing": "Movement.svg",
     "url": "https://github.com/Forairaaaaa/make-my-own-hollow-knight",
     "video": "https://www.bilibili.com/video/BV1U2PmeDE12",
     "photos": [
       {
         "file": "movement-jump.png",
-        "alt": "白色矩形在悬墙和两块浮台之间跳跃。"
+        "alt": "白色矩形在悬墙和两块浮台之间跳跃。",
+        "altEn": "A white rectangle jumps between a wall and two floating platforms."
       },
       {
         "file": "movement-wall.png",
-        "alt": "贴着墙的右侧向下滑。"
+        "alt": "贴着墙的右侧向下滑。",
+        "altEn": "Sliding down the right side of the wall."
       },
       {
         "file": "godot-downstrike.gif",
-        "alt": "连续两次下劈爬虫反弹，随后落到平台上。"
+        "alt": "连续两次下劈爬虫反弹，随后落到平台上。",
+        "altEn": "Two downward strikes bounce the player off a Crawlid and onto a platform."
       },
       {
         "file": "godot-dash-slash.gif",
-        "alt": "冲刺时横劈命中爬虫，后退落地。"
+        "alt": "冲刺时横劈命中爬虫，后退落地。",
+        "altEn": "A dash slash hits a Crawlid. The player recoils and lands."
       },
       {
         "file": "godot-spell.png",
-        "alt": "Godot 的碰撞视图中，红色法术飞向复仇蝇的圆形侦测区，左侧平台上有一只爬虫。"
+        "alt": "Godot 的碰撞视图中，红色法术飞向复仇蝇的圆形侦测区，左侧平台上有一只爬虫。",
+        "altEn": "Godot’s collision view shows a red spell heading into a Vengefly’s detection circle, with a Crawlid on the left platform."
       }
     ]
   },
   {
     "name": "M.2 Core",
     "copy": "M.2 Core 是基于 M.2 接口的 STM32F103C8T6 核心板，灵感来自赛博朋克 2077 里的 Relic 概念。看了之后就很想做一些带金手指、非常有 chip 感的小板子。除了 STM32 外，还做了 OLED 屏幕和 USB-C 转串口的同概念板子。说“不好焊接”当然只是随便编的借口，帅就完事了。",
+    "copyEn": "M.2 Core is an STM32F103C8T6 module that plugs into an M.2 slot. I got the idea from the Relic in Cyberpunk 2077. As soon as I saw it, I wanted to make some tiny boards with gold edge contacts and that same “chip” vibe. I also made an OLED display module and a USB-C to serial adapter in the same style. Of course, “it’s too hard to solder” was just an excuse I made up. Looking cool was the whole point.",
     "drawing": "M2-axonometric.svg",
     "front": "M2-front.svg",
     "url": "https://gitee.com/forairaaaaa/M.2-M-KEY",
@@ -375,25 +443,30 @@
     "photos": [
       {
         "file": "m2-stm32.jpg",
-        "alt": "竖放的 STM32 核心板，可以看到复位按键、两颗晶振和 M-Key 金手指。"
+        "alt": "竖放的 STM32 核心板，可以看到复位按键、两颗晶振和 M-Key 金手指。",
+        "altEn": "The upright STM32 board with its reset button, two crystals and M-key edge connector."
       },
       {
         "file": "m2-oled.jpg",
-        "alt": "放在裸板上的 OLED 模块，旁边有两根铜柱。"
+        "alt": "放在裸板上的 OLED 模块，旁边有两根铜柱。",
+        "altEn": "The OLED module on a bare circuit board beside two brass standoffs."
       },
       {
         "file": "m2-breakout.jpg",
         "alt": "白色测试底板上的 STM32 核心板，旁边的 OLED 屏幕上有三个 B 站图标。",
+        "altEn": "The STM32 module on a white test board. The OLED next to it shows three BiliBili icons.",
         "fit": "contain"
       },
       {
         "file": "m2-display.jpg",
         "alt": "OLED 模块和它在硬盘盘片上的倒影。",
+        "altEn": "The OLED module reflected in a hard drive platter.",
         "fit": "contain"
       },
       {
         "file": "m2-usb.jpg",
         "alt": "USB-C 转串口模块的三维视图，可以看到 CH340N 和收发指示灯。",
+        "altEn": "A rendering of the USB-C serial module showing the CH340N and the transmit and receive LEDs.",
         "fit": "contain"
       }
     ],

@@ -87,6 +87,10 @@ export async function helloStream(page: HTMLElement) {
   const tracking = Number(style.getPropertyValue('--copy-tracking'))
   const font = style.getPropertyValue('--copy-weight') + ' ' + 100*scale + 'px ' + style.fontFamily
   const titleFont = 'italic 700 100px ' + getComputedStyle(stream.querySelector('em')!).fontFamily
+  const englishScale = Number(style.getPropertyValue('--english-scale'))
+  const englishFont = '400 ' + 100*englishScale + 'px ' + style.getPropertyValue('--english')
+  // In Departure Mono the ellipsis, hyphen and letters share one advance.
+  const cell = layoutNextRichInlineLineRange(prepareRichInline([{text:'…',font:englishFont}]),1000)!.width
   const segmenter = new Intl.Segmenter('zh-CN',{granularity:'word'})
   function prepare(node: HTMLElement) {
     const runs = Array.from(node.childNodes, part => ({
@@ -96,7 +100,12 @@ export async function helloStream(page: HTMLElement) {
     }))
     // Prefer whole words where the drawings leave only a few characters per line.
     const words = runs.map(run=>new Set(Array.from(segmenter.segment(run.text),p=>p.index+p.segment.length)))
-    return {node, runs, words, text:prepareRichInline(runs), source:node.textContent!}
+    const body = node.dataset.copyEn!
+    const english = {
+      text:prepareRichInline([runs[0],{text:body,font:englishFont}]),
+      source:runs[0].text+body,
+    }
+    return {node, runs, words, text:prepareRichInline(runs), source:node.textContent!, english}
   }
   const projects = Array.from(stream.querySelectorAll<HTMLElement>('[data-project]'), (item,index) => ({
     index, name:item.dataset.project!, image:item.querySelector('img')!, copy:prepare(item.querySelector('p')!),
@@ -116,8 +125,10 @@ export async function helloStream(page: HTMLElement) {
   const brush = paperBrush()
   let lines: PrintedPiece[] = []
   let em = 1, origin = 0
+  let redraw: (() => void) | undefined
 
   function typeset() {
+    const passages: Array<(english:boolean) => void> = []
     const css = getComputedStyle(stream)
     const unit = sheet.clientWidth / 100
     em = parseFloat(css.fontSize)
@@ -125,7 +136,6 @@ export async function helloStream(page: HTMLElement) {
     const size = em / unit
     const leading = size*1.34
     const columns = Number(css.getPropertyValue('--columns'))
-    lines = []
     // Keep the portrait, links, captions and plates in sheet coordinates.
     const spread = sheet.getBoundingClientRect()
     const portrait = sheet.querySelector<HTMLElement>('.portrait')!
@@ -360,8 +370,6 @@ export async function helloStream(page: HTMLElement) {
     }
 
     function passage(copy: ReturnType<typeof prepare>, column:number, top:number) {
-      const {node,runs,text,source} = copy
-      const content = document.createDocumentFragment()
       let rows = compose(copy,column,top)
       // If the two would run side by side for too long, give Regina the
       // full measure over a few lines and let Peak follow underneath.
@@ -369,25 +377,71 @@ export async function helloStream(page: HTMLElement) {
         besidePeak = false
         rows = compose(copy,column,top)
       }
+      // The Chinese edition determines every line slot and the next plate's
+      // position. The English excerpt can end early but cannot add a row.
+      const lastRow = rows.at(-1)
+      if (!lastRow) return top
+      end = Math.max(lastRow.y + lastRow.height,end)
+      passages.push(english => print(copy,column,rows,english))
+      return lastRow.y + lastRow.height + .68*size
+    }
+
+    function print(copy: ReturnType<typeof prepare>, column: number, rows: ReturnType<typeof compose>, english: boolean) {
+      const {node} = copy
+      const {text,source} = english ? copy.english : copy
+      const content = document.createDocumentFragment()
+      const lastRow = rows.at(-1)
+      const bodySize = size*(english ? englishScale : scale)
       let offset = 0, previous = 0
-      for (const [i,{range,a,b,y,height,leftCut,rightCut}] of rows.entries()) {
+      let cursor: RichInlineLineRange['end'] | undefined
+      for (const [i,box] of rows.entries()) {
+        const {a,b,y,height,leftCut,rightCut} = box
+        let range = box.range
+        let clipped = false
+        if (english) {
+          const limit = (b-a)/size*100
+          const next = layoutNextRichInlineLineRange(text,limit,cursor)
+          if (!next) break
+          clipped = box === lastRow && next.end.itemIndex < 2
+          range = next
+          if (clipped) range = layoutNextRichInlineLineRange(text,limit-cell,cursor)!
+          else if (next.end.graphemeIndex) {
+            // Only hyphenate when an entire slot is narrower than the word.
+            const point = source.slice(offset).match(/^ ?(develop|castel|specifi|thumb)/)?.[1].length
+            const count = Math.min(point ?? Infinity,next.end.graphemeIndex-2)
+            range = layoutNextRichInlineLineRange(text,(count+.5)*cell,cursor)!
+          }
+          cursor = range.end
+        }
         const row = document.createElement('span')
         row.className = 'stream-line'
         const line = materializeRichInlineLineRange(text,range)
+        const tail = line.fragments.at(-1)!
+        if (clipped) {
+          // Leave a clean ending instead of e.g. “FASTSHIFT’s X-…” or “motor, a…”.
+          const value = tail.text.trimEnd()
+          tail.text = value.replace(/ (?:\S+-|a|an|the|I)$/, '').replace(/[.,:;!?-]+$/, '')+'…'
+          line.width += (tail.text.length-value.length)*cell
+        } else if (english && line.end.graphemeIndex) {
+          // Keep the visible hyphen out of the original word in the DOM.
+          line.width += cell
+          row.dataset.hyphen = ''
+        }
         for (const part of line.fragments) {
           if (part.gapBefore) row.append(' ')
-          if (runs[part.itemIndex].font === font) row.append(part === line.fragments.at(-1) ? part.text.trimEnd() : part.text)
+          if (part.itemIndex !== 0) row.append(part === tail ? part.text.trimEnd() : part.text)
           else {
             const accent = document.createElement('em')
             accent.textContent = part.text
             row.append(accent)
           }
         }
-        const remaining = b-a-line.width*size/100
-        const last = line.end.itemIndex === runs.length
+        const length = line.width*size/100
+        const remaining = b-a-length
+        const last = box === lastRow || (english && line.end.itemIndex === 2)
         const bodyLength = row.textContent.length-(row.querySelector('em')?.textContent.length ?? 0)
-        const extra = bodyLength ? Math.min(last ? .014 : .046,Math.max(0,remaining)/(bodyLength*size*scale)) : 0
-        const w = line.width*size/100 + extra*bodyLength*size*scale
+        const extra = bodyLength ? Math.min(english ? .018 : last ? .014 : .046,Math.max(0,remaining)/(bodyLength*bodySize)) : 0
+        const w = length + extra*bodyLength*bodySize
         // Pull the line at the portrait corner towards the caption.
         // The two halves of a split line lean towards the same stroke.
         let align = leftCut === rightCut ? .3 : leftCut ? .35 : .14
@@ -401,7 +455,7 @@ export async function helloStream(page: HTMLElement) {
           previous = Math.min(previous,a+.25*size)
         const x = last ? Math.max(a,Math.min(b-w,previous)) : a+(b-a-w)*align
         previous = x
-        row.style.cssText = `left:${x}%;top:${y}cqw;letter-spacing:${tracking+extra}em`
+        row.style.cssText = `left:${x}%;top:${y}cqw;letter-spacing:${(english ? 0 : tracking)+extra}em`
         // A wrap at a hyphen keeps the original word intact for readers.
         if (source[offset] === ' ') {
           content.append(' ')
@@ -409,13 +463,10 @@ export async function helloStream(page: HTMLElement) {
         }
         offset += row.textContent.length
         content.append(row)
-        end = Math.max(y + height, end)
         lines.push({node:row, left:x/size, edge:(x+w)/size, y:(y+height/2)/size,
           push:new Spring(0), turn:new Spring(0)})
       }
       node.replaceChildren(content)
-      const last = rows.at(-1)
-      return last ? last.y + last.height + .68*size : top
     }
 
     if (columns === 4) {
@@ -508,6 +559,12 @@ export async function helloStream(page: HTMLElement) {
       }
     }
     sheet.style.height = (end+size*(columns === 4 ? 1.35 : 2.2))*unit + 'px'
+    redraw = () => {
+      const english = document.documentElement.lang === 'en'
+      lines = []
+      for (const paint of passages) paint(english)
+    }
+    redraw()
   }
 
   let moving = false
@@ -601,4 +658,8 @@ export async function helloStream(page: HTMLElement) {
   document.fonts.addEventListener('loadingdone',layout)
   reduced.addEventListener('change',stop)
   document.addEventListener('visibilitychange',stop)
+  return () => {
+    stop()
+    redraw?.()
+  }
 }

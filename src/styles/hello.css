@@ -8,6 +8,7 @@
   --copy-scale: .89;
   --copy-weight: 450;
   --copy-tracking: .045;
+  --english-scale: .8;
 }
 #hello .spread {
   position: relative;
@@ -98,6 +99,30 @@
   text-rendering: geometricPrecision;
 }
 .profile small { position: relative; width: max-content; line-height: 1.18 }
+/* The Chinese note holds the measure so the arrows and neighbouring type stay put. */
+:root:lang(en) .profile small::before { content: attr(data-measure); visibility: hidden }
+:root:lang(en) .note-copy {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  line-height: inherit;
+  white-space: nowrap;
+}
+:root:lang(en) :is(.name-note,.portrait-note) .note-copy { left: auto; right: 0 }
+:root:lang(en) :is(.note-copy,.stream-line) {
+  font-family: var(--english);
+  font-size: calc(var(--type) * var(--english-scale));
+  font-weight: 400;
+  letter-spacing: normal;
+}
+@media (width >= 64rem), (36rem <= width < 47rem), (30rem <= width < 36rem) and (height < 30rem) {
+  :root:lang(en) .portrait-note .note-copy { width: max(100%, 7.1ch); white-space: normal }
+}
+@media (width < 40rem), (64rem <= width < 80rem) {
+  .note-intro { display: none }
+  :root:lang(en) .note-copy::first-letter { text-transform: uppercase }
+}
 .profile small svg { position: absolute; width: 1.15em; color: #929295; overflow: visible }
 .portrait-mark { position: relative }
 .profile .portrait-note {
@@ -213,6 +238,7 @@ p .unit { white-space: nowrap }
 /* The grain lifts ink from the type without taking its pointer events. */
 .spread > .ink-dust { z-index: 3 }
 .stream-line em { font-size: var(--type); letter-spacing: normal }
+.stream-line[data-hyphen]::after { content: '-' }
 
 @media (width >= 64rem) {
   #hello { --lift: min(.75vw, 1rem) }

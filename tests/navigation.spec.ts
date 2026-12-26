@@ -170,6 +170,10 @@ test('Escape takes the closed menu cards out of the tab order immediately', asyn
   await page.keyboard.press(tabKey(browserName))
   await expect(page.locator('.project-card').first()).toBeFocused()
   await page.keyboard.press('Escape')
+  for (const name of ['中文','English']) {
+    await page.keyboard.press(tabKey(browserName))
+    await expect(page.getByRole('button',{name,exact:true})).toBeFocused()
+  }
   await page.keyboard.press(tabKey(browserName))
   await expect(page.locator('main :focus')).toHaveCount(1)
   await summary.press('Enter')
