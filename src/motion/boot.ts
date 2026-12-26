@@ -1,14 +1,10 @@
 import { reduced } from './preferences'
 
-// Run once, after the lines have their final positions. A restored scroll
-// offset, late module, or reduced-motion preference opens the printed page.
+// Run at the top once the type and visible drawings are ready.
 export function boot(page: HTMLElement) {
-  const sheet = page.querySelector<HTMLElement>('.spread')!
-  if (document.hidden || !document.documentElement.classList.contains('typesetting')) return
-  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-  if (navigation?.type === 'reload') window.scrollTo({top:0, behavior:'instant'})
   if (reduced.matches || window.scrollY) return
 
+  const sheet = page.querySelector<HTMLElement>('.spread')!
   sheet.dataset.boot = ''
   // Let the ink follow the rising copy inside the already opening frames.
   const plates = Array.from(sheet.querySelectorAll<HTMLElement>('[data-project]'), project => {
@@ -33,7 +29,7 @@ export function boot(page: HTMLElement) {
 
   const entrances = sheet.getAnimations({subtree:true}).filter(a => a instanceof CSSAnimation)
   void Promise.allSettled(entrances.map(a => a.finished)).then(finish)
-  // Returning to zero on reload also queues a scroll event.
+  // Some browsers restore the reading position after the first layout.
   window.addEventListener('scroll', () => { if (window.scrollY) finish() }, {signal, passive:true})
   for (const event of ['resize', 'pointerdown', 'focusin', 'pagehide']) {
     window.addEventListener(event, finish, {signal, passive:true})

@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import projects from '../src/projects.json' with { type: 'json' }
 
-const drawing = (page: Page, name: string) => page.getByRole('button', {name:'View ' + name, exact:true})
+const drawing = (page: Page, name: string) => page.getByRole('button', {name:'查看 ' + name, exact:true})
 
 async function ready(page: Page) {
   await page.goto('./')
@@ -49,7 +49,9 @@ test('clicking a project name or its prose advances just the drawing in its fram
   const point = () => art.evaluate(el => el.style.translate.split(' ').map(parseFloat))
   const distances = []
   await expect(art).not.toHaveCSS('translate','none')
+  await expect(frame).toHaveCSS('cursor','pointer')
   for (const target of [project.locator('em'), project.locator('.stream-line').nth(1)]) {
+    await expect(target).toHaveCSS('cursor','default')
     const [x,y] = await point()
     const rect = (await target.boundingBox())!
     await page.mouse.click(rect.x+rect.width/2, rect.y+rect.height/2)
@@ -80,9 +82,15 @@ test('each cue draws one fan on the corresponding frame, then clears the marks',
       return Array.from({length:3}, () => {
         node.click()
         const fan = document.querySelector<SVGSVGElement>(parent+' .hint-rays')!
-        return {angle:fan.style.rotate, paths:fan.childElementCount, active:fan.getAnimations({subtree:true}).length}
+        const box = fan.parentElement!.getBoundingClientRect()
+        const gap = Math.min(...Array.from(fan.querySelectorAll('path'), path => {
+          const {x,y} = path.getPointAtLength(0).matrixTransform(path.getScreenCTM()!)
+          return Math.max(box.left-x,x-box.right,box.top-y,y-box.bottom)
+        }))
+        return {angle:fan.style.rotate, paths:fan.childElementCount, active:fan.getAnimations({subtree:true}).length, gap}
       })
     },frame)
+    if (frame === '.portrait') expect(Math.min(...cues.map(cue=>cue.gap))).toBeGreaterThan(8)
     expect(cues.every(cue=>cue.paths===3 && cue.active===3)).toBe(true)
     expect(new Set(cues.map(cue=>cue.angle)).size).toBeGreaterThan(1)
     await expect(marks).toHaveCount(1)
@@ -128,8 +136,10 @@ test('each sheet reuses the spread copy and loads only its own photos and source
     const opening = await paper.locator('p').evaluate(p => {
       const title = p.querySelector('em')!.getBoundingClientRect()
       const text = document.createRange()
-      text.selectNodeContents(p.lastChild!)
-      const [first, second] = text.getClientRects()
+      text.selectNodeContents(p)
+      text.setStartAfter(p.querySelector('em')!)
+      const [first, ...rest] = text.getClientRects()
+      const second = rest.find(r => r.top > first.top + first.height / 2)!
       return {gap:first.left-title.right, inset:first.top-title.top, indent:second.left-title.left}
     })
     expect(opening.gap).toBeGreaterThan(0)
@@ -142,22 +152,24 @@ test('each sheet reuses the spread copy and loads only its own photos and source
     await expect(photos).toHaveCount(total)
     await expect(paper.locator('img:visible')).toHaveAttribute('alt',album[0].alt)
     await expect(paper.locator('.photo-nav span')).toHaveText('1 / ' + total)
+    await expect(paper.locator('.photo-nav button:visible')).toHaveCount(0)
     const flat = photos.last()
-    await expect(flat).toHaveAttribute('alt',name + ', front view')
+    await expect(flat).toHaveAttribute('alt',name + ' 正面图')
     await expect(flat).toHaveAttribute('src',new RegExp((front ?? art).slice(0,-4)))
     await page.keyboard.press('ArrowLeft')
     await expect(flat).toBeVisible()
     await page.keyboard.press('ArrowLeft')
     if (front) {
       const angled = photos.nth(album.length)
-      await expect(angled).toHaveAttribute('alt',name + ', axonometric view')
+      await expect(angled).toHaveAttribute('alt',name + ' 轴侧图')
       await expect(angled).toHaveAttribute('src',new RegExp(art.slice(0,-4)))
       await expect(angled).toBeVisible()
     } else {
       await expect(paper.locator('img:visible')).toHaveAttribute('alt',album.at(-1)!.alt)
     }
     expect(await paper.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).toEqual([video,url,hardware].filter(Boolean))
-    const labels = video ? ['BiliBili', 'GitHub'] : ['GitHub']
+    const repo = name === 'M.2 Core' ? 'Gitee' : 'GitHub'
+    const labels = video ? ['BiliBili',repo] : [repo]
     if (hardware) labels.push('OSHWHub')
     await expect(paper.locator('a')).toHaveText(labels)
     await expect(paper.locator('a > svg:first-child')).toHaveCount(labels.length)
@@ -215,18 +227,18 @@ test('photo navigation wraps in both directions, stays on the paper and resets o
   const album = projects.find(x=>x.name==='Monica')!.photos
   await open.click()
   const frame = await photo.boundingBox()
-  await page.getByRole('button',{name:'Previous photo'}).click()
-  await expect(photo).toHaveAttribute('alt','Monica, front view')
+  await page.getByRole('button',{name:'上一张图片',exact:true}).click()
+  await expect(photo).toHaveAttribute('alt','Monica 正面图')
   await expect(photo).toHaveCSS('object-fit','contain')
   await expect(counter).toHaveText('6 / 6')
   await page.keyboard.press('ArrowLeft')
-  await expect(photo).toHaveAttribute('alt','Monica, axonometric view')
+  await expect(photo).toHaveAttribute('alt','Monica 轴侧图')
   await expect(counter).toHaveText('5 / 6')
   await page.keyboard.press('ArrowRight')
   await page.keyboard.press('ArrowRight')
   await expect(photo).toHaveAttribute('alt',album[0].alt)
   await expect(counter).toHaveText('1 / 6')
-  await page.getByRole('button',{name:'Next photo'}).click()
+  await page.getByRole('button',{name:'下一张图片',exact:true}).click()
   await expect(photo).toHaveAttribute('alt',album[1].alt)
   await expect(counter).toHaveText('2 / 6')
   expect(await photo.boundingBox()).toEqual(frame)
@@ -283,7 +295,7 @@ test('the hovered edge turns a slide and the centre enlarges it without losing t
   await expect(counter).toHaveText('2 / 6')
   await expect(preview).toBeHidden()
   await zoom.click()
-  await expect(preview).toHaveAccessibleName('Monica image preview')
+  await expect(preview).toHaveAccessibleName('Monica 图片预览')
   expect((await zoom.boundingBox())!.width).toBeGreaterThan(box.width)
   await expect(preview.locator('[aria-live]')).toHaveText('2 / 6')
   await left.hover()
@@ -292,7 +304,7 @@ test('the hovered edge turns a slide and the centre enlarges it without losing t
   await left.click()
   await expect(counter).toHaveText('1 / 6')
   await page.keyboard.press('ArrowLeft')
-  await expect(preview.locator('img:visible')).toHaveAttribute('alt','Monica, front view')
+  await expect(preview.locator('img:visible')).toHaveAttribute('alt','Monica 正面图')
   await page.keyboard.press('Escape')
   await expect(preview).toBeHidden()
   await expect(zoom).toBeFocused()
@@ -334,7 +346,7 @@ test('interrupting enlargement returns from the current size and keeps the sheet
   await expect(page.locator('.photo-preview')).toBeHidden()
   await expect(zoom).toBeFocused()
   await page.keyboard.press('ArrowLeft')
-  await expect(leaf.locator('img:visible')).toHaveAttribute('alt','Monica, front view')
+  await expect(leaf.locator('img:visible')).toHaveAttribute('alt','Monica 正面图')
   await zoom.click()
   const preview = page.locator('.photo-preview')
   await preview.evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)))
@@ -350,10 +362,10 @@ test('a missing photo falls back to the drawing without hiding the links or rema
   await ready(page)
   await drawing(page,'Monica').click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('img:visible')).toHaveAttribute('alt','Monica illustration')
+  await expect(dialog.locator('img:visible')).toHaveAttribute('alt','Monica 插图')
   await expect(dialog.locator('img:visible')).toHaveAttribute('src',/Monica-axonometric/)
   await expect(dialog.getByRole('link')).toHaveCount(3)
-  await dialog.getByRole('button',{name:'Next photo'}).click()
+  await dialog.getByRole('button',{name:'下一张图片',exact:true}).click()
   await expect(dialog.locator('img:visible')).not.toHaveClass('fallback')
 })
 
@@ -370,7 +382,15 @@ test('phone taps keep the spread in place and the paper readable across rotation
   const photos = projects.find(project=>project.name === 'Ruby')!.photos
   const total = photos.length + 2
   const shown = paper.locator('img:visible')
-  await page.getByRole('button',{name:'Next photo'}).tap()
+  await expect(paper.locator('.photo-nav button:visible')).toHaveCount(0)
+  const swipeNext = async () => {
+    const {x,y,width,height} = (await paper.locator('figure').boundingBox())!
+    await page.mouse.move(x+width*.8,y+height/2)
+    await page.mouse.down()
+    await page.mouse.move(x+width*.2,y+height/2,{steps:6})
+    await page.mouse.up()
+  }
+  await swipeNext()
   await expect(shown).toHaveAttribute('alt',photos[1].alt)
   await expect(paper.locator('[aria-live]')).toHaveText('2 / ' + total)
   const preview = page.locator('.photo-preview')
@@ -391,7 +411,7 @@ test('phone taps keep the spread in place and the paper readable across rotation
     await expect(shown).toHaveAttribute('alt',photos[2].alt)
     await expect(paper.locator('[aria-live]')).toHaveText('3 / ' + total)
     await expect(preview).toBeHidden()
-    await page.getByRole('button',{name:'Next photo'}).tap()
+    await swipeNext()
     await expect(shown).toHaveAttribute('alt',photos[3].alt)
     await expect(paper.locator('[aria-live]')).toHaveText('4 / ' + total)
     await client.detach()
@@ -400,11 +420,12 @@ test('phone taps keep the spread in place and the paper readable across rotation
   await zoom.tap()
   await expect(preview).toBeVisible()
   await expect(preview.locator('[aria-live]')).toHaveText(position!)
-  await preview.getByRole('button',{name:'Next photo'}).tap()
+  await preview.getByRole('button',{name:'下一张',exact:true}).tap()
   const next = await preview.locator('[aria-live]').textContent()
   expect(next).not.toBe(position)
   await zoom.tap()
   await expect(preview).toBeHidden()
+  await expect(paper.locator('.photo-nav button:visible')).toHaveCount(0)
   await expect(paper.locator('[aria-live]')).toHaveText(next!)
   await page.touchscreen.tap(18,24)
   await expect(paper).not.toBeVisible()
@@ -443,6 +464,7 @@ test('closing partway through a lift keeps the current pose and pulls the sheet 
     await frame()
     const before = bounds()
     const filter = getComputedStyle(leaf).filter
+    const entering = getComputedStyle(dialog).filter
     dialog.click()
     const exit = leaf.getAnimations().find(a => a instanceof CSSAnimation)!
     exit.pause()
@@ -450,12 +472,19 @@ test('closing partway through a lift keeps the current pose and pulls the sheet 
     const start = bounds()
     const duration = Number(exit.effect!.getTiming().duration)
     exit.currentTime = duration / 2
+    await frame()
     const middle = bounds()
+    const leaving = getComputedStyle(dialog).filter
+    const fold = getComputedStyle(leaf).filter
     exit.finish()
-    return {before, start, middle, duration, filter}
+    return {before, start, middle, duration, filter, entering, leaving, fold}
   })
   expect(motion.duration).toBeLessThan(250)
   expect(motion.filter).toContain('paper-bend')
+  expect(motion.filter).not.toContain('blur')
+  expect(motion.fold).not.toContain('blur')
+  expect(motion.entering).toBe('none')
+  expect(motion.leaving).toBe('none')
   for (const [i, value] of motion.before.entries()) {
     expect(Math.abs(value - motion.start[i])).toBeLessThan(1)
   }

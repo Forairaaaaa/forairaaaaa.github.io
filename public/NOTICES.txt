@@ -8,14 +8,16 @@ The screens are static examples of the corresponding software.
 
 Ruby's front view was projected from the original STEP assembly.
 https://github.com/Forairaaaaa/Ruby-Robot-Dog/blob/09647afe9cb745bb354e19b7ba81cce0fa08ec6f/%E6%9C%BA%E6%A2%B0/%E6%80%BB%E4%BD%93%E7%BB%84%E8%A3%85.stp
-Lucy and RidgeDash each use a single front view of the application window.
+Lucy, Hollow Knight Movement and RidgeDash each use a single front view of the application window.
 
 Project sheets
 
 The photos, renders and screenshots come from Forairaaaaa’s project repositories,
 OSHWHub pages, BiliBili covers and original camera and video files.
 The Chappie-Core screenshot shows Warma’s comment and Forairaaaaa’s reply.
-Source details are stored in the image metadata.
+Additional sources for the Godot captures and M.2 boards are listed in drafts/movement-m2/SOURCES.md.
+The Gitee mark is from Simple Icons (CC0).
+https://simpleicons.org/
 
 The OSHWHub link uses the symbol from the platform's logo.
 https://static.oshwhub.com/web-assets/oshwhub/images/icon-logo.svg
@@ -194,8 +196,19 @@ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
+Zpix (最像素), version 3.3.0, by SolidZORO
+This personal site uses the unmodified webfont from the author's release.
+https://github.com/SolidZORO/zpix-pixel-font/releases/tag/v3.3.0
+https://github.com/SolidZORO/zpix-pixel-font#license-and-pricing
+
+Forair Serif SC is a variable WOFF2 subset of Source Han Serif CN 2.003.
+https://github.com/adobe-fonts/source-han-serif/releases/tag/2.003R
+Copyright 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Source is a trademark of Adobe in the United States and/or other countries.
+
 Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) CormorantGaramond-Italic[wght].ttf: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
 Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora". Lora-Italic[wght].ttf: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+Copyright 2022-2024 The Tiny5 Project Authors (https://github.com/Gissio/font_tiny5)
 Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
 Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
 Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).

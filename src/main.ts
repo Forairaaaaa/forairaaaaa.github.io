@@ -17,25 +17,45 @@ page.querySelector<HTMLElement>('.profile')!.addEventListener('touchend', event 
   if (!document.elementFromPoint(clientX, clientY)?.closest('a,button')) event.preventDefault()
 })
 
-function loadDrawings() {
+async function loadDrawings(viewportTop: number) {
+  const visible: Promise<void>[] = []
   for (const image of page.querySelectorAll('img')) {
     async function ready() {
       try { await image.decode() } catch { if (!image.naturalWidth) return }
       image.parentElement!.setAttribute('data-ready', '')
     }
-    if (image.complete) void ready()
+    const {top, bottom} = image.parentElement!.getBoundingClientRect()
+    if (top < viewportTop + innerHeight && bottom > viewportTop) {
+      image.loading = 'eager'
+      visible.push(ready())
+    } else if (image.complete) void ready()
     else image.addEventListener('load', ready, {once: true})
   }
+  await Promise.all(visible)
 }
 
+// WebKit can reload at zero or at the URL fragment instead of the reading position.
+window.addEventListener('pagehide', () => {
+  history.replaceState({...history.state, readingY: window.scrollY}, '')
+})
+// A position left on a Back entry must not override a later native restore.
+window.addEventListener('pageshow', () => {
+  const {readingY, ...state} = history.state ?? {}
+  if (readingY != null) history.replaceState(state, '')
+})
+
 async function start() {
-  try {
-    await helloStream(page)
-    boot(page)
-  } finally {
-    document.documentElement.classList.remove('typesetting')
+  const savedY = history.state?.readingY
+  await helloStream(page)
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  const restore = navigation?.type === 'reload' && Number.isFinite(savedY)
+  await loadDrawings(restore ? savedY - window.scrollY : 0)
+  if (document.hidden) {
+    await new Promise(resolve => document.addEventListener('visibilitychange', resolve, {once:true}))
   }
-  requestAnimationFrame(loadDrawings)
+  if (restore) window.scrollTo({top:savedY, behavior:'instant'})
+  boot(page)
+  document.documentElement.classList.remove('typesetting')
   idle(document.body)
   printInk(document.body)
   thanksFlow(document.querySelector<HTMLElement>('.thanks')!)

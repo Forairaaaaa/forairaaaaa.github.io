@@ -14,7 +14,7 @@ export function projectSheet(page: HTMLElement) {
   async function open(drawing: HTMLButtonElement, name: string) {
     const rect = drawing.getBoundingClientRect()
     const x = (rect.left + rect.width/2) / innerWidth
-    const template = document.getElementById('sheet-' + name) as HTMLTemplateElement
+    const template = document.getElementById('sheet-' + name.replaceAll(' ', '-')) as HTMLTemplateElement
     content.replaceChildren(template.content.cloneNode(true))
     photos = gallery(content,drawing)
     leaf.style.setProperty('--centre', 11 + x * 78 + '%')

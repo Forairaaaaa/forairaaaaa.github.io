@@ -1,17 +1,18 @@
 .thanks {
   position: relative;
   width: var(--spread-width);
-  margin-inline: auto;
-  padding: 0 min(3.4vw, 4.9rem) calc(clamp(2.75rem, 3.8vw, 5.5rem) + env(safe-area-inset-bottom));
+  margin: clamp(.75rem, 1vw, 1.5rem) auto 0;
+  padding: 0 min(3.4vw, 4.9rem) calc(clamp(2.75rem, 2.6vw, 3.75rem) + env(safe-area-inset-bottom));
   text-align: center;
   color: #444;
-  font: min(.766vw, 1.1rem)/1.76 var(--reading);
+  font: 400 max(.625rem, .00735 * var(--spread-width))/1.74 'Tiny5', var(--reading);
+  font-synthesis: none;
 }
 .thanks h2 {
   display: flex;
   align-items: center;
   gap: .75em;
-  margin: 0 0 .72em;
+  margin: 0 0 .65em;
   font: italic 400 clamp(1.45rem, 1.9vw, 2.45rem)/1 var(--display);
   letter-spacing: -.016em;
 }
@@ -22,8 +23,9 @@
   background: #999;
 }
 .thanks .credits {
+  margin-inline: -1.5%;
   text-wrap: balance;
-  letter-spacing: -.012em;
+  text-rendering: geometricPrecision;
 }
 .credits-row {
   display: grid;
@@ -32,17 +34,20 @@
   width: fit-content;
   margin-inline: auto;
 }
-.credits-row > :first-child { text-align: right }
-.credits-row > :last-child { text-align: left }
+.credits-row > div:not(.credits-row) {
+  display: flex;
+  justify-content: space-evenly;
+  white-space: nowrap;
+}
 .thanks a {
   display: inline-block;
   max-width: 100%;
-  padding-inline: .36em;
+  padding-inline: .4em;
   text-decoration: none;
   text-underline-offset: .2em;
 }
 .thanks span { display: inline-block; pointer-events: none; overflow-wrap: anywhere }
-.thanks a span { line-height: 1.14; text-wrap: balance }
+.thanks a span { line-height: 1.14 }
 .thanks a img {
   /* Each icon can shift relative to its type without changing the line box. */
   position: relative;
@@ -56,28 +61,30 @@
 .thanks img[data-shape="avatar"] { border-radius: 50% }
 .thanks img[data-shape="wide"] { width: 1.5em; object-fit: cover }
 .thanks img[data-shape="inset"] { scale: 1.13 }
-.thanks a[data-level] { color: #666 }
-.thanks [data-level] span { font-weight: 700 }
-.thanks [data-level="2"] span { font-size: 1.18em }
-.thanks [data-level="3"] span { font-size: 1.36em }
-.thanks a:nth-child(5n+2) { padding-inline: .5em }
+.thanks [data-level="1"] span { font-weight: 480 }
+.thanks [data-level="2"] span { font-weight: 560 }
+.thanks [data-level="3"] span { font-weight: 640 }
 .thanks a:is(:hover, :focus-visible) span { text-decoration: underline }
-.thanks .focus-row a:nth-child(2) { padding-inline: .66em }
-@media (width >= 80rem) {
-  /* Give the icons room without splitting the line through Stardew Valley. */
-  .thanks .credits { margin-inline: -1.5%; text-rendering: geometricPrecision }
-  .credits-wide > div:not(.credits-row) { min-width: 0; text-wrap: nowrap }
-  .thanks a { padding-inline: .29em }
-  .thanks a:nth-child(5n+2) { padding-inline: .34em }
+.thanks .credits-row a { padding-inline: .43em }
+.thanks .focus-row a:nth-child(2) { padding-inline: .52em }
+/* Tighten the gaps before returning the outer groups to the surrounding lines. */
+@media (87rem <= width < 90rem) {
+  .thanks .credits a { padding-inline: .3em }
 }
-@media (width < 80rem) {
-  .thanks { font-size: clamp(.6875rem, 1vw, .75rem) }
+@media (width < 87rem) {
+  .credits-full, .credits-full > div:not(.credits-row) { display: contents }
+}
+@media (76rem <= width < 87rem) {
+  .thanks .credits a { padding-inline: .6em }
+  .thanks .credits-row a { padding-inline: .75em }
+}
+@media (width < 64rem) {
+  .thanks { font-size: .675rem }
   .credits-wide, .credits-wide > div:not(.credits-row) { display: contents }
 }
-@media (width < 56rem) {
+@media (width < 50rem) {
   .credits-mid, .credits-mid > div:not(.credits-row) { display: contents }
 }
 @media (width < 48rem) {
-  .thanks { padding-inline: 5%; font-size: .76rem; line-height: 2.1 }
-  .thanks [data-level="3"] span { font-size: 1.32em }
+  .thanks { padding-inline: 5%; font-size: .7rem; line-height: 2.1 }
 }

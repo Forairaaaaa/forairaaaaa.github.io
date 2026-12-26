@@ -69,10 +69,10 @@ test('the portrait credit opens the official character profile',async ({page,con
   const href = 'https://bocchi.rocks/tv/character/hitori.html'
   await context.route(href,route=>route.fulfill({body:'Hitori Gotoh',contentType:'text/html'}))
   await page.goto('./')
-  const link = page.getByRole('link',{name:'Bocchi',exact:true})
+  const link = page.getByRole('link',{name:'波奇',exact:true})
   await expect(link).toHaveAttribute('href',href)
   await expect(link).toHaveCSS('color','rgb(68, 68, 68)')
-  await expect(link).toHaveCSS('font-family',/Lora/)
+  await expect(link).toHaveCSS('font-family',/^["']?Zpix/)
   for (const [width,height] of [[1145,545],[390,844]]) {
     await page.setViewportSize({width,height})
     await expect(link).toBeInViewport({ratio:1})
@@ -94,7 +94,7 @@ test('the name and portrait advance the same drift without shifting the layout o
   const portrait = page.locator('.portrait-button')
   const art = page.locator('.portrait-mark')
   await expect(name).toBeEnabled()
-  await expect(portrait).toHaveAccessibleName('Move portrait')
+  await expect(portrait).toHaveAccessibleName('晃动头像')
   await expect(page.locator('.stream-line').first()).toBeVisible()
   const frame = await page.locator('.portrait').boundingBox()
   const start = await name.boundingBox()
@@ -258,6 +258,27 @@ test('Hello keeps the portrait, name and links clear of each other in both orien
   }
 })
 
+test('the spread and project sheet share Zpix and load each font once',async ({page})=>{
+  const requests: string[] = []
+  page.on('request',request=>{
+    if (request.resourceType()==='font') requests.push(request.url())
+  })
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('./')
+  const row = page.locator('.stream-line').first()
+  await expect(row).toBeVisible()
+  await expect(row).toHaveCSS('font-family',/^["']?Zpix/)
+  await page.locator('[data-project="Regina"] .drawing').click()
+  await expect(page.locator('.leaf-caption p')).toHaveCSS('font-family',await row.evaluate(el=>getComputedStyle(el).fontFamily))
+  const unused = await page.evaluate(async () => {
+    await document.fonts.ready
+    return Array.from(document.fonts).filter(face=>face.status!=='loaded')
+      .map(face=>[face.family,face.style,face.weight,face.status])
+  })
+  expect(unused).toEqual([])
+  expect(requests).toEqual([...new Set(requests)])
+})
+
 test('the illustrated stream preserves the printed copy and wraps around every drawing',async ({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'})
   const response = await page.goto('./')
@@ -270,42 +291,136 @@ test('the illustrated stream preserves the printed copy and wraps around every d
   expect(printed).toEqual(catalogue.map(item=>item.copy))
   await expect(hello.locator('.stream-line').first()).toBeVisible()
   await expect(hello.locator('.profile small svg[aria-hidden=true]')).toHaveCount(4)
-  await expect(hello.locator('.portrait-note')).toHaveText('This is my drawing of Bocchi.')
+  await expect(hello.locator('.profile small')).toHaveText([
+    '这是我画的波奇。','这是我的名字。','这是我的 GitHub。','这是我的 B 站。',
+  ])
+  const typeMatches = await hello.evaluate(section=>{
+    const type = (el:Element)=>{
+      const {fontFamily,fontSize,fontStyle,fontWeight,color} = getComputedStyle(el)
+      return [fontFamily,fontSize,fontStyle,fontWeight,color].join('/')
+    }
+    const copy = type(section.querySelector('.stream-line')!)
+    return Array.from(section.querySelectorAll('.profile small')).every(el=>type(el)===copy)
+  })
+  expect(typeMatches).toBe(true)
+  await expect(hello.locator('.stream-line').first()).toHaveCSS('font-family',/^["']?Zpix/)
+  await expect(hello.locator('.stream-line em').first()).toHaveCSS('font-family',/^["']?Lora/)
+  const readingFaces = await page.evaluate(async () => {
+    const font = '450 16px "Zpix"'
+    const samples = ['这是我画的波奇。','AMOLED','ESP32-C6','1080 × 1240','1.69']
+    return Promise.all(samples.map(async text => (await document.fonts.load(font,text)).length))
+  })
+  expect(readingFaces).toEqual([1,1,1,1,1])
   await expect(hello.locator('a')).toHaveCount(3)
   await expect(projects.locator('em')).toHaveText([
     'Chappie-Core','Monica','Rachel','Phoebe','Rebecca','Regina','E-pico',
-    'Chappie-II','A-Pocket','Peak-T2','E-LCD2','Lucy','Ruby','RidgeDash',
+    'Chappie-II','A-Pocket','Peak-T2','E-LCD2','Lucy','Ruby','RidgeDash','Hollow Knight Movement','M.2 Core',
   ])
   expect(printed.join(' ')).not.toMatch(/\b(she|he|her|him|his|hers)\b/i)
-  await expect(hello.locator('[data-project="Monica"] p')).toContainText('ESP32-S3')
-  await expect(hello.locator('[data-project="Lucy"] p')).toContainText('MVVM')
+  await expect(hello.locator('[data-project="Monica"] p')).toContainText('AMOLED')
+  await expect(hello.locator('[data-project="Lucy"] p')).toContainText('WinUI 3')
   for (const name of ['Rachel','Phoebe','Chappie-II','Peak-T2','E-pico']) {
     await expect(hello.locator('[data-project="'+name+'"] img')).toHaveAttribute('src',/axonometric/)
   }
 
-  for (const [width,height] of [[1145,545],[1920,1080],[960,600],[820,1024],[690,600],
+  await projects.locator('img').evaluateAll(images=>Promise.all(images.map(image=>{
+    const img = image as HTMLImageElement
+    img.loading = 'eager'
+    return img.decode()
+  })))
+  for (const [width,height] of [[1024,680],[1037,680],[1092,600],[1145,545],[1180,780],[1200,780],[1280,720],[1440,900],[1920,1080],
+    [960,600],[820,1024],[690,600],
     [390,844],[320,568],[480,320],[520,320],[568,320]]) {
     await page.setViewportSize({width,height})
     await expect.poll(()=>hello.evaluate(section=>{
       const art = Array.from(section.querySelectorAll('.drawing'),el=>el.getBoundingClientRect())
       const bounds = section.querySelector('.spread')!.getBoundingClientRect()
-      const blocked = [...art,...Array.from(section.querySelectorAll('.portrait,.signature,.profile-mark,.profile small'),
-        el=>el.getBoundingClientRect())]
-      const rows = Array.from(section.querySelectorAll('.stream-line'))
-      const errors = rows.filter(el=>{
-        const r = el.getBoundingClientRect()
+      const blocked = Array.from(section.querySelectorAll('.portrait,.signature,.profile-mark,.profile small,.profile small svg'),
+        el=>el.getBoundingClientRect())
+      const rows = Array.from(section.querySelectorAll('.stream-line'),el=>({
+        rect:el.getBoundingClientRect(),text:el.textContent,
+      }))
+      const errors = rows.filter(({rect:r})=>{
         return r.left < bounds.left || r.right > bounds.right+1 || r.bottom > bounds.bottom+1 ||
           blocked.some(b=>b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top)
-      }).map(el=>el.textContent)
+      }).map(row=>row.text)
+      if (blocked.some(r=>r.left < bounds.left || r.right > bounds.right+1)) errors.push('clipped profile')
+      // Transparent corners are part of the measure. Check the actual SVG
+      // strokes independently of the silhouette used by the typesetter.
+      const images = section.querySelectorAll<HTMLImageElement>('.drawing img')
+      const canvas = document.createElement('canvas')
+      const ctx = canvas.getContext('2d',{willReadFrequently:true})!
+      let wrapped = 0
+      art.forEach((box,i)=>{
+        const inside = rows.filter(({rect:r})=>
+          box.left < r.right && box.right > r.left && box.top < r.bottom && box.bottom > r.top)
+        if (!inside.length) return
+        wrapped++
+        canvas.width = Math.ceil(box.width)
+        canvas.height = Math.ceil(box.height)
+        ctx.drawImage(images[i],0,0,box.width,box.height)
+        for (const {rect:r,text} of inside) {
+          const pixels = ctx.getImageData(Math.floor(r.x-box.x)-1,Math.floor(r.y-box.y)-1,
+            Math.ceil(r.width)+3,Math.ceil(r.height)+3).data
+          if (pixels.some((alpha,j)=>j%4===3 && alpha>0)) errors.push(text+' on '+images[i].src)
+        }
+      })
       if (section.clientWidth >= 1024) {
+        if (wrapped < 3) errors.push('unused drawing corners')
+        const last = section.querySelector('[data-project="Monica"] .stream-line:last-child')!.getBoundingClientRect()
+        const next = section.querySelector('[data-project="Regina"] .stream-line')!.getBoundingClientRect()
+        if (next.top-last.bottom > last.height*1.5) errors.push('gap between Monica and Regina')
         const lead = section.querySelector('[data-project="Rebecca"] .stream-line')!.getBoundingClientRect()
         const signature = section.querySelector('.signature')!.getBoundingClientRect()
-        if (lead.right > signature.left || lead.top >= signature.bottom || lead.bottom <= signature.top) {
-          errors.push('Rebecca beside signature')
+        if (lead.left >= signature.left || lead.top < signature.bottom) errors.push('Rebecca below signature')
+        // Leave room for the ink, without excluding the entire profile rectangle.
+        const portrait = section.querySelector('.portrait')!.getBoundingClientRect()
+        const caption = section.querySelector('.portrait-note')!
+        if (caption.clientHeight < 1.8*parseFloat(getComputedStyle(caption).lineHeight))
+          errors.push('portrait caption lost its line break')
+        for (const note of [caption,section.querySelector('.name-note')!]) {
+          const text = note.getBoundingClientRect()
+          const arrow = note.querySelector('svg')!.getBoundingClientRect()
+          const em = parseFloat(getComputedStyle(note).fontSize)
+          if (Math.abs(arrow.left-text.right) > .35*em || arrow.top < text.top-.2*em ||
+            arrow.top > text.top+.7*em) errors.push(note.className+' arrow detached')
         }
+        if (!rows.some(({rect:r})=>r.left < signature.left && r.right > signature.left &&
+          r.bottom > portrait.bottom && r.bottom <= signature.top)) errors.push('gap above signature')
+        if (!rows.some(({rect:r})=>r.top < signature.bottom && r.bottom > signature.top &&
+          r.left >= signature.right && r.left < signature.right+1.5*r.height)) errors.push('gap beside signature')
       }
       const drawing = (name:string)=>section.querySelector('[data-project="'+name+'"] .drawing')!.getBoundingClientRect()
       const ruby = drawing('Ruby'), ridge = drawing('RidgeDash')
+      if (section.clientWidth >= 1024) {
+        if (drawing('Regina').width <= drawing('Rachel').width ||
+          drawing('A-Pocket').width <= drawing('Lucy').width) errors.push('drawing proportions')
+        if (section.clientWidth >= 1392) {
+          const end = section.querySelector('[data-project="Regina"] .stream-line:last-child')!.getBoundingClientRect()
+          const peak = section.querySelector('[data-project="Peak-T2"] .stream-line')!.getBoundingClientRect()
+          const link = section.querySelector('.profile-github .profile-mark')!.getBoundingClientRect()
+          if (peak.top < link.bottom || peak.top >= end.bottom || peak.right >= end.left)
+            errors.push('Peak-T2 should start below GitHub beside the end of Regina')
+        }
+        const copy = Array.from(section.querySelectorAll('[data-project="Ruby"] .stream-line'))
+        const lines = copy.map(el=>el.getBoundingClientRect())
+        if (lines[0].bottom >= ruby.top || lines.at(-1)!.top <= ruby.bottom ||
+          lines.some(r=>r.bottom > ruby.top+ruby.height*.25 && r.top < ruby.bottom-ruby.height*.25))
+          errors.push('Ruby should interrupt the paragraph')
+        // The two sides of a broken line share a baseline. Leave the spaces
+        // between the legs clear, even if there is room for a few characters.
+        const split = lines.filter((line,i)=>i && Math.abs(line.y-lines[i-1].y)<1 &&
+          line.left > lines[i-1].right && line.bottom > ruby.top && line.top < ruby.bottom)
+        if (!split.length || split.length > 2) errors.push('Ruby wrap')
+        const pause = lines.findIndex(r=>r.top > ruby.top+ruby.height*.5)
+        if (pause <= 0 || !/[。！？，、]$/.test(copy[pause-1].textContent!)) errors.push('word split across Ruby')
+      }
+      if (section.clientWidth >= 576) {
+        const board = drawing('E-pico')
+        const first = section.querySelector('[data-project="E-pico"] .stream-line')!.getBoundingClientRect()
+        if (first.top < ruby.bottom || board.top < ruby.bottom || board.left >= ruby.right ||
+          board.right <= ruby.left) errors.push('E-pico below Ruby')
+      }
       if (ruby.height <= drawing('Rebecca').height) errors.push('Ruby')
       if (section.clientWidth >= 1024 && (ridge.right >= ruby.left || ridge.top >= ruby.bottom ||
           ridge.top <= drawing('Peak-T2').bottom)) errors.push('RidgeDash beside Ruby')
@@ -352,6 +467,9 @@ test('artwork floats and tilts while type rests until brushed',async ({page})=>{
   await expect(hello.locator('.spread > .ink-dust canvas')).toHaveCount(1)
   const grain = hello.locator('.spread > .ink-dust')
   await expect(grain).toHaveCSS('opacity','0.28')
+  await expect(grain).toHaveCSS('pointer-events','none')
+  const level = (el: Element) => Number(getComputedStyle(el).zIndex)
+  expect(await grain.evaluate(level)).toBeGreaterThan(await row.evaluate(level))
   await expect(row).not.toHaveCSS('transform','none')
   await page.mouse.down()
   await page.mouse.move(initial!.x+initial!.width,initial!.y+28,{steps:6})
@@ -389,8 +507,8 @@ test('Hello remains readable without JavaScript',async ({browser,baseURL})=>{
   await page.goto(baseURL!)
   const hello = page.locator('#hello')
   await expect(hello.locator('[data-project] p').first()).toHaveText(catalogue[0].copy)
-  await expect(hello.locator('[data-project]')).toHaveCount(14)
-  await expect(hello.locator('[data-project] p').last()).toContainText('RidgeDash')
+  await expect(hello.locator('[data-project]')).toHaveCount(16)
+  await expect(hello.locator('[data-project] p').last()).toContainText('M.2 Core')
   await expect(hello.locator('.drawing .cross-frame').first()).toBeHidden()
   await expect(hello.locator('.drawing img').first()).toHaveCSS('opacity','1')
   await expect(hello.getByRole('link',{name:'GitHub'})).toBeVisible()

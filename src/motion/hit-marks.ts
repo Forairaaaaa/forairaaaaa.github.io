@@ -13,11 +13,14 @@ export function hitMarks(frame: HTMLElement) {
   const fan = template.content.firstElementChild!.cloneNode(true) as SVGSVGElement
   const box = frame.getBoundingClientRect()
   const size = Math.max(25,Math.min(46,Math.sqrt(box.width*box.height)*.24))
+  // The portrait fills its frame and lifts beyond it on hover.
+  const outset = frame.matches('.portrait') ? size*.35 : 0
+  const reach = size + outset
   const neighbours = document.querySelectorAll('header, .stream-line, .portrait-note, .profile > *, .drawing, .display span')
   const obstacles = Array.from(neighbours)
     .filter(el => el !== frame)
     .map(el => el.getBoundingClientRect())
-    .filter(r => r.right > box.left-size && r.left < box.right+size && r.bottom > box.top-size && r.top < box.bottom+size)
+    .filter(r => r.right > box.left-reach && r.left < box.right+reach && r.bottom > box.top-reach && r.top < box.bottom+reach)
 
   const ruby = frame.parentElement?.dataset.project === 'Ruby'
   const start = Math.floor(Math.random()*(ruby ? rubyTips.length : 4))
@@ -26,7 +29,7 @@ export function hitMarks(frame: HTMLElement) {
     const side = (start+i)%4
     const along = .14 + Math.random()*.72
     const [u,v] = ruby ? rubyTips[(start+i)%rubyTips.length] : [[1,along],[along,1],[0,along],[along,0]][side]
-    const x = box.width*u, y = box.height*v
+    const x = (box.width+2*outset)*u-outset, y = (box.height+2*outset)*v-outset
     const angle = Math.atan2(v-.5,u-.5) + (Math.random()-.5)*.48
     const length = i < 16 ? size : size*.73
     const cx = box.left+x+.53*length*Math.cos(angle)

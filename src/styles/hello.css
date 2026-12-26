@@ -1,10 +1,13 @@
 :root {
   --spread-width: min(100vw, 144rem);
-  --type: max(.625rem, calc(.00977 * var(--spread-width)));
+  --type: max(.8125rem, calc(.00977 * var(--spread-width)));
+  --columns: 4;
   --tint: var(--stack-red);
 }
 #hello {
-  --grain: url('./paper-fade.png?inline');
+  --copy-scale: .89;
+  --copy-weight: 450;
+  --copy-tracking: .045;
 }
 #hello .spread {
   position: relative;
@@ -45,31 +48,33 @@
   height: 36cqw;
   pointer-events: none;
   color: var(--tint);
-  font: italic 700 1rem/1.15 var(--reading);
+  font: italic 700 1rem/1.15 var(--accent-face);
   white-space: nowrap;
 }
 .profile > * { position: absolute; z-index: 1; pointer-events: auto }
 .signature, .profile-label span { position: relative; display: block }
 .profile-mark { display: flex; flex-direction: column; width: max-content }
-.profile small {
-  position: relative;
-  width: max-content;
-  color: #444;
-  font: var(--note-size, min(var(--type), 1.05cqw))/1.2 var(--reading);
+/* The four personal notes use the same face and base tracking as the copy. */
+.profile small, .stream-line {
+  font: var(--copy-weight) calc(var(--type) * var(--copy-scale))/1.48 var(--reading);
+  letter-spacing: calc(var(--copy-tracking) * 1em);
+  color: #424140;
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
   text-rendering: geometricPrecision;
 }
+.profile small { position: relative; width: max-content; line-height: 1.18 }
 .profile small svg { position: absolute; width: 1.15em; color: #929295; overflow: visible }
 .portrait-mark { position: relative }
 .profile .portrait-note {
   position: absolute;
   right: calc(100% + .65em);
   bottom: -.84em;
-  width: 6.3em;
-  text-align: center;
-  white-space: normal;
+  white-space: nowrap;
 }
 .portrait .portrait-note svg { top: -.87em; right: .3em; width: 1.05em }
 .profile a { white-space: nowrap; text-decoration: none }
+.portrait-note a { color: #444 }
 .portrait-note a:is(:hover,:focus-visible),
 .profile-label:is(:hover,:focus-visible) span {
   text-decoration: underline;
@@ -94,7 +99,7 @@
 .portrait-button { position: absolute; inset: 0; width: 100%; height: 100% }
 .portrait-button:disabled { display: none }
 :is(.portrait, .drawing) .ink-dust { inset: -10% }
-.byline { left: 11%; top: 24.46cqw; min-height: min(44px, 13.35cqw) }
+.byline { left: 11%; top: 24.8cqw; min-height: min(44px, 13.35cqw) }
 .byline:disabled { opacity: 1; color: inherit; cursor: default }
 .signature { margin: .03em 0 0; font-size: 3.45cqw }
 .social {
@@ -105,12 +110,15 @@
 .profile-label { display: flex; align-self: flex-start; align-items: center; gap: .32em; margin-left: 1.14em }
 .profile-label svg { width: .85em; height: .85em }
 .profile :is(.social,.byline) .ink-dust { inset: -.25em }
-.profile-github { left: 30.82%; top: 28.2cqw }
-.profile-bilibili { left: 17.05%; top: 30.28cqw }
+.profile-github { left: 27.65%; top: 30.85cqw }
+.profile-bilibili { left: 17.05%; top: 30.45cqw }
 
 /* A normal reading order survives without the typesetter. */
 .project-stream, .leaf {
-  font: var(--type)/1.34 var(--reading);
+  font: var(--type)/1.48 var(--reading);
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+  line-break: strict;
   text-rendering: geometricPrecision;
   color: #444;
 }
@@ -119,9 +127,9 @@
   padding: 0;
   list-style: none;
 }
-#hello em, .leaf em { color: var(--tint); font-weight: 700 }
+#hello em, .leaf em { color: var(--tint); font-family: var(--accent-face); font-weight: 700 }
 [data-project] p { margin: 0 }
-[data-project] .stream-line { cursor: pointer }
+p .unit { white-space: nowrap }
 .drawing {
   display: block;
   z-index: 1;
@@ -161,23 +169,54 @@
 /* Lines and drawings use the same origin as the portrait and the title. */
 [data-flow] :is(.stream-line, .drawing) { position: absolute }
 .stream-line {
+  /* A line over a transparent corner still belongs to its own project. */
+  z-index: 2;
+  cursor: default;
   width: max-content;
   white-space: pre;
   transform-origin: center;
 }
+/* The grain lifts ink from the type without taking its pointer events. */
+.spread > .ink-dust { z-index: 3 }
+.stream-line em { font-size: var(--type); letter-spacing: normal }
 
 @media (width >= 64rem) {
-  #hello .spread { --spread-top: max(-1.5vw, -2rem) }
+  #hello { --lift: min(.75vw, 1rem) }
+  #hello .spread {
+    --spread-top: calc(max(-1.5vw, -2rem) - var(--lift));
+    margin-bottom: var(--lift);
+  }
+  .portrait { translate: -.4cqw }
   #hello .display { top: max(3.6cqw, var(--edge)) }
-  .profile .name-note { top: .45em }
+  .profile {
+    --note-line: min(calc(var(--type) * 1.2), 1.26cqw);
+    --byline-top: calc(24.8cqw + var(--note-line));
+  }
+  .profile .portrait-note {
+    right: auto;
+    left: min(-6.55cqw, -6.28em);
+    bottom: -2.05cqw;
+    width: 4.8em;
+    white-space: normal;
+    text-align: right;
+    rotate: -5deg;
+  }
+  .portrait .portrait-note svg { right: -1.28em; top: .14em }
+  .profile .name-note svg { left: calc(100% - .2em); top: .48em; width: 1.32em }
+  .byline { top: var(--byline-top) }
+  .byline .profile-mark { position: relative }
+  .profile .name-note { position: absolute; bottom: calc(100% - .1em); margin-right: 2.35em }
+  .profile .bilibili-note { line-height: var(--note-line) }
+  .bilibili-note svg { top: 100%; left: .58em }
+  .github-note svg { bottom: 95% }
 }
 @media (width < 64rem) {
-  :root { --type: max(.8rem, 1.62vw) }
+  :root { --type: max(.875rem, 1.62vw); --columns: 2 }
   #hello .spread { --spread-top: 2rem }
   #hello .display { --title-size: 19cqw }
-  .profile { height: 55cqw; --note-size: min(1.88cqw, var(--type)) }
-  .portrait { left: 14.5%; width: 25% }
-  .byline { left: 7%; top: 33.84cqw }
+  .profile { height: 55cqw }
+  .portrait { left: 14.5%; top: 8cqw; width: 25% }
+  .byline { left: 7%; top: 34.65cqw }
   .signature { font-size: 5.4cqw }
   .social { font-size: min(3.1cqw, max(1rem, 2.5cqw)) }
   .profile-github { left: 29%; top: 44.5cqw }
@@ -185,18 +224,21 @@
 }
 @media (30rem <= width < 64rem) and (height < 30rem) {
   #hello .spread { --spread-top: 1.5rem }
-  .portrait { top: 7.2cqw; width: 21% }
-  .byline { top: 28.86cqw }
-  .profile-github { left: 31%; top: 38.6cqw }
+  .portrait { top: 8cqw; width: 20% }
+  .byline { top: 29.65cqw }
+  .profile-github { left: 31%; top: max(38.6cqw, calc(36.1cqw + 1.04rem)) }
   .profile-bilibili { left: 7%; top: 39.5cqw }
 }
+@media (width < 47rem) {
+  .profile .portrait-note { width: 4em; white-space: normal; text-wrap: balance; text-align: center }
+}
 @media (width < 30rem), (width < 36rem) and (height >= 30rem) {
-  :root { --type: max(.9rem, 3.15vw) }
+  :root { --type: max(.9rem, 3.15vw); --columns: 1 }
   #hello .spread { --spread-top: 4.25rem }
-  #hello .display { --title-size: 22cqw }
-  .profile { height: 87cqw; --note-size: clamp(2.8cqw, .75rem, 3.6cqw) }
+  #hello .display { --title-size: 22cqw; top: 6.6cqw }
+  .profile { height: 87cqw }
   .portrait { left: 9%; top: 10.1cqw; width: 34% }
-  .profile .portrait-note { width: 10.8em; right: 4%; bottom: calc(100% + .54em) }
+  .profile .portrait-note { width: max-content; right: 4%; bottom: calc(100% + .54em) }
   .portrait .portrait-note svg { top: 1.04em; right: -.38em; rotate: 85deg }
   .byline { left: 5%; top: 45.44cqw }
   .signature { font-size: 7.1cqw }

@@ -1,8 +1,4 @@
-@import '@fontsource/cormorant-garamond/latin-400-italic.css';
-@import '@fontsource/cormorant-garamond/latin-700.css';
-@import '@fontsource/lora/latin-400.css';
-@import '@fontsource/lora/latin-700.css';
-@import '@fontsource/lora/latin-700-italic.css';
+@import './fonts.css';
 @import './page.css';
 @import './hello.css';
 @import './ink.css';

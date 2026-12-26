@@ -1,6 +1,6 @@
 # Hello 项目正文草稿
 
-前 14 篇按[项目目录](../src/projects.json)排序。[Godot 练习和 M.2](movement-m2/) 是待看的独立草稿。所有草稿均未同步到网站。
+16 篇中文原稿按[项目目录](../src/projects.json)排序，首页和详情页共用。英文稿留作后续语言切换使用。
 
 以中文原稿为准，保留原句和语气。直接修正明显错误，规范专名、大小写、空格和标点。游戏名不用书名号。有歧义的地方先确认。调整语气前先征得作者同意。英文按中文直译。
 
@@ -20,11 +20,11 @@ Chappie-Core is an ESP32-S3 development board shaped like a tiny TV. It has a 1.
 
 **中文原稿**
 
-Monica——在 Chappie-II 的时候，有个朋友说屏幕方向打竖来会很好看，便有了认真做一个手表的想法。后来找到了一块 1.8 英寸的 AMOLED 触摸屏，好贵一块，但是显示效果很好。为了做小做精致，PCB 和结构都设计得非常薄和紧凑，最后只能用胶条来把屏幕合上。表扣从苹果改成了华为那种弹针式表带的小孔，结果是各有各的烂。
+Monica——在 Chappie-II 的时候，朋友说屏幕方向打竖来会很好看，便有了认真做一个手表的想法。后来找到了一块 1.8 英寸的 AMOLED 触摸屏，好贵一块，但是显示效果很好。为了做小做精致，PCB 和结构都设计得非常薄和紧凑，最后只能用胶条来把屏幕合上。表扣从苹果改成了弹针式表带的小孔，结果是各有各的烂。
 
 **English**
 
-Monica came about while I was working on Chappie-II. A friend of mine said the screen would look great in portrait, and that got me thinking about making a proper watch. I eventually found a 1.8-inch AMOLED touchscreen. That thing was expensive, but it looked great. To keep the watch small and sleek, I made both the PCB and the case really thin and compact. In the end, the only way to close it up was to stick the screen down with adhesive strips. I switched from an Apple-style band mount to little holes for the spring bars on Huawei-style bands. Turns out they each suck in their own way.
+Monica came about while I was working on Chappie-II. A friend of mine said the screen would look great in portrait, and that got me thinking about making a proper watch. I eventually found a 1.8-inch AMOLED touchscreen. That thing was expensive, but it looked great. To keep the watch small and sleek, I made both the PCB and the case really thin and compact. In the end, the only way to close it up was to stick the screen down with adhesive strips. I switched from an Apple-style band mount to little holes for the spring bars on watch bands. Turns out they each suck in their own way.
 
 [项目说明](https://github.com/Forairaaaaa/Monica) · [PCB](https://github.com/Forairaaaaa/Monica/tree/main/Hardware) · [表壳模型](https://github.com/Forairaaaaa/Monica/tree/main/Model) · [手表实拍](https://www.bilibili.com/video/BV1AP411Q7dk)
 
@@ -92,7 +92,7 @@ E-pico is a little board I made for practice when I first tried to learn Altium 
 
 **中文原稿**
 
-Chappie-II 是当时做完 Chappie 之后想做的升级版，就把之前没有的东西都一股脑塞进去，并尝试做得更小更薄。然后突然发现造型像个手表，就学了下在 Fusion 上做这种带曲面的结构设计，兼容了苹果的表带，最终打印的透明的外壳也非常好看。
+Chappie-II 是当时做完 Chappie 之后想做的升级版，就把之前没有的东西都一股脑塞进去，并尝试做得更小更薄。然后突然发现造型像个手表，就学了下在 Fusion 上做这种带曲面的结构设计，兼容了苹果的表带，最终打印的透明外壳也是非常果冻美丽。
 
 **English**
 
@@ -164,11 +164,11 @@ Ruby is a servo-driven robot dog with twelve degrees of freedom. Back then I’d
 
 **中文原稿**
 
-RidgeDash 是一个类登山赛车的像素风横版驾驶小游戏。没有什么特别的，倒是贴图素材都是用 Figma 画的，可能是用鼠标反复拉矩形有一种特别的禅意。最后细化打磨的时候确实很好玩，融合了很多游戏的机制和反馈，能看到动物井、小丑牌、地铁跑酷、滑雪大冒险等各种游戏的影子……
+RidgeDash 是一个类登山赛车的像素风横版驾驶小游戏。没有什么特别的，倒是贴图素材都是用 Figma 画的，可能是用鼠标反复拉矩形有一种特别的禅意。最后细化打磨的时候确实很好玩，融合了很多游戏的机制和反馈，能看到动物井、小丑牌、地铁跑酷、滑雪大冒险的影子。
 
 **English**
 
-RidgeDash is a little side-scrolling driving game with pixel art, a bit like Hill Climb Racing. Nothing particularly special about it. I did draw all the sprites in Figma, though. Maybe there’s something oddly zen about dragging out rectangle after rectangle with a mouse. Tweaking and polishing all the little details at the end was actually a lot of fun. I mixed in mechanics and feedback from a bunch of games, so you can see bits of Animal Well, Balatro, Subway Surfers, Ski Safari…
+RidgeDash is a little side-scrolling driving game with pixel art, a bit like Hill Climb Racing. Nothing particularly special about it. I did draw all the sprites in Figma, though. Maybe there’s something oddly zen about dragging out rectangle after rectangle with a mouse. Tweaking and polishing all the little details at the end was actually a lot of fun. I mixed in mechanics and feedback from a bunch of games, so you can see bits of Animal Well, Balatro, Subway Surfers, and Ski Safari.
 
 [在线试玩](https://forairaaaaa.github.io/RidgeDash/) · [项目说明](https://github.com/Forairaaaaa/RidgeDash) · [空中控制](https://github.com/Forairaaaaa/RidgeDash/blob/main/src/game/vehicle/vehicle.cpp#L301-L332) · [空翻计分](https://github.com/Forairaaaaa/RidgeDash/blob/main/src/game/run/trick_tracker.cpp#L74-L100) · [Figma 源文件](https://github.com/Forairaaaaa/RidgeDash/blob/main/art.fig) · [CRT 着色器](https://github.com/Forairaaaaa/RidgeDash/blob/main/assets/shaders/crt.fs) · [实机演示](https://www.bilibili.com/video/BV1tcNZ6xEhe)
 
@@ -188,7 +188,7 @@ Hollow Knight Movement—Nobody beats Hollow Knight without falling in love with
 
 **中文原稿**
 
-M.2 Core 是基于 M.2 接口的 STM32F103C8T6 核心板，灵感来自赛博朋克 2077 里的 Relic 概念。看了之后就很想做一些带金手指、非常有 chip 感的小板子。除了 STM32 外，还做了 OLED 屏幕和 USB-C 转串口的同概念小板子。说“不好焊接”当然只是随便编的借口，帅就完事了。
+M.2 Core 是基于 M.2 接口的 STM32F103C8T6 核心板，灵感来自赛博朋克 2077 里的 Relic 概念。看了之后就很想做一些带金手指、非常有 chip 感的小板子。除了 STM32 外，还做了 OLED 屏幕和 USB-C 转串口的同概念板子。说“不好焊接”当然只是随便编的借口，帅就完事了。
 
 **English**
 

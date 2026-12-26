@@ -1,0 +1,46 @@
+/* Reference the WOFF2 files directly so the build only ships one format per face. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/lora/files/lora-latin-700-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Zpix';
+  font-weight: 400;
+  size-adjust: 85%;
+  font-display: swap;
+  src: url('../fonts/zpix.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Source Han Serif';
+  font-weight: 250 900;
+  size-adjust: 88%;
+  font-display: swap;
+  src: url('../fonts/forair-serif-sc.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Tiny5';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/tiny5/files/tiny5-latin-wght-normal.woff2') format('woff2');
+}

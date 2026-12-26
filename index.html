@@ -1,31 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f6f6">
-    <meta name="description" content="Forairaaaaa’s illustrated collection of hardware, software and games.">
+    <meta name="description" content="你好，我是 Forairaaaaa。这里是我做过的硬件、软件和游戏。">
     <title>Forairaaaaa</title>
     <link rel="icon" href="/src/avatar.jpg" type="image/jpeg">
     <link rel="license" href="/NOTICES.txt">
-    <link rel="preload" as="font" href="/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2" type="font/woff2" crossorigin>
-    <link rel="preload" as="font" href="/node_modules/@fontsource/lora/files/lora-latin-400-normal.woff2" type="font/woff2" crossorigin>
-    <link rel="preload" as="font" href="/node_modules/@fontsource/lora/files/lora-latin-700-italic.woff2" type="font/woff2" crossorigin>
+    <script>document.documentElement.classList.add('typesetting')</script>
     <link rel="stylesheet" href="/src/styles/index.css">
-    <script>
-      // Start a reload at the cover. Keep history navigation native.
-      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-        history.scrollRestoration = 'manual'
-        addEventListener('pageshow', () => {
-          requestAnimationFrame(() => { history.scrollRestoration = 'auto' })
-        }, {once: true})
-      }
-      // Show the printed layout even if the interactive module never loads.
-      document.documentElement.classList.add('typesetting')
-      setTimeout(() => document.documentElement.classList.remove('typesetting'), 1200)
-    </script>
   </head>
   <body>
+    <div class="loading" role="status" lang="en">loading…</div>
     <!-- home -->
     <script type="module" src="/src/main.ts"></script>
   </body>

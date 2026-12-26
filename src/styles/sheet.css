@@ -21,7 +21,7 @@
 .leaf {
   --width: min(clamp(35rem, 46vw, 55rem), 92vw, max(18rem, 95dvh));
   --margin: clamp(1.125rem, min(2.35vw, 4.8dvh), 2.75rem);
-  --caption-gap: clamp(1rem, 1.45 * var(--type), 1.875rem);
+  --caption-gap: clamp(1.875rem, 2.15 * var(--type), 2.75rem);
   --cant: calc(var(--side) * 1.25deg);
   --rest: translateX(0) rotateZ(var(--cant));
   --overhang: 2.4rem;
@@ -52,10 +52,9 @@
 
 /* The leading corner clears the bottom edge first. The paper takes a
    fraction longer to lie flat than to reach its reading position. */
-#project-sheet[data-raised] .leaf,
-.project-panel[data-raised] .project-index {
+#project-sheet[data-raised] .leaf {
   translate: 0;
-  transform: var(--rest, none);
+  transform: var(--rest);
   transition: translate calc(.78 * var(--duration)) cubic-bezier(.17, .74, .25, 1),
               transform var(--duration) cubic-bezier(.24, .58, .22, 1);
 }
@@ -133,28 +132,30 @@
   .photo-edge:is(:hover, :focus-visible) { opacity: 1 }
 }
 .leaf-caption { position: relative; container-type: inline-size; margin-top: var(--caption-gap) }
-.leaf p { margin: 0; text-wrap: pretty }
+.leaf p { margin: 0; text-wrap: pretty; line-break: strict }
 /* The name and opening words share a baseline. The counter sits above them. */
 .leaf p em {
   white-space: nowrap;
-  font-size: min(2.26em, 100cqi / var(--letters));
-  line-height: max(2.0625rem, 2.7 * var(--type));
+  font-size: min(2.08em, 156cqi / var(--letters));
+  letter-spacing: -.012em;
+  line-height: 1.22;
   margin-inline: -.025em .16em;
 }
 .photo-nav, .leaf footer {
   display: flex;
   align-items: center;
+  font-family: var(--ui-serif);
   font-size: clamp(.6875rem, .76em, .875rem);
   color: #636267;
 }
-/* The chevrons hug the count. Extend the hit areas into the paper margins. */
+/* The sheet shows only the count. The same element moves into the enlarged view. */
 .photo-nav {
-  --reach: min(1.5em, var(--margin));
   position: absolute;
   top: calc(-1 * var(--caption-gap));
-  right: calc(-1 * var(--reach));
+  right: 0;
   height: max(1.5rem, 2.25 * var(--type));
 }
+.leaf .photo-nav button { display: none }
 .photo-nav span {
   white-space: nowrap;
   font-variant-numeric: lining-nums tabular-nums;
@@ -225,10 +226,24 @@
   aspect-ratio: var(--ratio);
   margin-bottom: calc(var(--room) - var(--margin));
 }
-.photo-preview .photo-nav { top: 100%; height: 44px; cursor: default }
+.photo-preview .photo-nav {
+  --reach: min(1.5em, var(--margin));
+  top: 100%;
+  right: calc(-1 * var(--reach));
+  height: 44px;
+  cursor: default;
+}
 
 @media (width < 36rem) {
   .leaf { --cant: calc(var(--side) * .75deg) }
+}
+@media (width < 36rem) and (height < 40rem) and (orientation: portrait) {
+  .leaf {
+    --margin: .875rem;
+    --type: .875rem;
+    line-height: 1.46;
+  }
+  .leaf footer { margin-top: .18em }
 }
 @media (width >= 28rem) and (height >= 18rem) and (orientation: landscape)
   and ((height < 35rem) or ((width < 64rem) and (height < 42rem)) or (aspect-ratio >= 9/4)) {
@@ -246,4 +261,20 @@
   .leaf figure { grid-area: 1 / 1 / 3 / 2 }
   .leaf-caption { grid-area: 1 / 2; align-self: end }
   .leaf footer { grid-area: 2 / 2; align-self: start }
+}
+
+/* Short landscape screens keep the controls with the image, leaving the
+   opposite column to the full paragraph. Zoom moves the same nav into its dialog. */
+@media (width >= 28rem) and (18rem <= height < 30rem) and (orientation: landscape) {
+  .leaf { --margin: 1rem; --type: .875rem; line-height: 1.46 }
+  .leaf-content {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+    grid-template-rows: auto max-content auto;
+  }
+  .leaf figure { grid-area: 1 / 1; align-self: end }
+  .leaf-caption { display: contents }
+  .leaf p { grid-area: 1 / 2 / 4 / 3; container-type: inline-size }
+  .leaf .photo-nav { position: static; grid-area: 2 / 1; justify-self: center }
+  .leaf footer { grid-area: 3 / 1; justify-content: center; column-gap: .85em; margin: 0 }
+  .leaf footer a { min-height: 2.5em }
 }

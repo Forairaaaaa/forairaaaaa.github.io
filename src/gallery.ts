@@ -14,7 +14,7 @@ export function gallery(content: HTMLElement, drawing: HTMLButtonElement) {
   const title = content.querySelector('#sheet-title')!.textContent
   const preview = document.createElement('dialog')
   preview.className = 'photo-preview'
-  preview.setAttribute('aria-label',title + ' image preview')
+  preview.setAttribute('aria-label',title + ' 图片预览')
   let current = 0
   let returning = false
 
@@ -42,7 +42,7 @@ export function gallery(content: HTMLElement, drawing: HTMLButtonElement) {
       img.classList.add('fallback')
       img.dataset.view = 'drawing'
       img.dataset.fit = 'contain'
-      img.alt = title + ' illustration'
+      img.alt = title + ' 插图'
       img.setAttribute('width',fallback.getAttribute('width')!)
       img.setAttribute('height',fallback.getAttribute('height')!)
       img.src = fallback.src
@@ -89,7 +89,7 @@ export function gallery(content: HTMLElement, drawing: HTMLButtonElement) {
   function enlarge() {
     if (!sheet.hasAttribute('data-raised')) return
     fit()
-    zoom.setAttribute('aria-label','Return to project')
+    zoom.setAttribute('aria-label','返回项目')
     zoom.removeAttribute('aria-haspopup')
     sheet.append(preview)
     preview.append(view)
@@ -107,7 +107,7 @@ export function gallery(content: HTMLElement, drawing: HTMLButtonElement) {
     caption.prepend(nav)
     figure.append(view)
     preview.remove()
-    zoom.setAttribute('aria-label','Enlarge image')
+    zoom.setAttribute('aria-label','放大图片')
     zoom.setAttribute('aria-haspopup','dialog')
     returning = false
     // WebKit clears focus as it finishes dismissing the nested dialog.

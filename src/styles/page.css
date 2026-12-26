@@ -3,21 +3,20 @@
   --stack-red: #f56e6e;
   --paper: #f6f6f6;
   --display: 'Cormorant Garamond', Georgia, serif;
-  --reading: 'Lora', Georgia, serif;
+  --ui-serif: 'Source Han Serif', 'Source Han Serif CN', 'Songti SC', SimSun, serif;
+  --reading: 'Zpix', var(--ui-serif);
+  --accent-face: 'Lora', var(--reading);
   --mast: max(2.75rem, calc(1.8rem + env(safe-area-inset-top)));
-  --fade: 1.25rem;
-  --edge: calc(var(--mast) + var(--fade));
+  --edge: calc(var(--mast) + 1.25rem);
   background: var(--paper);
   color: #242328;
   font-family: var(--reading);
-  scroll-padding-top: var(--edge);
   scrollbar-width: none;
 }
 :root::-webkit-scrollbar { display: none }
 body, h1 { margin: 0 }
 body { overflow-x: clip; -webkit-user-select: none; user-select: none }
-img, header a { -webkit-user-drag: none }
-img { -webkit-user-select: none; user-select: none }
+img { -webkit-user-drag: none; -webkit-user-select: none; user-select: none }
 button, a, summary { color: inherit; touch-action: manipulation; cursor: pointer }
 button {
   font: inherit;
@@ -30,66 +29,77 @@ button {
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 
 header {
-  --mast-type: min(1rem, 6vw);
-  --brand-width: calc(5.1875 * var(--mast-type));
-  --mast-gap: clamp(8px, 3.5vw, 14px);
-  position: fixed;
+  --mast-type: min(1rem, 5vw);
+  --gutter: max(1rem, .045 * var(--spread-width), env(safe-area-inset-left), env(safe-area-inset-right));
+  --menu-width: calc(var(--spread-width) - 2 * var(--gutter));
+  position: absolute;
   top: max(3px, env(safe-area-inset-top));
   z-index: 5;
-  inset-inline: 0;
-  margin-inline: auto;
+  left: calc((100% - var(--menu-width)) / 2);
   display: flex;
   width: max-content;
-  max-width: calc(100% - 112px);
+  max-width: var(--menu-width);
   font-size: var(--mast-type);
-  gap: var(--mast-gap);
+  gap: min(3vw, 1.125rem);
   align-items: center;
   color: #2e2c31;
 }
-.brand, summary {
+.contacts { display: flex }
+.contacts a {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 44px;
+}
+/* Keep the three viewports on the same pixel grid, with optical insets per mark. */
+.contacts svg { width: 14px; height: 14px; overflow: visible; translate: 0 .5px }
+.contacts .github { color: #4a494e }
+.contacts .github svg { padding: .5px; translate: none }
+/* Centre the TV case against the envelope, allowing for the antennae. */
+.contacts .bilibili svg { padding: .25px; translate: 0 -.5px }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .contacts svg {
+    pointer-events: none;
+    transform-origin: 50% 80%;
+    transition: transform .28s cubic-bezier(.22,.72,.24,1);
+  }
+  .contacts a:hover svg {
+    transition-timing-function: cubic-bezier(.2,1.35,.36,1);
+    transform: translateY(-1.75px) rotate(-6deg);
+  }
+}
+@media (pointer: coarse) {
+  .contacts a { width: clamp(2em, 10vw, 2.75em) }
+}
+summary svg { flex: none; translate: 0 .07em }
+summary {
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: calc(5.1875 * var(--mast-type));
   min-height: 44px;
-  text-decoration: none;
-  transition: opacity .14s ease-out;
-}
-/* Keep the original masthead’s two measures as the labels change. */
-.brand {
-  font: 700 1em var(--display);
-  min-width: var(--brand-width);
-  justify-content: center;
-}
-summary span {
-  width: 5em;
-  max-width: 35vw;
-  text-align: center;
-}
-header svg { flex: none }
-details { position: relative; min-width: 0 }
-summary {
-  justify-content: center;
-  gap: .45em;
-  min-width: 44px;
+  gap: .32em;
   font-size: .8125em;
+  font-weight: 500;
   list-style: none;
 }
 summary::-webkit-details-marker { display: none }
-.brand:hover, summary:hover, details[open] summary { opacity: .65 }
+details:not([open]) summary:hover { transition: opacity .14s ease-out }
+summary:hover, details[open] summary { opacity: .65 }
 details[open] summary svg { transform: rotate(180deg) }
 .project-panel {
   position: absolute;
-  inset: 100% auto auto calc(50% - var(--pin-offset, 0px));
-  translate: -50% 0;
-  width: min(69rem, 100vw - 2rem);
-  pointer-events: none;
+  inset: 100% auto auto 0;
+  width: min(76rem, var(--menu-width));
 }
 .project-index {
+  font-family: var(--ui-serif);
   margin: 0;
   list-style: none;
   cursor: default;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(1.375rem, 2.6vw, 2.25rem) clamp(1rem, 2.25vw, 2rem);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(1.375rem, 2.6vw, 2.25rem) clamp(.875rem, 1.6vw, 1.7rem);
   padding: clamp(1rem, 3vw, 2.25rem);
   max-height: calc(100dvh - var(--edge) - max(1rem, env(safe-area-inset-bottom)));
   overflow: auto;
@@ -105,7 +115,6 @@ details[open] summary svg { transform: rotate(180deg) }
   box-shadow: 0 9px 32px -6px rgb(37 50 86 / 6%), 0 2px 9px rgb(37 50 86 / 2%);
   border-radius: 12px;
 }
-details[open] .project-index { pointer-events: auto }
 .project-index li { min-width: 0 }
 .project-card {
   position: relative;
@@ -116,6 +125,8 @@ details[open] .project-index { pointer-events: auto }
   min-width: 0;
   letter-spacing: inherit;
   overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.32;
 }
 .project-card:disabled { cursor: default }
 .project-card img {
@@ -131,64 +142,39 @@ details[open] .project-index { pointer-events: auto }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-/* On narrow screens centre the open page, keeping its grip under Projects. */
-@media (width < 77rem) {
-  .project-panel { --pin-offset: calc((var(--brand-width) + var(--mast-gap)) / 2) }
-}
-@media (width < 55rem) {
+@media (width < 62rem) {
   .project-index {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(5.375rem, 19vw, 7.75rem)), 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+@media (width < 32rem) {
+  .project-index { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 
 #hello { display: flow-root; min-height: 100dvh; overflow-wrap: anywhere }
-/* Keep Back's restored offset while the temporary text gives way to measured lines. */
+/* Keep the browser's scroll offset while the text is being measured. */
 :root.typesetting { overflow-anchor: none }
-.typesetting :is(header, .spread) { visibility: hidden }
-
-/* The paper fades into the masthead as it scrolls. */
-#hello::before {
-  content: '';
+.typesetting :is(header, main, footer) { visibility: hidden }
+.loading { display: none }
+.typesetting .loading {
+  display: block;
   position: fixed;
-  inset: 0 0 auto;
-  height: var(--edge);
-  z-index: 1;
-  pointer-events: none;
-  background: var(--paper);
-  --band: var(--fade);
-  mask-image:
-    linear-gradient(transparent, #0001 calc(.22 * var(--band)), #0005 calc(.5 * var(--band)),
-      #000b calc(.74 * var(--band)), black var(--band)),
-    var(--grain), linear-gradient(#0009, #0009);
-  mask-size: 100% 100%, calc(var(--fade) * 3.8) var(--fade), 100% var(--fade);
-  mask-position: 0 0, 0 0, 0 0;
-  mask-repeat: no-repeat, repeat-x, no-repeat;
-  mask-composite: add, intersect;
-  transform: scaleY(-1);
+  top: 44%;
+  left: 50%;
+  translate: -50% -50%;
+  font: italic 1.125rem/1 Georgia, serif;
+  color: #444;
+  /* A quick load cancels this delay as soon as the spread is ready. */
+  animation: show-loading .16s ease-in .4s backwards;
+}
+@keyframes show-loading {
+  from { visibility: hidden; opacity: 0 }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :root:has([data-flow]) { scroll-behavior: smooth }
-
-  details { --retract: .235s }
-  summary svg { transition: transform .16s ease-out }
-  /* Only the part of the paper below the masthead is visible. */
-  .project-panel { clip-path: inset(-4px -50vw -100vh) }
-  /* Keep the native disclosure readable until the cards are wired up. */
-  .project-index:has(:enabled) {
-    transform-origin: calc(50% + var(--pin-offset, 0px)) top;
-    translate: 0 -21%;
-    transform: scale(0) perspective(1150px) rotateX(var(--pitch, 66deg));
-  }
-  .project-panel[data-stowing] .project-index {
-    translate: 0 -16%;
-    transform: scale(0) perspective(1500px) rotateX(10deg);
-    transition: translate var(--retract) cubic-bezier(.26, .21, .6, .9),
-                transform var(--retract) cubic-bezier(.26, .21, .6, .9);
-  }
-  /* Keep the closed disclosure painted only long enough to fold away. */
-  details:not([open])::details-content { transition: content-visibility var(--retract) allow-discrete }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important }
+  *:not(.loading), *::before, *::after { animation: none !important; transition: none !important }
+  .typesetting .loading { animation-duration: 0s }
 }
