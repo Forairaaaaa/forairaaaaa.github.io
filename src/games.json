@@ -79,5 +79,6 @@
   {"title": "Super Smash Bros.", "url": "https://www.ssbwiki.com/Super_Smash_Bros._(series)"},
   {"title": "Elden Ring", "url": "https://www.bandainamcoent.com/games/elden-ring", "level": 2, "icon": "elden-ring.ico", "shape": "square"},
   {"title": "Cut the Rope", "url": "https://www.zeptolab.com/franchise/cut-the-rope"},
-  {"title": "Peng Zhihui", "alias": "稚晖君", "url": "https://space.bilibili.com/20259914"}
+  {"title": "Peng Zhihui", "alias": "稚晖君", "url": "https://space.bilibili.com/20259914"},
+  {"title": "IKEA", "url": "https://www.ikea.com/"}
 ]

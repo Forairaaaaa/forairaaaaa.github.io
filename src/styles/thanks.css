@@ -4,7 +4,7 @@
   margin: clamp(.75rem, 1vw, 1.5rem) auto 0;
   padding: 0 min(3.4vw, 4.9rem) calc(clamp(2.75rem, 2.6vw, 3.75rem) + env(safe-area-inset-bottom));
   text-align: center;
-  color: #444;
+  color: var(--ink);
   font: 400 max(.625rem, .00735 * var(--spread-width))/1.74 'Tiny5', var(--reading);
   font-synthesis: none;
 }
@@ -20,7 +20,7 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: #999;
+  background: light-dark(#999, #686769);
 }
 .thanks .credits {
   margin-inline: -1.5%;

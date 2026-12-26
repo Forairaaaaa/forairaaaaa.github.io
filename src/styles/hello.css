@@ -18,7 +18,7 @@
   width: var(--spread-width);
   min-height: 0;
   padding: 0;
-  color: #444;
+  color: var(--ink);
 }
 #hello .greeting {
   position: absolute;
@@ -53,11 +53,11 @@
   margin-right: -.15em;
   min-width: 0;
   min-height: 0;
-  color: #414143;
+  color: light-dark(#414143, #e1dedb);
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
 }
-.lamp-art { display: block; height: .31em; margin: auto; pointer-events: none }
+.lamp-art { display: block; height: .31em; margin: auto; stroke: currentColor; pointer-events: none }
 .table-lamp .hint-rays { top: 5%; left: 78%; width: clamp(10px, .073em, 20px) }
 @media (pointer: coarse) {
   .table-lamp::after {
@@ -92,7 +92,7 @@
 .profile small, .stream-line {
   font: var(--copy-weight) calc(var(--type) * var(--copy-scale))/1.48 var(--reading);
   letter-spacing: calc(var(--copy-tracking) * 1em);
-  color: #424140;
+  color: light-dark(#424140, #cecbc7);
   text-autospace: no-autospace;
   text-spacing-trim: space-all;
   text-rendering: geometricPrecision;
@@ -108,7 +108,7 @@
 }
 .portrait .portrait-note svg { top: -.87em; right: .3em; width: 1.05em }
 .profile a { white-space: nowrap; text-decoration: none }
-.portrait-note a { color: #444 }
+.portrait-note a { color: var(--ink) }
 .portrait-note a:is(:hover,:focus-visible),
 .profile-label:is(:hover,:focus-visible) span {
   text-decoration: underline;
@@ -154,7 +154,7 @@
   text-spacing-trim: space-all;
   line-break: strict;
   text-rendering: geometricPrecision;
-  color: #444;
+  color: var(--ink);
 }
 .project-stream {
   margin: 0;
@@ -177,7 +177,7 @@ p .unit { white-space: nowrap }
 .hint-rays {
   position: absolute;
   pointer-events: none;
-  color: #444;
+  color: var(--ink);
   translate: -100% -50%;
   transform-origin: 100% 50%;
 }
@@ -287,7 +287,7 @@ p .unit { white-space: nowrap }
   display: block;
   --photo-delay: 130ms;
 }
-.illustration img { position: absolute; inset: 0; width: 100%; height: 100% }
+.illustration img { position: absolute; inset: 0; width: 100%; height: 100%; filter: var(--line-art, none) }
 .cross-frame {
   position: absolute;
   inset: 0;
@@ -295,7 +295,7 @@ p .unit { white-space: nowrap }
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  color: color-mix(in srgb, #444 65%, var(--paper));
+  color: color-mix(in srgb, var(--ink) 65%, var(--paper));
   opacity: .56;
   transition: opacity .16s ease-out;
 }

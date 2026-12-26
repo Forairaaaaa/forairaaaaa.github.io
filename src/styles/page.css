@@ -1,7 +1,10 @@
 * { box-sizing: border-box }
 :root {
+  color-scheme: light;
   --stack-red: #f56e6e;
   --paper: #f6f6f6;
+  --ink: #444;
+  --link-hover: #bf4347;
   --display: 'Cormorant Garamond', Georgia, serif;
   --ui-serif: 'Source Han Serif', 'Source Han Serif CN', 'Songti SC', SimSun, serif;
   --reading: 'Zpix', var(--ui-serif);
@@ -9,9 +12,18 @@
   --mast: max(2.75rem, calc(1.8rem + env(safe-area-inset-top)));
   --edge: calc(var(--mast) + 1.25rem);
   background: var(--paper);
-  color: #242328;
+  color: light-dark(#242328, #e1dedb);
   font-family: var(--reading);
   scrollbar-width: none;
+}
+:root[data-theme="dark"], :root.system-dark {
+  color-scheme: dark;
+  --stack-red: #f7807c;
+  --paper: #1c1c1e;
+  --ink: #d2cfcb;
+  --link-hover: #ffa39e;
+  --line-art: url(#night-ink);
+  --thumbnail: var(--line-art) brightness(1.12);
 }
 :root::-webkit-scrollbar { display: none }
 body, h1 { margin: 0 }
@@ -42,7 +54,7 @@ header {
   font-size: var(--mast-type);
   gap: min(3vw, 1.125rem);
   align-items: center;
-  color: #2e2c31;
+  color: light-dark(#2e2c31, #dad8d6);
 }
 .contacts { display: flex }
 .contacts a {
@@ -53,7 +65,7 @@ header {
 }
 /* Keep the three viewports on the same pixel grid, with optical insets per mark. */
 .contacts svg { width: 14px; height: 14px; overflow: visible; translate: 0 .5px }
-.contacts .github { color: #4a494e }
+.contacts .github { color: light-dark(#4a494e, #c3c1c1) }
 .contacts .github svg { padding: .5px; translate: none }
 /* Centre the TV case against the envelope, allowing for the antennae. */
 .contacts .bilibili svg { padding: .25px; translate: 0 -.5px }
@@ -105,14 +117,15 @@ details[open] summary svg { transform: rotate(180deg) }
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #cdcdce transparent;
+  scrollbar-color: light-dark(#cdcdce, #59585a) transparent;
   font-size: clamp(.75rem, 2.5vw, .875rem);
   letter-spacing: -.01em;
-  color: #464449;
+  color: light-dark(#464449, var(--ink));
   text-align: center;
   background: var(--paper);
   border: 1px solid color-mix(in srgb, var(--paper) 91%, currentColor);
-  box-shadow: 0 9px 32px -6px rgb(37 50 86 / 6%), 0 2px 9px rgb(37 50 86 / 2%);
+  box-shadow: 0 9px 32px -6px light-dark(rgb(37 50 86 / 6%), rgb(0 0 0 / 42%)),
+              0 2px 9px light-dark(rgb(37 50 86 / 2%), rgb(0 0 0 / 22%));
   border-radius: 12px;
 }
 .project-index li { min-width: 0 }
@@ -134,11 +147,11 @@ details[open] summary svg { transform: rotate(180deg) }
   height: clamp(5rem, 21vw, 7rem);
   object-fit: contain;
   object-position: 50% 80%;
-  filter: brightness(.66);
+  filter: var(--thumbnail, brightness(.66));
   pointer-events: none;
 }
 .project-card:enabled:is(:hover, :focus-visible) span {
-  color: #bf4347;
+  color: var(--link-hover);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
@@ -163,7 +176,7 @@ details[open] summary svg { transform: rotate(180deg) }
   left: 50%;
   translate: -50% -50%;
   font: italic 1.125rem/1 Georgia, serif;
-  color: #444;
+  color: var(--ink);
   /* A quick load cancels this delay as soon as the spread is ready. */
   animation: show-loading .16s ease-in .4s backwards;
 }

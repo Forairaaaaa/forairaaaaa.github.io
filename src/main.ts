@@ -6,8 +6,12 @@ import { printInk } from './motion/print-ink'
 import { thanksFlow } from './motion/thanks'
 import { projectMenu } from './navigation'
 import { projectSheet } from './sheet'
+import { themeSwitch } from './theme'
 
 const page = document.querySelector('main')!
+const lamp = page.querySelector<HTMLButtonElement>('.table-lamp')!
+const clearInk = printInk(document.body)
+themeSwitch(lamp,clearInk)
 const openSheet = projectSheet(page)
 projectMenu(openSheet)
 
@@ -58,8 +62,7 @@ async function start() {
   boot(page)
   document.documentElement.classList.remove('typesetting')
   idle(document.body)
-  lampPull(page.querySelector<HTMLButtonElement>('.table-lamp')!)
-  printInk(document.body)
+  lampPull(lamp)
   thanksFlow(document.querySelector<HTMLElement>('.thanks')!)
 }
 

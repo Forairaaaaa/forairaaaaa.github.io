@@ -16,6 +16,23 @@ const projects = catalogue.map(({name, copy, drawing, cover}) => {
   return {name, copy, src: '/' + file, width, height}
 })
 
+// The thin construction lines need more opacity on charcoal. Keep the
+// silhouettes at full strength and map the grey window fills back to paper.
+function NightInk() {
+  return (
+    <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true">
+      <filter id="night-ink" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="-1" intercept="1.075"/>
+          <feFuncG type="linear" slope="-.99" intercept="1.065"/>
+          <feFuncB type="linear" slope="-.96" intercept="1.045"/>
+          <feFuncA type="table" tableValues="0 .2 .36 .5 .61 .7 .78 .85 .91 .96 1"/>
+        </feComponentTransfer>
+      </filter>
+    </svg>
+  )
+}
+
 function PaperBend() {
   return (
     <svg class="leaf-filter" width="0" height="0" aria-hidden="true">
@@ -274,7 +291,7 @@ export function Home() {
         <div class="spread">
           <div class="greeting">
             <h1 class="display" id="hello-title"><span lang="en">Hello</span></h1>
-            <button type="button" class="table-lamp" aria-label="拉一下台灯的拉绳"
+            <button type="button" class="table-lamp" aria-label="用台灯切换暗色模式"
               dangerouslySetInnerHTML={{__html:lamp}}/>
           </div>
           <div class="profile">
@@ -318,6 +335,7 @@ export function Home() {
         </div>
       </main>
       <SpecialThanks/>
+      <NightInk/>
       <HitMarks/>
       <ProjectSheet/>
     </>

@@ -8,7 +8,20 @@
     <title>Forairaaaaa</title>
     <link rel="icon" href="/src/avatar.jpg" type="image/jpeg">
     <link rel="license" href="/NOTICES.txt">
-    <script>document.documentElement.classList.add('typesetting')</script>
+    <script>
+      {
+        const root = document.documentElement
+        root.classList.add('typesetting')
+        // Resolve the paper before paint. Only a pull of the lamp pins a theme.
+        try {
+          const saved = localStorage.getItem('theme')
+          if (saved === 'dark' || saved === 'light') root.dataset.theme = saved
+        } catch {}
+        if (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.classList.add('system-dark')
+        }
+      }
+    </script>
     <link rel="stylesheet" href="/src/styles/index.css">
   </head>
   <body>

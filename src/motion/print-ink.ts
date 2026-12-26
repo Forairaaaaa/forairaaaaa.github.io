@@ -312,4 +312,5 @@ export function printInk(root: HTMLElement) {
   window.addEventListener('resize',clear)
   reduced.addEventListener('change',clear)
   document.addEventListener('visibilitychange',clear)
+  return clear
 }
